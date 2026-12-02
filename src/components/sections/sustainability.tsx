@@ -1,0 +1,1 @@
+export function Sustainability(){return <section className="section dark" id="sustainability"><div className="container"><p className="eyebrow">SAFETY & SUSTAINABILITY</p><h2>Responsible delivery.<br/>Sustainable progress.</h2><p className="copy">Only approved, verifiable HSE, environmental and sustainability commitments should be published.</p></div></section>}

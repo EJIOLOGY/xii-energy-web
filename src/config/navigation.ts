@@ -49,3 +49,24 @@ export const navigation = [
     href: "/sustainability",
   },
 ];
+export const solutions = [
+  {
+    label: "Power Generation & Distribution",
+    slug: "power-generation-distribution",
+  },
+  { label: "Petroleum Products Supply", slug: "petroleum-products-supply" },
+  {
+    label: "Engineering, Procurement & Construction",
+    slug: "engineering-procurement-construction",
+  },
+  { label: "Offshore Engineering", slug: "offshore-engineering" },
+  { label: "Marine & Logistics", slug: "marine-logistics" },
+  {
+    label: "Inspection & Integrity Services",
+    slug: "inspection-integrity-services",
+  },
+  {
+    label: "Fabrication & Industrial Manufacturing",
+    slug: "fabrication-industrial-manufacturing",
+  },
+] as const;

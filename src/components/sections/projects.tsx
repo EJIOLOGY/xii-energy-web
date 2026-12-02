@@ -1,0 +1,1 @@
+export function Projects(){return <section className="section" id="projects"><div className="container"><p className="eyebrow">PROJECT EXPERIENCE</p><h2>Built on experience. Driven by delivery.</h2><p className="copy">Featured projects placeholder. Add verified project scope, client, location, role and imagery.</p></div></section>}

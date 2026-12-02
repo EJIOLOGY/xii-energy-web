@@ -1,0 +1,1 @@
+export function Leadership(){return <section className="section light" id="leadership"><div className="container"><p className="eyebrow">LEADERSHIP</p><h2>Experienced leadership. Clear direction.</h2><p className="copy">Approved executive profiles and portraits placeholder.</p></div></section>}

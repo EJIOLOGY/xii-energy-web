@@ -1,0 +1,1 @@
+export function Intro(){return <section className="section light"><div className="container split"><p className="eyebrow">WHO WE ARE</p><div><h2>Integrated energy, engineering and infrastructure capability.</h2><p className="copy">Company introduction placeholder. Use approved profile content and verified claims.</p></div></div></section>}
