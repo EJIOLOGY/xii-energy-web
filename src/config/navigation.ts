@@ -98,11 +98,24 @@ export const QUICK_SEARCH_LINKS = [
     label: "Power Generation & Distribution",
     href: "/solutions/power-generation-distribution",
   },
-  { label: "Marine & Heavy Logistics", href: "/solutions/marine-logistics" },
-  { label: "Project Delivery Portfolio", href: "/projects" },
-  { label: "HSE Policy & ISO Compliance", href: "/sustainability" },
+  {
+    label: "Marine & Heavy Logistics",
+    href: "/solutions/marine-logistics",
+  },
+  {
+    label: "Fabrication & Industrial Manufacturing",
+    href: "/solutions/fabrication-industrial-manufacturing",
+  },
+  {
+    label: "Project Delivery Portfolio",
+    href: "/projects",
+  },
+  {
+    label: "HSE Policy & ISO Compliance",
+    href: "/sustainability",
+  },
 ];
 
-// Backward-compatible aliases for site-footer.tsx
+// Backward-compatible aliases for site-footer.tsx & sections
 export const navigation = [...LEFT_NAV, ...RIGHT_NAV];
 export const solutions = SOLUTIONS_NAV;

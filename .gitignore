@@ -43,3 +43,9 @@ next-env.d.ts
 .qodo
 
 Agents.md
+
+# Internal project reference docs
+docs/
+
+# PDFs
+*.pdf
