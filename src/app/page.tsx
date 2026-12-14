@@ -15,6 +15,7 @@ export default function Home() {
       <Solutions />
       <OperationalExcellence />
       <FeaturedProjects />
+      <Sustainability />
       <ContactCta />
     </>
   );

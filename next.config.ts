@@ -9,16 +9,19 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  images: {
+    formats: ["image/avif", "image/webp"],
+  },
   async redirects() {
     return [
       {
-        source: "/solutions/epc-services",
-        destination: "/solutions/engineering-procurement-construction",
+        source: "/solutions/engineering-procurement-construction",
+        destination: "/solutions/epc-services",
         permanent: true,
       },
       {
-        source: "/solutions/inspection-integrity",
-        destination: "/solutions/inspection-integrity-services",
+        source: "/solutions/inspection-integrity-services",
+        destination: "/solutions/inspection-integrity",
         permanent: true,
       },
       {
