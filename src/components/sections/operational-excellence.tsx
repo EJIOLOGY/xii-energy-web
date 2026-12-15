@@ -1,21 +1,31 @@
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowRight } from "lucide-react";
+import { Eyebrow } from "@/components/ui/eyebrow";
 
-const SAFETY_PILLARS = ["THINK SAFE", "WORK SAFE", "HOME SAFE"];
-
-const COMMITMENT_CARDS = [
+const EXECUTION_PILLARS = [
   {
-    value: "0",
-    label: "HARM.\nALWAYS.",
+    code: "01",
+    title: "Project Planning & Construction Liaison",
+    description:
+      "Acting as an independent EPC contractor and construction liaison representative for clients in the oil, gas, and power sectors to keep work coordinated across disciplines.",
   },
   {
-    value: "1",
-    label: "SHARED\nRESPONSIBILITY",
+    code: "02",
+    title: "International & Inland Value Chains",
+    description:
+      "Engaging sourcing and consulting agencies across inland and international markets to identify viable, economical equipment and material supply sources.",
   },
   {
-    value: "100%",
-    label: "QA/QC &\nTRACEABILITY",
+    code: "03",
+    title: "Documentation & Traceability Packages",
+    description:
+      "Delivering fabrication and manufacturing contracts with material traceability, inspection reports, and associated client-required certification.",
+  },
+  {
+    code: "04",
+    title: "NIPCO PLC Strategic Partnership",
+    description:
+      "Maintaining a strategic supply partnership with NIPCO PLC for mono- to multi-grade lubricants supporting diesel generator reliability on short notice.",
   },
 ];
 
@@ -24,105 +34,73 @@ export function OperationalExcellence() {
     <section
       id="operational-excellence"
       aria-labelledby="opex-heading"
-      className="relative w-full bg-[#14221C] text-white overflow-hidden border-t border-white/10"
+      className="relative w-full text-white overflow-hidden border-t border-white/10"
+      style={{ background: "var(--gradient-offshore)" }}
     >
-      {/* Top Signature Energy Flow Hairline */}
       <div
         aria-hidden="true"
-        className="relative z-20 h-[3px] w-full bg-linear-to-r from-[#13753C] via-[#78A94C] to-[#B9D56A]"
+        className="h-[3px] w-full bg-linear-to-r from-xii-green via-energy-green to-growth-lime"
       />
 
-      {/* Full-Bleed Industrial Operational Background Photography */}
-      <div aria-hidden="true" className="absolute inset-0 z-0">
-        <Image
-          src="/images/sections/hse-operational-rig.jpg"
-          alt=""
-          fill
-          sizes="100vw"
-          className="object-cover object-center opacity-55"
-        />
-        {/* Left-to-Right Directional Scrim for High-Contrast Readability */}
-        <div className="absolute inset-0 bg-linear-to-r from-[#14221C]/96 via-[#14221C]/82 to-[#14221C]/45" />
-        <div className="absolute inset-0 bg-linear-to-t from-[#14221C]/90 via-transparent to-[#14221C]/40" />
-      </div>
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-20 sm:py-24 lg:py-28">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <div className="lg:col-span-5">
+            <Eyebrow tone="dark" withRule>
+              OPERATIONAL DISCIPLINE
+            </Eyebrow>
 
-      {/* Main Content Grid */}
-      <div className="relative z-10 max-w-[1280px] mx-auto px-6 lg:px-10 py-14 sm:py-18 lg:py-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-end">
-          {/* Left Column: Editorial Statement + Bottom Safety Markers */}
-          <div className="lg:col-span-7">
-            {/* Gradient Rule + Tracked Eyebrow */}
-            <div className="flex items-center gap-3 mb-4">
-              <span
-                aria-hidden="true"
-                className="w-8 h-[3px] rounded-full bg-linear-to-r from-[#13753C] to-[#B9D56A]"
-              />
-              <p className="font-mono text-[11.5px] sm:text-xs font-semibold tracking-[0.18em] uppercase text-[#E5E9EB]">
-                Safety &amp; Operational Excellence
-              </p>
-            </div>
-
-            {/* Two-Line High-Impact Headline */}
             <h2
               id="opex-heading"
-              className="font-heading font-extrabold text-[clamp(2.15rem,4.4vw,3.5rem)] leading-[1.06] tracking-[-0.025em] text-white"
+              className="mt-4 font-heading font-extrabold text-[clamp(1.9rem,3.8vw,3rem)] leading-[1.1] tracking-[-0.025em] text-white"
             >
-              Safe Execution.
-              <span className="block text-[#78A94C] mt-1">
-                Engineered for Zero Harm.
-              </span>
+              Disciplined planning, sourcing, and contract documentation.
             </h2>
 
-            {/* Concise Operational & Sustainability Copy */}
-            <p className="mt-4 sm:mt-5 text-[14.5px] sm:text-[16px] leading-[1.65] text-[#E5E9EB]/90 max-w-[560px]">
-              At XII Energy And Resources Limited, operational excellence is
-              anchored in proactive hazard elimination, disciplined project
-              controls, and full S355/316L material traceability—backed by
-              technical alliances with NIPCO PLC, Diatech, and Shah Engineers.
+            <p className="mt-5 text-[15.5px] sm:text-[16.5px] leading-[1.68] text-light-steel/90">
+              XII Energy structures execution around minimizing project
+              realization lead time, coordinating across technical disciplines,
+              and backing delivery with clear material and inspection records.
             </p>
 
-            {/* Bottom Row: Safety Dot Markers + Sustainability Gateway Link */}
-            <div className="mt-8 pt-6 border-t border-white/12 flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-                {SAFETY_PILLARS.map((label) => (
-                  <span
-                    key={label}
-                    className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold tracking-[0.14em] uppercase text-white"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="w-2 h-2 rounded-full bg-[#78A94C]"
-                    />
-                    {label}
-                  </span>
-                ))}
-              </div>
-
+            <div className="mt-8 flex flex-wrap gap-4">
               <Link
-                href="/sustainability"
-                className="group inline-flex items-center gap-2 text-[13.5px] font-bold text-[#B9D56A] hover:text-white transition-colors"
+                href="/solutions/epc-services"
+                className="group inline-flex items-center gap-2 text-[15px] font-semibold text-growth-lime hover:text-white transition-colors py-2 min-h-11"
               >
-                <span>HSE &amp; Sustainability</span>
-                <ArrowRight className="w-4 h-4 stroke-[2.25] transition-transform duration-200 group-hover:translate-x-1" />
+                <span>Explore EPC Methodology</span>
+                <ArrowRight
+                  className="w-4 h-4 stroke-[2.25] transition-transform duration-150 group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
+              </Link>
+              <Link
+                href="/who-we-are#partnerships"
+                className="inline-flex items-center gap-2 text-[15px] font-semibold text-light-steel hover:text-growth-lime transition-colors py-2 min-h-11"
+              >
+                <span>View Strategic Partnerships</span>
               </Link>
             </div>
           </div>
 
-          {/* Right Column: 3 Frosted-Glass Commitment Cards */}
-          <div className="lg:col-span-5 grid grid-cols-3 gap-3 sm:gap-4">
-            {COMMITMENT_CARDS.map((card) => (
-              <div
-                key={card.label}
-                className="bg-white/[0.06] backdrop-blur-md border border-white/15 rounded-xl p-4 sm:p-5 flex flex-col justify-between min-h-[132px] sm:min-h-[148px] transition-colors duration-300 hover:bg-white/[0.1] hover:border-[#78A94C]/50"
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-px bg-white/15 border border-white/15 rounded-xs overflow-hidden">
+            {EXECUTION_PILLARS.map((pillar) => (
+              <article
+                key={pillar.code}
+                className="bg-abyssal/90 p-6 sm:p-7 flex flex-col justify-between"
               >
-                <span className="font-heading font-extrabold text-[clamp(1.65rem,3vw,2.35rem)] leading-none tracking-[-0.02em] text-white tabular-nums">
-                  {card.value}
-                </span>
-
-                <p className="mt-4 font-mono text-[10px] sm:text-[11px] font-medium leading-[1.4] tracking-[0.08em] uppercase text-[#E5E9EB]/85 whitespace-pre-line">
-                  {card.label}
-                </p>
-              </div>
+                <div>
+                  <span className="font-mono text-xs font-semibold tracking-[0.14em] text-growth-lime">
+                    EXECUTION / {pillar.code}
+                  </span>
+                  <h3 className="mt-4 font-heading font-bold text-[18px] leading-[1.3] text-white">
+                    {pillar.title}
+                  </h3>
+                  <p className="mt-2.5 text-[14.5px] leading-[1.6] text-metallic">
+                    {pillar.description}
+                  </p>
+                </div>
+                <div className="mt-6 h-0.5 w-8 bg-energy-green" />
+              </article>
             ))}
           </div>
         </div>

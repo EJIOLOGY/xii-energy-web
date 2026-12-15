@@ -1,140 +1,120 @@
-"use client";
-
-import { useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
-import { ShieldAlert, Leaf, Award, Users, ArrowUpRight } from "lucide-react";
+import { ShieldAlert, Leaf, ClipboardCheck, Users, ArrowUpRight } from "lucide-react";
+import { Eyebrow } from "@/components/ui/eyebrow";
 
-const QHSE_COMMITMENTS = [
+const SUSTAINABILITY_PILLARS = [
   {
     code: "01",
-    title: "Health & Safety Governance",
+    title: "Workplace Health & Safety Commitment",
     description:
-      "Proactive hazard identification, job safety analysis (JSA), mandatory PPE enforcement, and continuous safety training across all field and yard operations.",
+      "Committed to maintaining a safe, healthy workplace for employees, contractors, clients, and visitors by eliminating or minimising hazards and providing supervision, training, and PPE.",
     icon: ShieldAlert,
   },
   {
     code: "02",
     title: "Environmental Responsibility",
     description:
-      "Spill prevention protocols, responsible waste management, and environmental impact mitigation across onshore, coastal, and offshore work sites.",
+      "Dedicated to ensuring minimal crude oil environmental impact on host communities across oil and gas field regions while improving services in alignment with Nigerian environmental laws.",
     icon: Leaf,
   },
   {
     code: "03",
-    title: "Quality Assurance & Regulatory Compliance",
+    title: "QHSE Management System",
     description:
-      "Structured QHSE management systems aligned with Nigerian statutory energy regulations, industry codes, and documented audit trails.",
-    icon: Award,
+      "Maintaining structured standards, operating practices, safety training programmes, and continuous performance improvement reviewed across operational partnerships.",
+    icon: ClipboardCheck,
   },
   {
     code: "04",
-    title: "Host Community & Local Content",
+    title: "CSR, Human Rights & Cultural Integration",
     description:
-      "Transparent stakeholder engagement, Nigerian technical workforce development, and responsible socio-economic participation in host communities.",
+      "Guided by five CSR focuses: Assured Performance, Inter-connected Management, Viable Growth, Human Rights, and Cultural Integration across every community we serve.",
     icon: Users,
   },
 ];
 
 export function Sustainability() {
-  const [imgError, setImgError] = useState(false);
-
   return (
     <section
+      id="sustainability"
       aria-labelledby="sustainability-heading"
-      className="border-t border-[#E5E9EB] bg-white py-20 sm:py-24 lg:py-28"
+      className="border-t border-light-steel bg-white py-20 sm:py-24 lg:py-28"
     >
-      <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-10">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start lg:gap-10">
-          {/* Left Column: Editorial Positioning + Field Photography (5 Cols) */}
           <div className="lg:col-span-5">
-            <p className="font-mono text-xs font-medium tracking-[0.16em] text-[#13753C] uppercase">
-              05 / Safety &amp; Sustainability
-            </p>
+            <Eyebrow withRule>QHSE &amp; SUSTAINABILITY</Eyebrow>
+
             <h2
               id="sustainability-heading"
-              className="mt-3 font-heading text-3xl font-bold tracking-tight text-[#20282D] sm:text-4xl"
+              className="mt-4 font-heading font-extrabold text-[clamp(1.85rem,3.6vw,2.75rem)] leading-[1.12] tracking-[-0.025em] text-abyssal"
             >
-              Disciplined QHSE culture protecting people, assets, and
-              environments.
+              Protecting people, host communities, and operational integrity.
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-[#68737A]">
-              Every engineering, marine, fabrication, and energy supply
-              operation at XII Energy and Resources Limited is governed by
-              documented Quality, Health, Safety, and Environmental
-              controls—measured, reviewed, and continuously improved.
+
+            <p className="mt-4 text-[16px] leading-[1.68] text-industrial-grey">
+              XII Energy&apos;s Quality, Health, Safety, and Environmental approach
+              centres on practical hazard prevention, workforce consultation,
+              environmental stewardship, and ethical corporate social
+              responsibility.
             </p>
 
             <div className="mt-7">
               <Link
                 href="/sustainability"
-                className="inline-flex items-center gap-2 bg-[#13753C] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#2C8548]"
+                className="inline-flex items-center gap-2 rounded-xs bg-xii-green hover:bg-eng-green px-6 py-3.5 text-[14.5px] font-semibold text-white transition-colors min-h-12"
               >
                 <span>View QHSE &amp; Sustainability Policy</span>
-                <ArrowUpRight className="h-4 w-4" />
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
 
-            {/* Field Visual Frame with Resilient Fallback */}
             <div
-              className="relative mt-10 h-64 w-full overflow-hidden border border-[#E5E9EB] bg-[#14221C] sm:h-72"
+              className="mt-10 p-6 sm:p-7 rounded-xs border border-light-steel text-white"
               style={{
                 background:
-                  "linear-gradient(135deg, #14221C 0%, #183B4B 55%, #13753C 100%)",
+                  "linear-gradient(135deg, #14221C 0%, #183B4B 60%, #13753C 100%)",
               }}
             >
-              {!imgError && (
-                <Image
-                  src="/images/sections/safety-field.jpg"
-                  alt="XII Energy field engineers conducting safety and quality inspection"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 40vw"
-                  onError={() => setImgError(true)}
-                  className="object-cover"
-                />
-              )}
-              <div className="absolute inset-0 bg-linear-to-t from-[#14221C]/85 via-[#14221C]/20 to-transparent" />
-              <div className="absolute right-5 bottom-5 left-5 border-l-2 border-[#B9D56A] pl-3.5">
-                <p className="font-mono text-[11px] tracking-[0.14em] text-[#B9D56A] uppercase">
-                  Operational Mandate
-                </p>
-                <p className="mt-1 text-sm font-medium text-white">
-                  Stop-Work Authority empowered across every project site and
-                  vessel.
-                </p>
-              </div>
+              <p className="font-mono text-[11px] font-semibold tracking-[0.14em] text-growth-lime uppercase">
+                ENVIRONMENTAL &amp; SOCIAL CHARTER
+              </p>
+              <p className="mt-2.5 text-[15px] leading-[1.6] text-light-steel">
+                Viable Growth grounded in the Environmental Laws of the Federal
+                Republic of Nigeria and the United Nations Environment Programme
+                Charter on the Environment.
+              </p>
             </div>
           </div>
 
-          {/* Right Column: 2x2 Exposed 1px Structural Grid (7 Cols) */}
           <div className="lg:col-span-7">
-            <div className="grid grid-cols-1 gap-px border border-[#E5E9EB] bg-[#E5E9EB] sm:grid-cols-2">
-              {QHSE_COMMITMENTS.map((item) => {
+            <div className="grid grid-cols-1 gap-px border border-light-steel bg-light-steel sm:grid-cols-2 rounded-xs overflow-hidden">
+              {SUSTAINABILITY_PILLARS.map((item) => {
                 const Icon = item.icon;
                 return (
                   <article
                     key={item.code}
-                    className="flex flex-col justify-between bg-[#F7F9F7] p-7 transition-colors hover:bg-white sm:p-8"
+                    className="flex flex-col justify-between bg-light p-7 transition-colors hover:bg-white sm:p-8"
                   >
                     <div>
                       <div className="flex items-center justify-between">
-                        <span className="font-mono text-xs font-medium tracking-[0.14em] text-[#68737A]">
+                        <span className="font-mono text-xs font-semibold tracking-[0.14em] text-industrial-grey">
                           QHSE / {item.code}
                         </span>
-                        <div className="flex h-10 w-10 items-center justify-center border border-[#E5E9EB] bg-white text-[#13753C]">
-                          <Icon className="h-5 w-5" strokeWidth={2} />
+                        <div className="flex h-10 w-10 items-center justify-center border border-light-steel bg-white text-xii-green rounded-xs">
+                          <Icon className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
                         </div>
                       </div>
 
-                      <h3 className="mt-6 font-heading text-lg font-bold text-[#20282D]">
+                      <h3 className="mt-6 font-heading text-lg font-bold text-carbon">
                         {item.title}
                       </h3>
-                      <p className="mt-2.5 text-sm leading-relaxed text-[#68737A]">
+                      <p className="mt-2.5 text-[14.5px] leading-[1.62] text-industrial-grey">
                         {item.description}
                       </p>
                     </div>
 
-                    <div className="mt-8 h-0.5 w-10 bg-[#13753C]" />
+                    <div className="mt-8 h-0.5 w-10 bg-xii-green" />
                   </article>
                 );
               })}

@@ -1,8 +1,8 @@
-# XII Energy and Resources Limited — Master Brand & Site Architecture (v2.5)
+# XII Energy and Resources Limited — Master Brand & Site Architecture (v2.6)
 
-**Document Status:** Approved Architecture — v2.5 Consolidated Alignment (Design & Engineering Handoff)
+**Document Status:** Approved Architecture — v2.6 Consolidated Alignment (Revision 2 Master Build)  
 
-**Revision Note:** This release aligns the master architecture with Sitemap v2.5, the approved seven-pillar decision, and the shipped global chrome (`site-header.tsx`, `hero.tsx`, `site-footer.tsx`). It preserves the approved creative direction while making route, navigation, frosted-glass surface behavior, taxonomy, and publication-governance decisions explicit.
+**Revision Note:** Aligns the master architecture with Sitemap v2.6, the locked 7-module homepage, canonical routes, evidence-first claims governance, and `verified`-flagged site configuration.
 
 **Creative Direction Alignment:** Art Direction v1.2 integrated. Chevron navigation structure and hero visual treatment; BellOil hero content approach; Baker Hughes + Technip Energies solutions; Technip Energies projects, leadership and sustainability; Seplat footer atmosphere + Technip Energies footer structure.
 
@@ -37,9 +37,9 @@ These references are section-specific design authorities. Use them for design cu
 | Website section | Reference | Direction |
 |---|---|---|
 | Navbar | Chevron | Mobile: menu left, XII logo centered (`1fr auto 1fr`), search right. Desktop: 3-column symmetric corporate hierarchy with centered logo that transitions into a floating frosted-glass pill (`bg-white/75 backdrop-blur-xl rounded-full`) on scroll or light inner pages. |
-| Hero visuals | Chevron | Immersive, full-bleed (`93svh` mobile / `100svh` desktop) photography-led hero, strong headline, frosted glass storyboard overlay, and clear CTA hierarchy. |
-| Hero content | BellOil | Concise message hierarchy and content approach; adapt all copy to XII's own positioning. |
-| Solutions | Baker Hughes + Technip Energies | Capability-led engineering presentation, structured cards/grids, technical imagery and clear pathways across all 7 pillars. |
+| Hero visuals | Chevron | Immersive, full-bleed (`100svh` mobile and desktop) photography-led hero, single stable `<h1>`, frosted glass storyboard overlay, and accessible CTA hierarchy. |
+| Hero content | BellOil | Concise message hierarchy grounded in verified company capabilities. |
+| Solutions | Baker Hughes + Technip Energies | Capability-led engineering presentation, structured 3+4 architectural grid, technical imagery/fallbacks, and canonical pathways across all 7 pillars. |
 | Projects | Technip Energies | Case-study storytelling, project visuals, project facts and scope/outcome-led presentation. |
 | Leadership | Technip Energies | Executive profiles, credibility, experience, governance and professional portrait treatment. |
 | Sustainability | Technip Energies | Structured HSE, sustainability, environmental and responsibility storytelling; claims must be verifiable. |
@@ -259,19 +259,18 @@ Gradients represent physical industrial materials and energy transmission. Gener
 ### Root Pages (6 Pages)
 
 #### 1. Home (`/`)
-* **Purpose:** Establish immediate tier-one credibility, technical scale, and project delivery confidence.
-* **Hero (`hero.tsx`):** `h-[93svh]` mobile / `h-[100svh]` desktop full-bleed industrial photography glider led by **Engineering Confidence. Powering Progress.**, paired with the frosted-glass `hero-glider-card` (`rounded-t-[28px]` bottom sheet on mobile; floating `rounded-2xl` card on desktop) and timed progress-bar controls.
-* **Homepage Sections (10):**
+* **Purpose:** Establish immediate corporate credibility, technical scale, and capability clarity across seven locked content modules.
+* **Hero (`hero.tsx`):** `h-[100svh]` full-bleed industrial photography glider with single stable `<h1>` (**Engineering Confidence. Powering Progress.**), paired with the frosted-glass `hero-glider-card` (`rounded-t-[26px]` bottom sheet on mobile; floating `rounded-2xl` card on desktop) and reduced-motion-safe controls.
+* **Homepage Content Modules (7):**
   1. `Hero`
-  2. `Who We Are` (`intro.tsx`)
-  3. `Solutions Overview` (all 7 core solutions with direct links)
-  4. `Featured Project Experience`
-  5. `Operational Excellence` — `HSE Culture` | `Project Controls` | `Quality Assurance` | `Technical Partnerships`
-  6. `Safety & Sustainability`
-  7. `Trust & Partnerships` — verified alliances (`NIPCO PLC`, `Diatech Electrical Testing Solutions`, `Shah Engineers & Consultants`) and substantiated compliance evidence only.
-  8. `Leadership`
-  9. `Contact CTA` (`Energy Flow` banner leading to `/contact`)
-  10. `Footer`
+  2. `Intro / Who We Are` (`intro.tsx`)
+  3. `Solutions Overview` (`solutions.tsx` — all 7 core pillars in a 3+4 architectural grid)
+  4. `Operational Excellence` (`operational-excellence.tsx` — planning & management, procurement value chains, fabrication documentation traceability, NIPCO partnership)
+  5. `Featured Projects` (`projects.tsx` — verified capability/experience records linking to `/projects/[slug]`)
+  6. `Sustainability` (`sustainability.tsx` — HSE commitments, environmental responsibility, QHSE management system, CSR focuses)
+  7. `Contact CTA` (`contact-cta.tsx` leading to `/contact`)
+
+*Trust & Partnerships and Leadership live on `/who-we-are` rather than as standalone homepage modules.*
 
 #### 2. Who We Are (`/who-we-are`)
 * **Sections:** `Hero` -> `Company Overview` -> `Vision & Mission` -> `Leadership & Governance` -> `Operational Footprint (Nigeria & West Africa)` -> `Trust & Partnerships` -> `Contact CTA` -> `Footer`
@@ -308,4 +307,5 @@ Gradients represent physical industrial materials and energy transmission. Gener
 * **Version History:**
   * `v2.3`: Superseded seven-pillar architecture refinement.
   * `v2.4`: Aligned master architecture with v2.4 sitemap and canonical `/contact` route.
-  * `v2.5 (Current)`: Synced with shipped navigation (`site-header.tsx` frosted pill & dual logo switching), mobile `93svh` hero glider (`hero.tsx`), and global footer (`site-footer.tsx` permanently visible Quick Links & topographic backdrop).
+  * `v2.5`: Synced with initial navigation (`site-header.tsx`), hero glider (`hero.tsx`), and global footer (`site-footer.tsx`).
+  * `v2.6 (Current)`: Locked 7-module homepage (`Operational Excellence` before `Featured Projects`, `Sustainability` module 6), 3+4 Solutions grid replacing carousel, `100svh` hero, evidence-first project records, `verified`-flagged contact/partnership config, and placeholder legal routes (`/privacy`, `/terms`, `/cookies`).

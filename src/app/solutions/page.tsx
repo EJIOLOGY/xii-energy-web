@@ -1,4 +1,127 @@
-import { Solutions } from "@/components/sections/solutions";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { SOLUTION_PILLARS } from "@/data/solutions";
+import { PageHero } from "@/components/ui/page-hero";
+import { SectionHeader } from "@/components/ui/section-header";
+import { PillarCard } from "@/components/ui/pillar-card";
+import { ContactCta } from "@/components/sections/contact-cta";
+
+export const metadata: Metadata = {
+  title: "Solutions",
+  description:
+    "Explore all seven engineering, energy supply, marine logistics, inspection, and industrial fabrication pillars offered by XII Energy and Resources Limited.",
+  alternates: { canonical: "/solutions" },
+  openGraph: {
+    title: "Solutions | XII Energy and Resources Limited",
+    description:
+      "Explore all seven engineering, energy supply, marine logistics, inspection, and industrial fabrication pillars offered by XII Energy and Resources Limited.",
+    url: "/solutions",
+  },
+};
+
+const INTEGRATED_DELIVERY_STEPS = [
+  {
+    code: "01",
+    title: "Concept & Technical Liaison",
+    body: "Engineering planning from initial concept to commissioning across power networks, oil and gas liaison representation, and multidisciplinary offshore disciplines.",
+  },
+  {
+    code: "02",
+    title: "Value-Chain Sourcing & Logistics",
+    body: "Procurement across international and inland supply markets paired with bulk product storage, commercial fuel haulage, and NIPCO lubricant delivery.",
+  },
+  {
+    code: "03",
+    title: "Fabrication, Testing & Documentation",
+    body: "Specification welding, machining, and coating in S355 and 316L supported by physical inspection methods and client-ready traceability packages.",
+  },
+];
+
 export default function SolutionsPage() {
-  return <Solutions />;
+  return (
+    <>
+      <PageHero
+        eyebrow="SOLUTIONS GATEWAY • 07 PILLARS"
+        title="Multidisciplinary capabilities across power, hydrocarbons, engineering, and asset integrity."
+        description="XII Energy structures its services across seven distinct capability divisions—each accessible below with detailed sub-capabilities and project experience."
+        breadcrumbs={[{ label: "Solutions" }]}
+        domain="Precision Engineering"
+      />
+
+      {/* Seven-Pillar Service Matrix */}
+      <section
+        aria-labelledby="solutions-matrix-heading"
+        className="text-white py-16 sm:py-20 lg:py-24"
+        style={{ background: "var(--gradient-steel)" }}
+      >
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+          <SectionHeader
+            eyebrow="SERVICE ARCHITECTURE"
+            title="Seven Core Solution Pillars"
+            description="Select any division to review supported technical scopes, physical testing or material specifications, and related capabilities."
+            headingId="solutions-matrix-heading"
+            tone="dark"
+          />
+
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {SOLUTION_PILLARS.map((pillar) => (
+              <PillarCard key={pillar.slug} pillar={pillar} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Integrated Delivery Approach */}
+      <section
+        aria-labelledby="delivery-methodology-heading"
+        className="bg-white text-carbon py-16 sm:py-20 lg:py-24 border-b border-light-steel"
+      >
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+          <SectionHeader
+            eyebrow="INTEGRATED DELIVERY"
+            title="Connecting engineering coordination, sourcing, and verification."
+            headingId="delivery-methodology-heading"
+          />
+
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+            {INTEGRATED_DELIVERY_STEPS.map((step) => (
+              <article
+                key={step.code}
+                className="p-7 bg-light border border-light-steel rounded-xs"
+              >
+                <span className="font-mono text-xs font-semibold text-xii-green">
+                  STAGE / {step.code}
+                </span>
+                <h3 className="mt-3 font-heading font-bold text-xl text-abyssal">
+                  {step.title}
+                </h3>
+                <p className="mt-2.5 text-[15px] leading-[1.62] text-industrial-grey">
+                  {step.body}
+                </p>
+              </article>
+            ))}
+          </div>
+
+          <div className="mt-10 pt-8 border-t border-light-steel flex flex-wrap items-center justify-between gap-4">
+            <p className="text-[15.5px] text-industrial-grey">
+              Looking for capability profiles across all seven pillars?
+            </p>
+            <Link
+              href="/projects"
+              className="group inline-flex items-center gap-2 font-semibold text-xii-green hover:text-eng-green transition-colors py-1"
+            >
+              <span>View Portfolio &amp; Capability Experience</span>
+              <ArrowRight
+                className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-1"
+                aria-hidden="true"
+              />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <ContactCta />
+    </>
+  );
 }

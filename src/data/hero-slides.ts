@@ -2,8 +2,7 @@ export interface HeroSlide {
   id: string;
   code: string;
   domain: string;
-  headline: string;
-  highlight: string;
+  subHeadline: string;
   description: string;
   ctaLabel: string;
   ctaHref: string;
@@ -11,61 +10,62 @@ export interface HeroSlide {
   imageAlt: string;
 }
 
+export const HERO_CONSTANT_HEADLINE = {
+  lead: "Engineering Confidence.",
+  highlight: "Powering Progress.",
+} as const;
+
 export const HERO_SLIDES: HeroSlide[] = [
   {
-    id: "epc-authority",
+    id: "epc-power",
     code: "01",
-    domain: "Engineering, Procurement & Construction",
-    headline: "Engineering Confidence.",
-    highlight: "Powering Progress.",
+    domain: "EPC & Power Infrastructure",
+    subHeadline: "Turnkey power, EPC delivery, and energy infrastructure in Nigeria.",
     description:
-      "Delivering turnkey multidisciplinary EPC, offshore engineering, power infrastructure, and statutory asset integrity across Nigeria and West Africa.",
+      "Incorporated in Nigeria in October 2019, XII Energy delivers multidisciplinary EPC services, construction liaison, and concept-to-commissioning power generation and distribution systems.",
     ctaLabel: "Explore our solutions",
     ctaHref: "/solutions",
-    imageSrc: "/images/hero/slide-01-epc.png",
+    imageSrc: "/images/hero/slide-01-epc.webp",
     imageAlt:
-      "Offshore production platform and energy infrastructure at golden hour",
+      "Offshore production and energy engineering infrastructure at golden hour",
   },
   {
     id: "offshore-marine",
     code: "02",
-    domain: "Offshore & Marine Logistics",
-    headline: "Precision execution",
-    highlight: "from shore to deepwater",
+    domain: "Offshore Engineering & Haulage Logistics",
+    subHeadline: "Integrated engineering disciplines and dependable logistics handling.",
     description:
-      "Subsea pipeline engineering, offshore vessel support, marine base operations, and heavy industrial logistics engineered for zero-downtime reliability.",
-    ctaLabel: "Offshore & marine capabilities",
+      "Coordinating pipeline engineering and management, metering, process, construction, mechanical, and electrical engineering alongside commercial haulage and marine support contracts.",
+    ctaLabel: "View offshore engineering",
     ctaHref: "/solutions/offshore-engineering",
     imageSrc: "/images/hero/slide-02-offshore.avif",
     imageAlt:
-      "Offshore supply vessel operating alongside deepwater energy facility",
+      "Offshore vessel operating beside deepwater production facility",
   },
   {
     id: "petroleum-supply",
     code: "03",
-    domain: "Petroleum Products & Power",
-    headline: "Keeping industry",
-    highlight: "fueled and energized",
+    domain: "Petroleum Products & NIPCO Lubricants",
+    subHeadline: "Commercial refined fuel supply and diesel generator lubricants.",
     description:
-      "Bulk refined petroleum supply, depot storage logistics, and high-voltage power generation and distribution systems powering industrial growth.",
-    ctaLabel: "View energy & power solutions",
+      "Bulk storage and scheduled commercial delivery of PMS, AGO, DPK, and LPFO across Nigeria's south-west geo-political zone, backed by NIPCO PLC diesel generator lubricants.",
+    ctaLabel: "View petroleum supply",
     ctaHref: "/solutions/petroleum-products-supply",
-    imageSrc: "/images/hero/slide-03-petroleum.png",
+    imageSrc: "/images/hero/slide-03-petroleum.webp",
     imageAlt:
-      "Industrial fuel tanker and refined petroleum distribution terminal",
+      "Commercial fuel haulage tanker and petroleum storage distribution terminal",
   },
   {
-    id: "asset-integrity",
+    id: "integrity-fabrication",
     code: "04",
     domain: "Inspection, Integrity & Fabrication",
-    headline: "Certified integrity",
-    highlight: "for critical assets",
+    subHeadline: "NDT inspection methods and S355 / 316L fabrication to specification.",
     description:
-      "Advanced NDT, DPI, MPI, UTM, pressure testing, and heavy structural fabrication protecting high-consequence energy assets throughout their lifecycle.",
+      "Providing NDT, DPI, MPI, UTM, pressure testing, and rope access inspection support alongside custom-to-batch fabrication with full material traceability documentation.",
     ctaLabel: "Discover integrity services",
-    ctaHref: "/solutions/inspection-integrity-services",
+    ctaHref: "/solutions/inspection-integrity",
     imageSrc: "/images/hero/slide-04-integrity.jpg",
     imageAlt:
-      "Structural steel fabrication and non-destructive pipeline inspection",
+      "Industrial steel structure and asset integrity inspection setting",
   },
 ];

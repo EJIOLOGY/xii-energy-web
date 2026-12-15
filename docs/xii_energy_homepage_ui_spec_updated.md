@@ -1,6 +1,6 @@
-# XII Energy and Resources Limited — Master Homepage UI Specification & Design System (v2.5)
+# XII Energy and Resources Limited — Master Homepage UI Specification & Design System (v2.6)
 
-**Document Status:** Production Ready — Aligned with Sitemap v2.5, Architecture v2.5 & Shipped Foundation (`site-header.tsx`, `hero.tsx`, `intro.tsx`, `site-footer.tsx`)  
+**Document Status:** Production Ready — Aligned with Sitemap v2.6, Architecture v2.6 & Locked 7-Module Homepage  
 **Primary Breakpoints:** Desktop `1440px` (`1280px` Max Container, 12-Col Grid, `24px` Gutter) | Mobile `390px–440px` (`svh` Viewport Scaling, 4-Col Grid, `16px` Gutter)
 
 ---
@@ -56,48 +56,30 @@
 
 ---
 
-## 3. Complete Homepage UI Specification (Sections 01–10)
+## 3. Complete Homepage UI Specification (Locked 7 Content Modules)
 
-### Section 01: Hero (`src/components/sections/hero.tsx` — Shipped)
-- **Viewport Framing:** `h-[93svh] min-h-[600px]` on mobile (leaving a subtle peek of the Mission section below); `lg:h-[100svh] lg:max-h-[960px]` on desktop.
-- **Photography Layer:** Full-bleed `inset-0 h-full` industrial photography (`HERO_SLIDES` crossfade + subtle `7000ms` scale drift) with top header scrim (`from-[#14221C]/85`) and bottom vignette.
-- **Storyboard Card (`hero-glider-card`):**
-  - Mobile: Flush bottom-sheet overlay (`h-[52svh] min-h-[385px] rounded-t-[28px] border-t border-white/25`) with integrated progress-bar tabs and play/pause toggle at the bottom.
-  - Desktop: Centered floating glass card (`max-w-[1070px] rounded-2xl border border-white/25`) with glider controls floating beneath.
+### Module 01: Hero (`src/components/sections/hero.tsx`)
+- **Viewport Framing:** `h-[100svh] min-h-[580px] lg:min-h-[640px] lg:max-h-[960px]`.
+- **Photography Layer:** Full-bleed `inset-0 h-full` industrial photography (`HERO_SLIDES`) with top header scrim and bottom vignette; respects `prefers-reduced-motion` (no forced drift or autoplay).
+- **Storyboard Card (`hero-glider-card`):** Single stable `<h1>` (*Engineering Confidence. Powering Progress.*), user-controlled domain switcher tabs, visible Play/Pause control, and slide-specific capability descriptions & CTA.
 
-### Section 02: Who We Are / Mission (`src/components/sections/intro.tsx` — Shipped & Expandable)
-- **Current Foundation:** Clean white editorial band (`py-20 sm:py-24 lg:py-32`), `IBM Plex Mono` green eyebrow (`MISSION`), large `Manrope` positioning statement, and `Learn more about us ->` link to `/who-we-are`.
-- **Redesign Enhancement Scope:** Can be enriched with asymmetric editorial columns, incorporation/footprint telemetry, and Vision/Mission cards while keeping the clean white editorial breathing room (`48–55%` light balance).
+### Module 02: Who We Are / Intro (`src/components/sections/intro.tsx`)
+- **Structure:** Clean white editorial band pairing XII's verified mission/vision positioning and key company facts (incorporated October 2019; south-west downstream fuel supply; seven solution areas) with a direct link to `/who-we-are`.
 
-### Section 03: Solutions Overview (`src/components/sections/solutions.tsx` — 7 Pillars)
-- **Purpose:** Showcase all **7 Approved Capability Pillars** aligned 1:1 with `/solutions/*` routes:
-  1. `01` Power Generation & Distribution (`/solutions/power-generation-distribution`)
-  2. `02` Petroleum Products Supply (`/solutions/petroleum-products-supply`)
-  3. `03` Engineering, Procurement & Construction (`/solutions/epc-services`)
-  4. `04` Offshore Engineering (`/solutions/offshore-engineering`)
-  5. `05` Marine & Logistics (`/solutions/marine-logistics`)
-  6. `06` Inspection & Integrity Services (`/solutions/inspection-integrity`)
-  7. `07` Fabrication & Industrial Manufacturing (`/solutions/fabrication-industrial-manufacturing`)
-- **Design Direction (Baker Hughes x Technip Energies):** Dark `Secondary / Engineering_Steel_Dark` canvas (`#20282D` / `#14221C`), custom 24px duotone engineering SVGs, interactive capability preview / asymmetric bento or 3+4 architectural grid with `#B9D56A` hover border highlights and direct route links.
+### Module 03: Solutions Overview (`src/components/sections/solutions.tsx` — 7 Pillars)
+- **Purpose:** Showcase all **7 Approved Capability Pillars** aligned 1:1 with `/solutions/*` routes in a scannable **3+4 architectural grid** over a dark Engineering Steel surface (`#20282D` / `#14221C`), replacing the previous carousel.
 
-### Section 04: Featured Project Experience (`src/components/sections/projects.tsx`)
-- **Design Direction (Technip Energies):** Light editorial surface (`#F7F9F7`), 7-pillar discipline filter pills, 1 Flagship horizontal case study (`60/40` split) + 2 secondary project cards linking to `/projects/[slug]`, displaying verified scope and HSE/delivery metrics.
+### Module 04: Operational Excellence (`src/components/sections/operational-excellence.tsx`)
+- **4 Verified Pillars:** Project Planning & Management | Inland & International Value Chains | Fabrication Traceability Packages | Strategic NIPCO PLC Partnership.
+- **Design Direction:** `Secondary / Offshore_Horizon` (`#183B4B` / `#14221C`) dark authority band with `1px` structural grid dividers (zero unverified KPI counters or `"0 Harm"` claims).
 
-### Section 05: Operational Excellence (`src/components/sections/operational-excellence.tsx`)
-- **4 Core Pillars:** `HSE Culture` | `Project Controls` | `Quality Assurance (QA/QC)` | `Technical Partnerships`.
-- **Design Direction:** `Secondary / Offshore_Horizon` (`#183B4B`) authority band with interactive specification rows/tabs and exposed `1px` structural grid dividers.
+### Module 05: Featured Project Experience (`src/components/sections/projects.tsx`)
+- **Design Direction (Technip Energies):** Light editorial surface (`#F7F9F7`), capability overview records from `src/data/project.ts` (labelled honestly as company-profile capability records until verified case studies are approved), linking directly to `/projects/[slug]`.
 
-### Section 06: Safety & Sustainability (`src/components/sections/sustainability.tsx`)
-- **Design Direction (Technip Energies):** Light editorial split — `2 x 2` Governance tiles (`Goal Zero HSE`, `Environmental Stewardship`, `QHSE Management`, `Community & CSR`) paired with field safety photography and an overlapping dark HSE commitment card (`WHS 2015` compliance) linking to `/sustainability`.
+### Module 06: Sustainability (`src/components/sections/sustainability.tsx`)
+- **Design Direction (Technip Energies):** Light white editorial split (`#FFFFFF`) — left editorial positioning + visual frame, right `2 x 2` exposed `1px` structural grid presenting profile-backed HSE commitments, environmental responsibility, QHSE management system, and CSR core focuses linking to `/sustainability`.
 
-### Section 07: Trust & Partnerships (`src/components/sections/trust-partnerships.tsx`)
-- **Design Direction:** Crisp `#FFFFFF` bordered 4-column specification strip featuring verified alliances (**NIPCO PLC**, **Diatech Electrical Testing Solutions**, **Shah Engineers & Consultants Pvt. Ltd.**) + Joint Venture enquiry cell linking to `/contact`.
+### Module 07: Contact CTA (`src/components/sections/contact-cta.tsx`)
+- **Design Direction:** Full-bleed `Primary / XII_Authority_Band` topped by a `3px` `Signature / Precision_Border_Gradient` rule, `PROJECT & TENDER ENQUIRIES` mono eyebrow, `Primary / Lime_Signal_Surface` button (`#20282D` Carbon ink) routing to `/contact`.
 
-### Section 08: Leadership (`src/components/sections/leadership.tsx`)
-- **Design Direction (Technip Energies):** Dark `Engineering_Steel_Dark` dossier featuring Managing Director **Engr. Lawal Jubril (MBA, MNSE, MNICE, PMP.)**, executive portrait framed against `#183B4B`, verified track record, and `COREN` / `MNSE` / `MNICE` / `PMP` stamp badges linking to `/who-we-are#leadership`.
-
-### Section 09: Contact CTA (`src/components/sections/contact-cta.tsx`)
-- **Design Direction:** Full-bleed `Primary / XII_Authority_Band` topped by a `3px` `Signature / Precision_Border_Gradient` rule, `PROJECT & TENDER ENQUIRIES` mono eyebrow, `Primary / Lime_Signal_Surface` button (`#20282D` Carbon ink) routing to `/contact`, and direct Port Harcourt / Lagos desk contact details.
-
-### Section 10: Footer (`src/components/layout/site-footer.tsx` — Shipped)
-- Covered in Section 2.2 above.
+*(Header and Footer are shared global chrome and do not count as homepage content modules.)*

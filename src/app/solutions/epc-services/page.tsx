@@ -1,14 +1,24 @@
-export default function Page() {
-  return (
-    <section className="section">
-      <div className="container">
-        <p className="eyebrow">XII ENERGY & RESOURCES</p>
-        <h1>Engineering, Procurement & Construction</h1>
-        <p className="copy">
-          Page scaffold — populate from the approved architecture, UI
-          specification and verified company content.
-        </p>
-      </div>
-    </section>
-  );
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { getSolutionBySlug } from "@/data/solutions";
+import { SolutionDetailView } from "@/components/solutions/solution-detail-view";
+
+const pillar = getSolutionBySlug("epc-services");
+
+export const metadata: Metadata = pillar
+  ? {
+      title: pillar.title,
+      description: pillar.summary,
+      alternates: { canonical: pillar.href },
+      openGraph: {
+        title: `${pillar.title} | XII Energy`,
+        description: pillar.summary,
+        url: pillar.href,
+      },
+    }
+  : {};
+
+export default function EpcServicesPage() {
+  if (!pillar) notFound();
+  return <SolutionDetailView pillar={pillar} />;
 }

@@ -1,1 +1,181 @@
-export default function Page(){return <section className="section"><div className="container"><p className="eyebrow">XII ENERGY & RESOURCES</p><h1>Sustainability</h1><p className="copy">Page scaffold — populate from the approved architecture, UI specification and verified company content.</p></div></section>}
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight, ShieldCheck, Leaf, ClipboardCheck, Users } from "lucide-react";
+import { SITE_CONFIG } from "@/data/site-config";
+import { PageHero } from "@/components/ui/page-hero";
+import { SectionHeader } from "@/components/ui/section-header";
+import { CapabilityList } from "@/components/ui/capability-list";
+import { ContactCta } from "@/components/sections/contact-cta";
+
+export const metadata: Metadata = {
+  title: "Sustainability & QHSE",
+  description:
+    "Health, safety, environmental responsibility, QHSE management approach, and five CSR core focuses of XII Energy and Resources Limited.",
+  alternates: { canonical: "/sustainability" },
+  openGraph: {
+    title: "Sustainability & QHSE | XII Energy and Resources Limited",
+    description:
+      "Health, safety, environmental responsibility, QHSE management approach, and five CSR core focuses of XII Energy and Resources Limited.",
+    url: "/sustainability",
+  },
+};
+
+export default function SustainabilityPage() {
+  const { qhse, csrFocuses } = SITE_CONFIG;
+
+  return (
+    <>
+      <PageHero
+        eyebrow="QHSE & SUSTAINABILITY"
+        title="Health, safety, environmental protection, and social responsibility."
+        description="XII Energy's sustainability and QHSE commitments focus on maintaining safe workplaces, minimising crude oil environmental impact, and upholding ethical standards across host communities."
+        breadcrumbs={[{ label: "Sustainability" }]}
+        domain="Energy Flow"
+      />
+
+      {/* HSE Policy & Safety Commitments */}
+      <section
+        aria-labelledby="hse-policy-heading"
+        className="bg-white text-carbon py-16 sm:py-20 lg:py-24 border-b border-light-steel"
+      >
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+          <SectionHeader
+            eyebrow="HEALTH & SAFETY COMMITMENT"
+            title="Shared workplace safety responsibilities across management and personnel."
+            description="XII Energy is committed to complying with applicable health and safety legislation while eliminating or minimising hazards so far as reasonably practicable."
+            headingId="hse-policy-heading"
+          />
+
+          <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div className="lg:col-span-7 p-6 sm:p-8 bg-light border border-light-steel rounded-xs">
+              <div className="flex items-center gap-3 mb-5">
+                <ShieldCheck className="w-5 h-5 text-xii-green" aria-hidden="true" />
+                <h3 className="font-heading font-bold text-xl text-abyssal">
+                  Company Safety Commitments
+                </h3>
+              </div>
+              <CapabilityList items={[...qhse.safetyCommitments]} />
+            </div>
+
+            <div className="lg:col-span-5 p-6 sm:p-8 bg-light border border-light-steel rounded-xs">
+              <div className="flex items-center gap-3 mb-5">
+                <Users className="w-5 h-5 text-xii-green" aria-hidden="true" />
+                <h3 className="font-heading font-bold text-xl text-abyssal">
+                  Worker Safety Responsibilities
+                </h3>
+              </div>
+              <CapabilityList items={[...qhse.workerResponsibilities]} />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Environmental Responsibility & QHSE Management */}
+      <section
+        aria-labelledby="env-qhse-heading"
+        className="text-white py-16 sm:py-20 lg:py-24"
+        style={{ background: "var(--gradient-offshore)" }}
+      >
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+          <SectionHeader
+            eyebrow="ENVIRONMENT & QHSE SYSTEM"
+            title="Environmental stewardship and continuous QHSE improvement."
+            headingId="env-qhse-heading"
+            tone="dark"
+          />
+
+          <div className="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <article className="p-7 sm:p-8 bg-abyssal/90 border border-metallic/20 rounded-xs">
+              <div className="flex items-center gap-3 mb-5">
+                <Leaf className="w-5 h-5 text-growth-lime" aria-hidden="true" />
+                <h3 className="font-heading font-bold text-xl text-white">
+                  Environmental Responsibility
+                </h3>
+              </div>
+              <CapabilityList
+                items={[...qhse.environmentalResponsibility]}
+                tone="dark"
+              />
+            </article>
+
+            <article className="p-7 sm:p-8 bg-abyssal/90 border border-metallic/20 rounded-xs">
+              <div className="flex items-center gap-3 mb-5">
+                <ClipboardCheck
+                  className="w-5 h-5 text-growth-lime"
+                  aria-hidden="true"
+                />
+                <h3 className="font-heading font-bold text-xl text-white">
+                  QHSE Management Approach
+                </h3>
+              </div>
+              <CapabilityList items={[...qhse.managementSystem]} tone="dark" />
+            </article>
+          </div>
+        </div>
+      </section>
+
+      {/* CSR Core Focuses */}
+      <section
+        aria-labelledby="csr-heading"
+        className="bg-light text-carbon py-16 sm:py-20 lg:py-24 border-b border-light-steel"
+      >
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+          <SectionHeader
+            eyebrow="CORPORATE SOCIAL RESPONSIBILITY"
+            title="Five CSR core focuses guiding community and business conduct."
+            description="Alongside our core CSR framework, XII Energy upholds respect for human and cultural diversity and works to eradicate discrimination, degrading labour, child labour, and forced labour."
+            headingId="csr-heading"
+          />
+
+          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-light-steel border border-light-steel rounded-xs overflow-hidden">
+            {csrFocuses.map((item) => (
+              <article
+                key={item.code}
+                className="bg-white p-7 flex flex-col justify-between"
+              >
+                <div>
+                  <span className="font-mono text-xs font-semibold text-xii-green">
+                    CSR / {item.code}
+                  </span>
+                  <h3 className="mt-3 font-heading font-bold text-lg text-abyssal">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2.5 text-[14.5px] leading-[1.6] text-industrial-grey">
+                    {item.description}
+                  </p>
+                </div>
+                <div className="mt-6 h-0.5 w-8 bg-xii-green" />
+              </article>
+            ))}
+
+            <div className="bg-abyssal text-white p-7 flex flex-col justify-between">
+              <div>
+                <span className="font-mono text-xs font-semibold text-growth-lime">
+                  DOCUMENTATION REQUESTS
+                </span>
+                <h3 className="mt-3 font-heading font-bold text-lg text-white">
+                  Contract &amp; QHSE Records
+                </h3>
+                <p className="mt-2.5 text-[14.5px] leading-[1.6] text-metallic">
+                  Project-specific QHSE documentation and inspection records can
+                  be requested through our commercial team during tender review.
+                </p>
+              </div>
+              <div className="mt-6">
+                <Link
+                  href="/contact?type=project"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-growth-lime hover:text-white transition-colors py-1"
+                >
+                  <span>Request Documentation</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <ContactCta />
+    </>
+  );
+}

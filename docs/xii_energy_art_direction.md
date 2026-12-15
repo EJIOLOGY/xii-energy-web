@@ -1,8 +1,8 @@
-# XII Energy Website Art Direction v1.2
+# XII Energy Website Art Direction v1.3
 
 ## Document Status
 
-Production Ready — Aligned with Sitemap v2.5, Master Architecture v2.5, and Shipped Foundation Chrome (`site-header.tsx`, `hero.tsx`, `site-footer.tsx`).
+Production Ready — Aligned with Sitemap v2.6, Master Architecture v2.6, and Shipped Foundation Chrome.
 
 ### Purpose
 
@@ -157,9 +157,9 @@ Do not make the site predominantly green:
 | Section | Reference | Direction |
 |---|---|---|
 | Navbar | Chevron | Mobile: hamburger at left, XII logo centered (`1fr auto 1fr`), search at right. Desktop: 3-column symmetric corporate nav with centered logo that transitions into a floating frosted-glass pill (`bg-white/75 backdrop-blur-xl rounded-full`) on scroll or light inner pages. |
-| Hero visual | Chevron | Immersive full-bleed (`93svh` mobile / `100svh` desktop) image-led hero, strong scale, layered scrim, frosted glass storyboard glider (`rounded-t-[28px]` bottom sheet on mobile; `rounded-2xl` floating card on desktop), and clear CTA. |
-| Hero content | BellOil | Concise message hierarchy and content approach, adapted to XII's own brand voice. |
-| Solutions | Baker Hughes + Technip Energies | Engineering-led capability layouts across all 7 pillars, structured cards, technical imagery, and clear service pathways. |
+| Hero visual | Chevron | Immersive full-bleed (`100svh` mobile & desktop) image-led hero, single stable `<h1>`, layered scrim, frosted glass storyboard glider (`rounded-t-[26px]` bottom sheet on mobile; `rounded-2xl` floating card on desktop), and clear CTA. |
+| Hero content | BellOil | Concise message hierarchy and content approach, adapted to XII's own verified company facts. |
+| Solutions | Baker Hughes + Technip Energies | Engineering-led 3+4 architectural capability grid across all 7 pillars, technical imagery/fallbacks, and clear service pathways. |
 | Projects | Technip Energies | Case-study storytelling, project visuals, scope, project facts, and delivery evidence. |
 | Leadership | Technip Energies | Executive profiles, professional portraiture, experience, governance, and credibility. |
 | Sustainability | Technip Energies | Structured sustainability/HSE/environmental narrative; factual, supportable claims only. |

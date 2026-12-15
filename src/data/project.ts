@@ -1,149 +1,274 @@
-export type PillarFilter =
-  | "All"
-  | "Power Generation & Distribution"
-  | "Petroleum Products Supply"
-  | "EPC Services"
-  | "Offshore Engineering"
-  | "Marine & Logistics"
-  | "Inspection & Integrity"
-  | "Fabrication & Industrial Manufacturing";
+export type PillarFilterId =
+  | "all"
+  | "power-generation-distribution"
+  | "petroleum-products-supply"
+  | "epc-services"
+  | "offshore-engineering"
+  | "marine-logistics"
+  | "inspection-integrity"
+  | "fabrication-industrial-manufacturing";
 
-export const PROJECT_FILTERS: PillarFilter[] = [
-  "All",
-  "Power Generation & Distribution",
-  "Petroleum Products Supply",
-  "EPC Services",
-  "Offshore Engineering",
-  "Marine & Logistics",
-  "Inspection & Integrity",
-  "Fabrication & Industrial Manufacturing",
-];
+export interface ProjectEvidence {
+  source: "company-profile" | "owner-supplied";
+  reference: string;
+  verified: boolean;
+  clientPermission?: boolean;
+}
 
 export interface ProjectRecord {
   slug: string;
   title: string;
-  pillar: Exclude<PillarFilter, "All">;
-  recordType: "Capability & Delivery Profile" | "Verified Case Study";
-  sector: string;
-  location: string;
+  pillarSlug: Exclude<PillarFilterId, "all">;
+  pillarLabel: string;
+  recordType: "capability" | "case-study";
+  sector?: string;
+  client?: string;
+  dateRange?: string;
+  location?: string;
   summary: string;
-  challenge: string;
-  executionScope: string[];
-  outcomes: string[];
-  image: string;
+  scope: string[];
+  challenge?: string;
+  executionApproach?: string;
+  outcomes?: string[];
+  image: {
+    src: string;
+    alt: string;
+  } | null;
   fallbackGradient: string;
-  relatedSolutionSlug: string;
+  relatedSolutionSlug: Exclude<PillarFilterId, "all">;
+  evidence: ProjectEvidence;
 }
 
+/**
+ * Capability records drawn directly from XII Energy's Company Profile.
+ * No fabricated project names, clients, locations, dates, contract values,
+ * or performance outcomes are included. Verified case studies (recordType: "case-study"
+ * with evidence.verified === true) can be appended here once owner-approved.
+ */
 export const PROJECTS: ProjectRecord[] = [
   {
-    slug: "substation-captive-power-distribution-infrastructure",
+    slug: "power-generation-and-distribution-capability",
     title:
-      "Substation, Underground Distribution & Captive Power Infrastructure",
-    pillar: "Power Generation & Distribution",
-    recordType: "Capability & Delivery Profile",
-    sector: "Industrial Power & Utility Infrastructure",
-    location: "South-South & South-West Nigeria",
+      "Turnkey Small-to-Medium Power Generation, Mini-Grids & Distribution Systems",
+    pillarSlug: "power-generation-distribution",
+    pillarLabel: "Power Generation & Distribution",
+    recordType: "capability",
+    sector: "Power Generation, Transmission & Distribution",
     summary:
-      "End-to-end engineering, installation, protection testing, and commissioning of medium-voltage substations, underground cabling networks, and industrial captive power systems.",
-    challenge:
-      "Industrial and commercial energy facilities require uninterrupted power distribution with strict fault-protection coordination and minimal commissioning downtime.",
-    executionScope: [
-      "MV/LV switchgear installation, transformer termination, and earthing grid deployment",
-      "Underground armoured cable trenching, jointing, and high-voltage insulation testing",
-      "Protection relay calibration, load-bank testing, and generator synchronization",
+      "Customised turnkey power solutions, engineering consulting, concept-to-commissioning transmission planning, and EPC/O&M across overhead and underground distribution networks.",
+    scope: [
+      "Customised turnkey power solutions for small-to-medium scale power plants",
+      "Engineering consulting services for power generation facilities of varied types and sizes",
+      "Concept-to-commissioning transmission and distribution engineering from mini-grids and substations to extra-high-voltage backbone",
+      "Off-grid EPC and operations & maintenance (O&M) for overhead and underground distribution systems",
     ],
-    outcomes: [
-      "Commissioned to IEC/IEEE electrical safety and testing standards",
-      "Full Factory & Site Acceptance Test (FAT/SAT) documentation handed over",
-      "Supported by strategic NIPCO diesel-generator lubricant supply for prime power reliability",
-    ],
-    image: "/images/projects/power-substation.jpg",
+    image: null,
     fallbackGradient:
-      "linear-gradient(125deg, #14221C 0%, #13753C 55%, #2C8548 100%)",
+      "linear-gradient(135deg, #112019 0%, #183B4B 55%, #13753C 100%)",
     relatedSolutionSlug: "power-generation-distribution",
+    evidence: {
+      source: "company-profile",
+      reference: "XII Energy Company Profile — Power Generation & Distribution",
+      verified: true,
+    },
   },
   {
-    slug: "downstream-bulk-fuel-and-industrial-lubricant-logistics",
-    title: "Downstream Bulk Petroleum Supply & NIPCO Lubricant Distribution",
-    pillar: "Petroleum Products Supply",
-    recordType: "Capability & Delivery Profile",
-    sector: "Downstream Energy & Industrial Supply",
-    location: "Port Harcourt & Lagos Corridors",
-    summary:
-      "Integrated sourcing, quality verification, and scheduled bulk delivery of AGO, PMS, DPK, LPFO, and NIPCO industrial diesel-generator lubricants.",
-    challenge:
-      "Continuous industrial and marine operations depend on verified fuel specifications, transparent custody transfer, and uninterrupted replenishment across regional depots.",
-    executionScope: [
-      "Bulk allocation and quality-certified haulage of AGO, PMS, DPK, and LPFO",
-      "Strategic distribution of NIPCO PLC lubricants for heavy-duty industrial generators",
-      "Metered discharge verification and batch Certificate of Analysis (CoA) tracking",
-    ],
-    outcomes: [
-      "Consistent fuel and lubricant specification assurance across industrial client sites",
-      "Streamlined inventory scheduling reducing emergency stock-out exposure",
-      "Full regulatory compliance with downstream safety and haulage protocols",
-    ],
-    image: "/images/projects/petroleum-logistics.jpg",
-    fallbackGradient:
-      "linear-gradient(125deg, #20282D 0%, #13753C 65%, #78A94C 100%)",
-    relatedSolutionSlug: "petroleum-products-supply",
-  },
-  {
-    slug: "offshore-pipeline-process-and-metering-engineering",
-    title: "Offshore Pipeline, Process & Fiscal Metering Engineering Support",
-    pillar: "Offshore Engineering",
-    recordType: "Capability & Delivery Profile",
-    sector: "Upstream & Midstream Offshore Assets",
-    location: "Niger Delta & Offshore Nigeria",
-    summary:
-      "Multidisciplinary offshore engineering covering pipeline tie-in design, process engineering, fiscal metering instrumentation, and mechanical/electrical topside integration.",
-    challenge:
-      "Brownfield offshore upgrades demand tight dimensional tolerance, rigorous technical safety reviews, and constructible workpacks aligned with marine campaign windows.",
-    executionScope: [
-      "Pipeline stress analysis, tie-in spool design, and mechanical/structural engineering",
-      "Instrumentation, control loop verification, and custody-transfer metering packages",
-      "Offshore electrical distribution and hazardous-area equipment integration",
-    ],
-    outcomes: [
-      "Constructible engineering deliverables aligned with API, ASME, and DNV codes",
-      "Integrated multidisciplinary clash resolution prior to offshore mobilization",
-      "Comprehensive technical safety and commissioning documentation",
-    ],
-    image: "/images/projects/offshore-platform.jpg",
-    fallbackGradient:
-      "linear-gradient(125deg, #183B4B 0%, #20282D 65%, #2C8548 100%)",
-    relatedSolutionSlug: "offshore-engineering",
-  },
-  {
-    slug: "structural-steel-s355-316l-fabrication-and-ndt-assurance",
+    slug: "downstream-petroleum-supply-and-nipco-lubricants",
     title:
-      "S355 / 316L Structural & Piping Fabrication with Full NDT Traceability",
-    pillar: "Fabrication & Industrial Manufacturing",
-    recordType: "Capability & Delivery Profile",
-    sector: "Heavy Industrial & Oilfield Fabrication",
-    location: "Port Harcourt Fabrication Yard",
+      "Commercial Petroleum Supply (PMS, AGO, DPK, LPFO) & NIPCO Lubricant Logistics",
+    pillarSlug: "petroleum-products-supply",
+    pillarLabel: "Petroleum Products Supply",
+    recordType: "capability",
+    sector: "Downstream Supply & Haulage",
     summary:
-      "Code-compliant structural steel and stainless 316L piping fabrication supported by qualified WPS/PQR welding, protective coatings, and full NDT inspection.",
-    challenge:
-      "Critical process skids and structural assemblies require verifiable heat-number traceability, zero-defect weld integrity, and marine-grade corrosion protection.",
-    executionScope: [
-      "Structural S355 steelwork and 316L stainless steel process piping spool fabrication",
-      "MPI, DPI, Ultrasonic Testing (UT), and hydrostatic pressure verification",
-      "Surface preparation and multi-coat protective industrial painting systems",
+      "Commercial-quantity haulage and supply of PMS, AGO, DPK, and LPFO across the south-west geo-political zone, supported by storage tank reserves and diesel generator lubricants via NIPCO PLC.",
+    scope: [
+      "Commercial supply and haulage of PMS, AGO, DPK, and LPFO to stations across the south-west geo-political zone",
+      "Storage tank reserves maintaining consistent product availability and scheduled dispatch",
+      "Strategic partnership with NIPCO PLC supplying mono-grade and multi-grade diesel generator lubricants on short notice",
     ],
-    outcomes: [
-      "Complete Mill Test Certificate (MTC) and weld-map traceability dossiers",
-      "Verified dimensional accuracy and coating Dry Film Thickness (DFT) compliance",
-      "Delivery-ready industrial assemblies engineered for harsh coastal service",
+    image: {
+      src: "/images/hero/slide-03-petroleum.webp",
+      alt: "Fuel distribution tanker and downstream haulage logistics",
+    },
+    fallbackGradient:
+      "linear-gradient(135deg, #14221C 0%, #20282D 55%, #2C8548 100%)",
+    relatedSolutionSlug: "petroleum-products-supply",
+    evidence: {
+      source: "company-profile",
+      reference:
+        "XII Energy Company Profile — Petroleum Products Marketing & Supply",
+      verified: true,
+    },
+  },
+  {
+    slug: "epc-construction-liaison-and-bts-transmission-delivery",
+    title:
+      "Multidisciplinary EPC Contracting, Construction Liaison & BTS Transmission Supply",
+    pillarSlug: "epc-services",
+    pillarLabel: "Engineering, Procurement & Construction (EPC)",
+    recordType: "capability",
+    sector: "Oil, Gas, Power & Telecommunications Infrastructure",
+    summary:
+      "Independent EPC execution and client construction liaison representation in oil, gas, and power, alongside inland/international procurement and BTS transmission equipment supply and installation.",
+    scope: [
+      "Independent Engineering, Procurement and Construction Services across core disciplines",
+      "Construction liaison representation for clients developing oil & gas and power facilities",
+      "Procurement across international and inland value chains with sourcing and consulting agencies",
+      "Supply and installation of transmission equipment for Base Transceiver Station (BTS) sites",
     ],
-    image: "/images/projects/fabrication-yard.jpg",
+    image: {
+      src: "/images/hero/slide-01-epc.webp",
+      alt: "Energy and infrastructure engineering installation environment",
+    },
+    fallbackGradient:
+      "linear-gradient(135deg, #0E1B15 0%, #183A27 60%, #78A94C 100%)",
+    relatedSolutionSlug: "epc-services",
+    evidence: {
+      source: "company-profile",
+      reference:
+        "XII Energy Company Profile — Engineering, Procurement & Construction",
+      verified: true,
+    },
+  },
+  {
+    slug: "offshore-multidisciplinary-engineering-integration",
+    title:
+      "Offshore Pipeline, Metering, Process, Construction, Structural & Electrical Engineering",
+    pillarSlug: "offshore-engineering",
+    pillarLabel: "Offshore Engineering",
+    recordType: "capability",
+    sector: "Offshore & Hydrocarbon Engineering",
+    summary:
+      "Integrated offshore engineering capabilities uniting pipeline management, instrumentation and metering, process, construction, mechanical and structural, and electrical engineering.",
+    scope: [
+      "Pipeline Engineering and Management",
+      "Instrumentation Engineering and Metering",
+      "Process Engineering",
+      "Construction Engineering",
+      "Mechanical and Structural Engineering",
+      "Electrical & Electronics Engineering",
+    ],
+    image: {
+      src: "/images/hero/slide-02-offshore.avif",
+      alt: "Offshore energy facility and coastal horizon",
+    },
+    fallbackGradient:
+      "linear-gradient(135deg, #10242B 0%, #14221C 58%, #13753C 100%)",
+    relatedSolutionSlug: "offshore-engineering",
+    evidence: {
+      source: "company-profile",
+      reference: "XII Energy Company Profile — Offshore Engineering Services",
+      verified: true,
+    },
+  },
+  {
+    slug: "haulage-logistics-and-marine-supply-support",
+    title:
+      "Haulage, Logistics Handling & Marine-Sector Manufacturing Support",
+    pillarSlug: "marine-logistics",
+    pillarLabel: "Marine & Logistics",
+    recordType: "capability",
+    sector: "Haulage, Logistics & Marine Support",
+    summary:
+      "Commercial fuel haulage, coordinated logistics handling, and component manufacturing support contracts serving the marine and engineering industries.",
+    scope: [
+      "Commercial haulage and logistics services across refined petroleum distribution",
+      "Responsive logistics handling and dispatch management to client locations",
+      "Manufacturing contracts for custom items and component batches serving the marine and engineering sector",
+    ],
+    image: null,
+    fallbackGradient:
+      "linear-gradient(125deg, #183B4B 0%, #2A4B5C 52%, #2C8548 100%)",
+    relatedSolutionSlug: "marine-logistics",
+    evidence: {
+      source: "company-profile",
+      reference:
+        "XII Energy Company Profile — Overview, Haulage & Fabrication Sections",
+      verified: true,
+    },
+  },
+  {
+    slug: "ndt-and-asset-integrity-inspection-suite",
+    title:
+      "NDT, Pressure Testing, Ultrasonic Thickness & Statutory Inspection Support",
+    pillarSlug: "inspection-integrity",
+    pillarLabel: "Inspection & Integrity Services",
+    recordType: "capability",
+    sector: "Oil & Gas, Marine, Ports & Industrial Assets",
+    summary:
+      "Asset statutory inspection support, safety operations supervision, maintenance solutions, and nine inspection methods covering NDT, DPI, MPI, RT, UTM, VT, CITI, RAI, and pressure testing.",
+    scope: [
+      "Non-Destructive Testing (NDT), Dye Penetration Inspection (DPI), and Magnetic Particle Inspection (MPI)",
+      "Pressure testing of pipelines and pressure vessels alongside Vacuum Test (VT)",
+      "Concrete Integrity Test Inspection (CITI), Rope Access Inspection (RAI), Radiographic Inspection (RT), and Ultrasonic Thickness Measurement (UTM)",
+      "Statutory inspection and certification support, safety supervision, and procurement advisory for Oil & Gas, Marine, Ship Owners, Port Authorities, and Asset owners",
+    ],
+    image: {
+      src: "/images/hero/slide-04-integrity.jpg",
+      alt: "Structural steel and engineering integrity inspection",
+    },
+    fallbackGradient:
+      "linear-gradient(110deg, #20282D 0%, #39434A 58%, #13753C 100%)",
+    relatedSolutionSlug: "inspection-integrity",
+    evidence: {
+      source: "company-profile",
+      reference:
+        "XII Energy Company Profile — Inspection, Maintenance & Reliability Testing",
+      verified: true,
+    },
+  },
+  {
+    slug: "s355-and-316l-fabrication-machining-and-traceability",
+    title:
+      "S355 & 316L Fabrication, Machining, Welding & Documentation Delivery",
+    pillarSlug: "fabrication-industrial-manufacturing",
+    pillarLabel: "Fabrication & Industrial Manufacturing",
+    recordType: "capability",
+    sector: "Marine & Engineering Manufacturing",
+    summary:
+      "Specification fabrication, machining, welding, and coating from structural S355 to 316L alloys across custom single items and component batches with client-ready documentation packages.",
+    scope: [
+      "Fabrication, machining, welding, and protective coating from quotation through delivery",
+      "Component execution across material grades from structural S355 to exotics such as 316L",
+      "Custom single components and production batches for the marine and engineering industries",
+      "Full contract documentation package containing material traceability, inspection reports, and associated certification to client requirements",
+    ],
+    image: null,
     fallbackGradient:
       "linear-gradient(125deg, #20282D 0%, #39434A 55%, #183B4B 100%)",
     relatedSolutionSlug: "fabrication-industrial-manufacturing",
+    evidence: {
+      source: "company-profile",
+      reference: "XII Energy Company Profile — Manufacturing & Fabrication",
+      verified: true,
+    },
   },
 ];
 
+export function getPublishedProjects(): ProjectRecord[] {
+  return PROJECTS.filter((item) => item.evidence.verified);
+}
+
+export function getFeaturedProjects(limit = 3): ProjectRecord[] {
+  return getPublishedProjects().slice(0, limit);
+}
+
+export function getProjectsByPillar(pillarSlug: PillarFilterId): ProjectRecord[] {
+  const published = getPublishedProjects();
+  if (pillarSlug === "all") return published;
+  return published.filter((item) => item.pillarSlug === pillarSlug);
+}
+
 export function getProjectBySlug(slug: string): ProjectRecord | undefined {
-  return PROJECTS.find((p) => p.slug === slug);
+  return getPublishedProjects().find((item) => item.slug === slug);
+}
+
+export function getRelatedProjects(
+  current: ProjectRecord,
+  limit = 2,
+): ProjectRecord[] {
+  return getPublishedProjects()
+    .filter((item) => item.slug !== current.slug)
+    .slice(0, limit);
 }

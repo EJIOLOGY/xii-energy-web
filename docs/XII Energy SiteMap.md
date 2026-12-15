@@ -1,7 +1,7 @@
-# XII Energy and Resources Limited — Sitemap (v2.5)
+# XII Energy and Resources Limited — Sitemap (v2.6)
 
-**Document Status:** Approved sitemap aligned with Master Brand & Site Architecture v2.5 and shipped foundation components (`site-header.tsx`, `hero.tsx`, `site-footer.tsx`).  
-**Architecture Basis:** Seven approved solution pillars; canonical contact route `/contact`; consolidated corporate pages and one dynamic project case-study template.  
+**Document Status:** Approved sitemap aligned with Master Brand & Site Architecture v2.6, Revision 2 Master Build Prompt, and shipped foundation components.  
+**Architecture Basis:** Seven approved solution pillars; canonical contact route `/contact`; seven-module homepage; evidence-first project model and placeholder legal routes.  
 **Creative North Star:** *Engineering Confidence. Powering Progress.*
 
 ---
@@ -140,23 +140,22 @@ XII Energy and Resources Limited
 
 **Purpose:** Establish immediate corporate credibility, technical scale and project-delivery confidence.
 
-**Hero (`src/components/sections/hero.tsx` — Implemented):**
-- Interactive multi-slide storyboard glider (`HERO_SLIDES`) led by **Engineering Confidence. Powering Progress.**
-- Full-bleed industrial photography (`h-[93svh]` on mobile, `h-[100svh]` on desktop) paired with a frosted glass storyboard card (`hero-glider-card` — flush `rounded-t-[28px]` bottom sheet `h-[52svh]` on mobile; centered `rounded-2xl` floating card on desktop) and timed progress-bar glider controls.
+**Hero (`src/components/sections/hero.tsx`):**
+- Interactive multi-slide storyboard glider (`HERO_SLIDES`) with a single stable `<h1>` (**Engineering Confidence. Powering Progress.**) and user-controlled domain tabs + Play/Pause toggle (honouring `prefers-reduced-motion`).
+- Full-bleed industrial photography (`h-[100svh]` across mobile and desktop) paired with a frosted glass storyboard card (`hero-glider-card`).
 - Direct slide CTAs linking into core capabilities and `/contact`.
 
-**Homepage section order:**
+**Homepage module order (Locked at 7 content modules):**
 
 1. Hero
-2. Who We Are (`intro.tsx` — Mission positioning & `/who-we-are` link)
-3. Solutions Overview — all seven solution pillars, each linking to its detail page
-4. Featured Project Experience
-5. Operational Excellence — HSE Culture, Project Controls, Quality Assurance, Technical Partnerships
-6. Safety & Sustainability
-7. Trust & Partnerships
-8. Leadership
-9. Contact CTA — links to `/contact`
-10. Footer
+2. Intro / Who We Are (`intro.tsx` — Mission positioning, incorporation context & `/who-we-are` link)
+3. Solutions Overview (`solutions.tsx` — all seven solution pillars in an accessible 3+4 architectural grid)
+4. Operational Excellence (`operational-excellence.tsx` — planning & management, procurement value chain, fabrication documentation traceability, NIPCO strategic partnership)
+5. Featured Projects (`projects.tsx` — capability overview records from `src/data/project.ts`, linking to `/projects/[slug]`)
+6. Sustainability (`sustainability.tsx` — QHSE commitment, environmental responsibility, management system, CSR core focuses, linking to `/sustainability`)
+7. Contact CTA (`contact-cta.tsx` — links to `/contact`)
+
+Header and Footer remain shared global chrome and do not count as content modules. Trust & Partnerships and Leadership belong on `/who-we-are`.
 
 ### 5.2 Who We Are (`/who-we-are`)
 **Sections:** Hero -> Company Overview -> Vision & Mission -> Leadership & Governance -> Operational Footprint (Nigeria & West Africa) -> Trust & Partnerships -> Contact CTA -> Footer.
@@ -165,15 +164,18 @@ XII Energy and Resources Limited
 **Sections:** Hero -> Solutions Overview -> Seven-Pillar Service Matrix -> Integrated Delivery Methodology -> Operational Excellence -> Contact CTA -> Footer.
 
 ### 5.4 Projects (`/projects`)
-**Sections:** Hero -> Featured Project Experience -> Filterable Portfolio Grid -> Contact CTA -> Footer.  
-**Filter taxonomy:** `All` | `Power Generation & Distribution` | `Petroleum Products Supply` | `EPC Services` | `Offshore Engineering` | `Marine & Logistics` | `Inspection & Integrity` | `Fabrication & Industrial Manufacturing`  
-**Dynamic project template (`/projects/[slug]`):** Project Hero & Verified Project Facts -> Challenge & Engineering Scope -> Execution & HSE Outcomes -> Related Projects -> Contact CTA.
+**Sections:** Hero -> Portfolio & Capability Overview -> Filterable Grid -> Contact CTA.  
+**Filter taxonomy:** `All` | `Power & Distribution` | `Petroleum Supply` | `EPC Services` | `Offshore Engineering` | `Marine & Logistics` | `Inspection & Integrity` | `Fabrication & Manufacturing` (derived centrally from `src/data/solutions.ts`).  
+**Dynamic project template (`/projects/[slug]`):** Capability / Case Study Hero -> Scope & Technical Context -> Related Solution -> Related Records -> Contact CTA. Unknown slugs return `notFound()`.
 
 ### 5.5 Sustainability (`/sustainability`)
-**Sections:** Hero -> HSE Policy & Safety Culture -> Environmental Responsibility -> Quality Assurance (QA/QC) -> Corporate Social Responsibility -> Certifications & Regulatory Compliance -> Contact CTA -> Footer.
+**Sections:** Hero -> HSE Policy & Commitments -> Environmental Responsibility -> QHSE Management Approach -> Corporate Social Responsibility (5 Core Focuses) -> Contact CTA.
 
 ### 5.6 Contact (`/contact`)
-**Sections:** Hero -> Office Locations & Coordinates -> Direct Enquiry Routing (Project Discussions / Partnership Enquiries / General Enquiries) -> Structured Enquiry Form -> Footer.
+**Sections:** Hero -> Enquiry Routing (Project & Tender / Partnership / General) -> Accessible Structured Enquiry Form (`sendEnquiry()` Resend boundary) -> Verified Contact Details (when owner-verified) -> Footer.
+
+### 5.7 Legal Placeholder Routes (`/privacy`, `/terms`, `/cookies`)
+Placeholder routes driven by `src/data/legal.ts`, marked `noindex` and omitted from `sitemap.xml` until approved legal text is added.
 
 ---
 
@@ -226,4 +228,5 @@ XII Energy and Resources Limited
 |---|---|---|
 | v2.1 | Superseded | Six-pillar sitemap; Contact route `/contact-us`. |
 | v2.4 | Superseded | Seven-pillar architecture alignment and canonical `/contact` route. |
-| v2.5 | Current | Synced with shipped navigation, mobile `93svh` hero glider, and global footer implementation. |
+| v2.5 | Superseded | Initial navigation, hero glider, and footer documentation. |
+| v2.6 | Current | Locked 7-module homepage, 3+4 Solutions grid, `100svh` hero, evidence-first project records, verified-flag contact/partnerships, and `/privacy`, `/terms`, `/cookies` placeholders. |
