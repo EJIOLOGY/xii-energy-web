@@ -6,6 +6,7 @@ import { PageHero } from "@/components/ui/page-hero";
 import { SectionHeader } from "@/components/ui/section-header";
 import { PillarCard } from "@/components/ui/pillar-card";
 import { ContactCta } from "@/components/sections/contact-cta";
+import { Surface } from "@/components/ui/surface";
 
 export const metadata: Metadata = {
   title: "Solutions",
@@ -50,10 +51,12 @@ export default function SolutionsPage() {
       />
 
       {/* Seven-Pillar Service Matrix */}
-      <section
+      <Surface
+        treatment="dark-authority"
+        vignette
+        hairline
         aria-labelledby="solutions-matrix-heading"
-        className="text-white py-16 sm:py-20 lg:py-24"
-        style={{ background: "var(--gradient-steel)" }}
+        className="py-16 sm:py-20 lg:py-24"
       >
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
           <SectionHeader
@@ -70,12 +73,13 @@ export default function SolutionsPage() {
             ))}
           </div>
         </div>
-      </section>
+      </Surface>
 
       {/* Integrated Delivery Approach */}
-      <section
+      <Surface
+        treatment="technical-precision"
         aria-labelledby="delivery-methodology-heading"
-        className="bg-white text-carbon py-16 sm:py-20 lg:py-24 border-b border-light-steel"
+        className="py-16 sm:py-20 lg:py-24 border-t border-light-steel/70"
       >
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
           <SectionHeader
@@ -88,7 +92,7 @@ export default function SolutionsPage() {
             {INTEGRATED_DELIVERY_STEPS.map((step) => (
               <article
                 key={step.code}
-                className="p-7 bg-light border border-light-steel rounded-xs"
+                className="surface-card-precision p-7 rounded-xs"
               >
                 <span className="font-mono text-xs font-semibold text-xii-green">
                   STAGE / {step.code}
@@ -119,7 +123,7 @@ export default function SolutionsPage() {
             </Link>
           </div>
         </div>
-      </section>
+      </Surface>
 
       <ContactCta />
     </>

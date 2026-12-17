@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { SolutionPillar } from "@/data/solutions";
 import { VisualFrame } from "@/components/ui/visual-frame";
+import { BlueprintVisual, inferBlueprintVariant } from "@/components/ui/blueprint-visual";
 
 export function PillarCard({
   pillar,
@@ -12,23 +13,32 @@ export function PillarCard({
 }) {
   return (
     <article
-      className={`group flex flex-col bg-carbon-elevated/80 border border-metallic/20 hover:border-growth-lime/70 rounded-xs overflow-hidden transition-all duration-200 hover:-translate-y-0.5 ${
-        featured ? "lg:min-h-[380px]" : "min-h-[340px]"
+      className={`group flex flex-col surface-card-authority surface-transition surface-interactive rounded-xs overflow-hidden ${
+        featured ? "lg:min-h-[390px]" : "min-h-[350px]"
       }`}
     >
-      <div className="relative h-44 sm:h-48 w-full overflow-hidden border-b border-metallic/15">
-        <VisualFrame
-          image={pillar.image}
-          fallbackGradient={pillar.fallbackGradient}
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-          className="w-full h-full"
-          imgClassName="transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-        />
+      <div className="relative h-48 sm:h-52 w-full overflow-hidden border-b border-metallic/15">
+        {pillar.image ? (
+          <VisualFrame
+            image={pillar.image}
+            fallbackGradient={pillar.fallbackGradient}
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            className="w-full h-full"
+            imgClassName="transition-transform duration-700 ease-out motion-reduce:transition-none group-hover:scale-[1.035]"
+          />
+        ) : (
+          <BlueprintVisual
+            domain={pillar.gradientDomain}
+            numeral={pillar.index}
+            variant={inferBlueprintVariant(pillar.slug)}
+            className="h-full w-full"
+          />
+        )}
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-linear-to-t from-abyssal/80 via-abyssal/20 to-transparent"
         />
-        <div className="absolute top-3.5 left-4 flex items-center gap-2">
+        <div className="absolute top-4 left-4 flex items-center gap-2">
           <span className="inline-flex items-center px-2.5 py-0.5 rounded-xs bg-growth-lime text-carbon font-mono text-[11px] font-bold tracking-[0.08em]">
             {pillar.index}
           </span>
@@ -38,19 +48,19 @@ export function PillarCard({
         </div>
       </div>
 
-      <div className="p-6 flex-1 flex flex-col justify-between">
+      <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
         <div>
-          <h3 className="font-heading font-bold text-[19px] leading-[1.25] text-white group-hover:text-growth-lime transition-colors">
+          <h3 className="font-heading text-[clamp(1.15rem,1.5vw,1.35rem)] font-bold leading-[1.2] tracking-[-0.02em] text-white transition-colors group-hover:text-growth-lime">
             <Link href={pillar.href} className="focus:outline-none">
               {pillar.title}
             </Link>
           </h3>
-          <p className="mt-2.5 text-[14.5px] leading-[1.6] text-metallic">
+          <p className="mt-3 max-w-[34ch] text-[14.5px] leading-[1.65] text-metallic">
             {pillar.summary}
           </p>
         </div>
 
-        <div className="mt-6 pt-4 border-t border-metallic/15">
+        <div className="mt-7 border-t border-metallic/15 pt-4">
           <Link
             href={pillar.href}
             className="inline-flex items-center gap-2 text-[14px] font-semibold text-growth-lime hover:text-white transition-colors py-1"

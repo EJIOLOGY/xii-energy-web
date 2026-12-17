@@ -1,19 +1,20 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { getFeaturedProjects } from "@/data/project";
+import { getPublishedProjects } from "@/data/project";
 import { SectionHeader } from "@/components/ui/section-header";
 import { ProjectCard } from "@/components/ui/project-card";
+import { CardRail } from "@/components/ui/card-rail";
+import { Surface } from "@/components/ui/surface";
 
 export function FeaturedProjects() {
-  const featured = getFeaturedProjects(3);
-  const primaryRecord = featured[0];
-  const secondaryRecords = featured.slice(1, 3);
+  const featured = getPublishedProjects();
 
   return (
-    <section
+    <Surface
+      treatment="technical-precision"
       id="featured-projects"
       aria-labelledby="featured-projects-heading"
-      className="bg-light text-carbon py-20 sm:py-24 lg:py-28 border-t border-light-steel"
+      className="py-20 sm:py-24 lg:py-28 border-t border-light-steel/80"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
@@ -26,7 +27,7 @@ export function FeaturedProjects() {
 
           <Link
             href="/projects"
-            className="group self-start lg:self-end inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xs bg-abyssal hover:bg-xii-green text-white text-[14.5px] font-semibold transition-colors shrink-0 min-h-12"
+            className="group inline-flex min-h-12 shrink-0 items-center justify-center gap-2 self-start rounded-xs bg-abyssal px-5 py-3.5 text-[14.5px] font-semibold text-white shadow-[var(--shadow-ambient)] transition-[background-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:bg-xii-green hover:shadow-[var(--shadow-floating)] lg:self-end motion-reduce:transition-none"
           >
             <span>Explore Portfolio &amp; Experience</span>
             <ArrowUpRight
@@ -36,24 +37,12 @@ export function FeaturedProjects() {
           </Link>
         </div>
 
-        {primaryRecord && (
-          <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-            <div className="lg:col-span-7 flex">
-              <div className="w-full flex [&>article]:w-full">
-                <ProjectCard project={primaryRecord} highlighted />
-              </div>
-            </div>
-
-            {secondaryRecords.length > 0 && (
-              <div className="lg:col-span-5 flex flex-col gap-6">
-                {secondaryRecords.map((record) => (
-                  <ProjectCard key={record.slug} project={record} />
-                ))}
-              </div>
-            )}
-          </div>
-        )}
+        <div className="mt-12">
+          <CardRail label="Featured project capability records">
+            {featured.map((record) => <ProjectCard key={record.slug} project={record} />)}
+          </CardRail>
+        </div>
       </div>
-    </section>
+    </Surface>
   );
 }

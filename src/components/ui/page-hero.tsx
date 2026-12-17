@@ -5,12 +5,9 @@ import type { GradientDomain } from "@/data/solutions";
 
 const DOMAIN_BACKGROUNDS: Record<GradientDomain | "Corporate Authority", string> = {
   "Corporate Authority": "var(--gradient-corporate-authority)",
-  "Energy Flow":
-    "radial-gradient(110% 130% at 92% 8%, rgba(185,213,106,0.22) 0%, transparent 56%), linear-gradient(120deg, #14221C 0%, #13753C 52%, #2C8548 100%)",
-  "Precision Engineering":
-    "radial-gradient(80% 70% at 85% 10%, rgba(24,59,75,0.52) 0%, transparent 75%), linear-gradient(135deg, #20282D 0%, #2A343B 62%, #14221C 100%)",
-  "Offshore Horizon":
-    "radial-gradient(90% 90% at 100% 100%, rgba(44,133,72,0.34) 0%, transparent 65%), linear-gradient(135deg, #183B4B 0%, #20282D 72%, #14221C 100%)",
+  "Energy Flow": "var(--gradient-energy-flow)",
+  "Precision Engineering": "var(--gradient-steel)",
+  "Offshore Horizon": "var(--gradient-offshore)",
 };
 
 interface PageHeroProps {
@@ -36,9 +33,9 @@ export function PageHero({
 
   return (
     <section
+      data-surface="dark"
       aria-labelledby="page-hero-heading"
-      className="relative w-full bg-abyssal text-white pt-32 pb-16 sm:pt-36 sm:pb-20 lg:pt-40 lg:pb-24 overflow-hidden"
-      style={{ background }}
+      className="surface-dark-authority relative w-full overflow-hidden pt-32 pb-16 text-white sm:pt-36 sm:pb-20 lg:pt-40 lg:pb-24"
     >
       {image && (
         <>
@@ -60,19 +57,19 @@ export function PageHero({
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
         <Breadcrumb items={breadcrumbs} />
 
-        <div className="max-w-3xl">
+        <div className="max-w-[48rem]">
           <Eyebrow tone="dark" withRule>
             {eyebrow}
           </Eyebrow>
 
           <h1
             id="page-hero-heading"
-            className="mt-4 font-heading font-extrabold text-[clamp(2.1rem,4.5vw,3.5rem)] leading-[1.08] tracking-[-0.025em] text-white"
+            className="mt-5 font-heading font-extrabold text-[clamp(2.25rem,4.6vw,3.75rem)] leading-[1.04] tracking-[-0.04em] text-white"
           >
             {title}
           </h1>
 
-          <p className="mt-5 text-[16px] sm:text-[18px] leading-[1.65] text-light-steel/95 max-w-2xl">
+          <p className="mt-6 max-w-[40rem] text-[16px] leading-[1.7] text-light-steel/95 sm:text-[18px]">
             {description}
           </p>
 

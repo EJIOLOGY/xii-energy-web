@@ -51,7 +51,7 @@ export const SOLUTION_PILLARS: SolutionPillar[] = [
     gradientDomain: "Energy Flow",
     image: null,
     fallbackGradient:
-      "radial-gradient(120% 140% at 92% 8%, rgba(185,213,106,0.24) 0%, transparent 58%), linear-gradient(118deg, #183B4B 0%, #13753C 45%, #2C8548 100%)",
+      "radial-gradient(120% 140% at 92% 8%, rgba(184,224,90,0.24) 0%, transparent 58%), linear-gradient(118deg, #102E3D 0%, #0D7A38 45%, #1C9448 100%)",
     capabilities: [
       "Customised turnkey power solutions for small-to-medium scale power plants",
       "Consulting services for power generation facilities of varied types and sizes",
@@ -112,7 +112,7 @@ export const SOLUTION_PILLARS: SolutionPillar[] = [
       alt: "Fuel tanker and downstream petroleum distribution logistics",
     },
     fallbackGradient:
-      "radial-gradient(90% 100% at 85% 15%, rgba(120,169,76,0.28) 0%, transparent 65%), linear-gradient(135deg, #14221C 0%, #13753C 65%, #2C8548 100%)",
+      "radial-gradient(90% 100% at 85% 15%, rgba(130,188,36,0.28) 0%, transparent 65%), linear-gradient(135deg, #09130E 0%, #0D7A38 65%, #1C9448 100%)",
     capabilities: [
       "Commercial haulage and supply of Premium Motor Spirit (PMS)",
       "Commercial supply of Automotive Gas Oil (AGO)",
@@ -175,7 +175,7 @@ export const SOLUTION_PILLARS: SolutionPillar[] = [
       alt: "Energy infrastructure and engineering construction environment",
     },
     fallbackGradient:
-      "radial-gradient(80% 70% at 85% 10%, rgba(24,59,75,0.55) 0%, transparent 75%), linear-gradient(160deg, #20282D 0%, #39434A 100%)",
+      "radial-gradient(80% 70% at 85% 10%, rgba(16,46,61,0.55) 0%, transparent 75%), linear-gradient(160deg, #0E151A 0%, #172128 100%)",
     capabilities: [
       "Independent contractor execution for Engineering, Procurement & Construction",
       "Construction liaison representation for oil, gas, and power infrastructure clients",
@@ -238,7 +238,7 @@ export const SOLUTION_PILLARS: SolutionPillar[] = [
       alt: "Offshore energy facility and marine engineering horizon",
     },
     fallbackGradient:
-      "radial-gradient(90% 90% at 100% 100%, rgba(44,133,72,0.34) 0%, transparent 65%), linear-gradient(135deg, #183B4B 0%, #20282D 72%, #183B4B 100%)",
+      "radial-gradient(90% 90% at 100% 100%, rgba(28,148,72,0.34) 0%, transparent 65%), linear-gradient(135deg, #102E3D 0%, #0E151A 72%, #102E3D 100%)",
     capabilities: [
       "Pipeline Engineering and Management",
       "Instrumentation Engineering and Metering",
@@ -287,7 +287,7 @@ export const SOLUTION_PILLARS: SolutionPillar[] = [
     gradientDomain: "Offshore Horizon",
     image: null,
     fallbackGradient:
-      "linear-gradient(125deg, #183B4B 0%, #2A4B5C 52%, #2C8548 100%)",
+      "linear-gradient(125deg, #102E3D 0%, #172128 52%, #1C9448 100%)",
     capabilities: [
       "Commercial haulage and logistics services",
       "Scheduled refined petroleum delivery to stations in south-west Nigeria",
@@ -338,7 +338,7 @@ export const SOLUTION_PILLARS: SolutionPillar[] = [
       alt: "Industrial structural steelwork and inspection engineering environment",
     },
     fallbackGradient:
-      "linear-gradient(110deg, #20282D 0%, #39434A 58%, #13753C 100%)",
+      "linear-gradient(110deg, #0E151A 0%, #172128 58%, #0D7A38 100%)",
     capabilities: [
       "Non-Destructive Testing (NDT)",
       "Dye Penetration Inspection (DPI) & Magnetic Particle Inspection (MPI)",
@@ -405,7 +405,7 @@ export const SOLUTION_PILLARS: SolutionPillar[] = [
     gradientDomain: "Precision Engineering",
     image: null,
     fallbackGradient:
-      "radial-gradient(85% 85% at 90% 15%, rgba(185,213,106,0.2) 0%, transparent 60%), linear-gradient(135deg, #20282D 0%, #2A343B 55%, #183B4B 100%)",
+      "radial-gradient(85% 85% at 90% 15%, rgba(184,224,90,0.2) 0%, transparent 60%), linear-gradient(135deg, #0E151A 0%, #172128 55%, #102E3D 100%)",
     capabilities: [
       "End-to-end fabrication, machining, welding, and coating to client specification",
       "Workmanship across material grades from structural S355 to stainless steel 316L",

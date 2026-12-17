@@ -3,17 +3,20 @@ import { ArrowRight } from "lucide-react";
 import { SOLUTION_PILLARS } from "@/data/solutions";
 import { SectionHeader } from "@/components/ui/section-header";
 import { PillarCard } from "@/components/ui/pillar-card";
+import { Surface } from "@/components/ui/surface";
 
 export function Solutions() {
   const topRow = SOLUTION_PILLARS.slice(0, 3);
   const bottomRow = SOLUTION_PILLARS.slice(3, 7);
 
   return (
-    <section
+    <Surface
+      treatment="dark-authority"
+      vignette
+      hairline
       id="solutions"
       aria-labelledby="solutions-heading"
-      className="w-full text-white py-20 sm:py-24 lg:py-28 border-t border-white/10"
-      style={{ background: "var(--gradient-steel)" }}
+      className="w-full py-20 sm:py-24 lg:py-28 border-t border-white/10"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
@@ -27,7 +30,7 @@ export function Solutions() {
 
           <Link
             href="/solutions"
-            className="group self-start lg:self-end inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xs border border-growth-lime/60 hover:bg-growth-lime text-growth-lime hover:text-carbon font-semibold text-[14.5px] transition-colors shrink-0 min-h-12"
+            className="group inline-flex min-h-12 shrink-0 items-center justify-center gap-2 self-start rounded-xs border border-growth-lime/60 px-6 py-3.5 text-[14.5px] font-semibold text-growth-lime transition-[background-color,color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:bg-growth-lime hover:text-carbon hover:shadow-[0_12px_24px_rgb(0_0_0_/_0.18)] lg:self-end motion-reduce:transition-none"
           >
             <span>View All Solutions</span>
             <ArrowRight
@@ -38,7 +41,7 @@ export function Solutions() {
         </div>
 
         {/* 3 + 4 Architectural Service Matrix */}
-        <div className="mt-12 space-y-5">
+        <div className="mt-12 space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {topRow.map((pillar) => (
               <PillarCard key={pillar.slug} pillar={pillar} featured />
@@ -52,6 +55,6 @@ export function Solutions() {
           </div>
         </div>
       </div>
-    </section>
+    </Surface>
   );
 }

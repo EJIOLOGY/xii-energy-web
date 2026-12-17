@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { SITE_CONFIG } from "@/data/site-config";
+import { Surface } from "@/components/ui/surface";
 
 const PROFILE_HIGHLIGHTS = [
   {
@@ -10,20 +11,23 @@ const PROFILE_HIGHLIGHTS = [
   },
   {
     label: "Downstream Supply",
-    value: "Commercial haulage & storage across the south-west geo-political zone",
+    value:
+      "Commercial haulage & storage across the south-west geo-political zone",
   },
   {
     label: "Service Scope",
-    value: "Seven engineering, energy supply, inspection, and fabrication divisions",
+    value:
+      "Seven engineering, energy supply, inspection, and fabrication divisions",
   },
 ];
 
 export function Intro() {
   return (
-    <section
+    <Surface
+      treatment="light-ambient"
       id="who-we-are"
       aria-labelledby="who-we-are-heading"
-      className="bg-white text-carbon py-20 sm:py-24 lg:py-28 border-b border-light-steel"
+      className="border-b border-light-steel/70 py-20 sm:py-24 lg:py-28"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
@@ -32,13 +36,13 @@ export function Intro() {
 
             <h2
               id="who-we-are-heading"
-              className="mt-4 font-heading font-extrabold text-[clamp(1.75rem,3.4vw,2.65rem)] leading-[1.16] tracking-[-0.025em] text-abyssal"
+              className="mt-5 max-w-[44rem] font-heading text-[clamp(2rem,3.5vw,3.15rem)] font-extrabold leading-[1.07] tracking-[-0.035em] text-abyssal"
             >
               Advancing Nigerian oil, gas, and power delivery through strategic
               alliances and technical capability.
             </h2>
 
-            <p className="mt-5 text-[16px] sm:text-[17px] leading-[1.68] text-industrial-grey max-w-2xl">
+            <p className="mt-6 max-w-[39rem] text-[16px] leading-[1.7] text-industrial-grey sm:text-[17px]">
               Incorporated in Nigeria in October 2019, XII Energy and Resources
               Limited brings together downstream petroleum products supply,
               power generation and distribution, EPC contracting, offshore
@@ -60,13 +64,13 @@ export function Intro() {
             </div>
           </div>
 
-          <div className="lg:col-span-5 bg-light border border-light-steel rounded-xs divide-y divide-light-steel">
+          <div className="lg:col-span-5 self-stretch overflow-hidden rounded-xs divide-y divide-light-steel/80 surface-card-ambient shadow-[var(--shadow-floating)]">
             {PROFILE_HIGHLIGHTS.map((item) => (
-              <div key={item.label} className="p-5 sm:p-6">
+              <div key={item.label} className="p-6 sm:p-7">
                 <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-xii-green">
                   {item.label}
                 </p>
-                <p className="mt-1.5 font-heading font-bold text-[15.5px] leading-[1.45] text-abyssal">
+                <p className="mt-2 font-heading text-[16px] font-bold leading-[1.45] tracking-[-0.015em] text-abyssal">
                   {item.value}
                 </p>
               </div>
@@ -74,6 +78,6 @@ export function Intro() {
           </div>
         </div>
       </div>
-    </section>
+    </Surface>
   );
 }

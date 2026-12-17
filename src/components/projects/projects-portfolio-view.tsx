@@ -8,6 +8,7 @@ import {
   type PillarFilterId,
 } from "@/data/project";
 import { ProjectCard } from "@/components/ui/project-card";
+import { Surface } from "@/components/ui/surface";
 
 const VALID_FILTERS = new Set<string>(PROJECT_FILTERS.map((f) => f.id));
 
@@ -28,9 +29,10 @@ export function ProjectsPortfolioView() {
   };
 
   return (
-    <section
+    <Surface
+      treatment="technical-precision"
       aria-labelledby="portfolio-filter-heading"
-      className="bg-light text-carbon py-16 sm:py-20 lg:py-24 border-b border-light-steel"
+      className="py-16 sm:py-20 lg:py-24 border-b border-light-steel/70"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-light-steel">
@@ -72,7 +74,7 @@ export function ProjectsPortfolioView() {
                 className={`px-4 py-2.5 rounded-xs text-[13.5px] font-semibold transition-colors cursor-pointer border min-h-11 ${
                   active
                     ? "bg-xii-green text-white border-xii-green"
-                    : "bg-white text-carbon border-light-steel hover:border-xii-green hover:text-xii-green"
+                    : "surface-glass-light text-carbon border-light-steel hover:border-xii-green hover:text-xii-green"
                 }`}
               >
                 {tab.label}
@@ -89,7 +91,7 @@ export function ProjectsPortfolioView() {
             ))}
           </div>
         ) : (
-          <div className="mt-10 p-10 bg-white border border-light-steel rounded-xs text-center max-w-2xl mx-auto">
+          <div className="surface-card-ambient mt-10 p-10 rounded-xs text-center max-w-2xl mx-auto">
             <h3 className="font-heading font-bold text-xl text-abyssal">
               No published case studies in this filter yet
             </h3>
@@ -116,6 +118,6 @@ export function ProjectsPortfolioView() {
           </div>
         )}
       </div>
-    </section>
+    </Surface>
   );
 }

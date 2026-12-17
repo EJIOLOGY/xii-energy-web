@@ -95,7 +95,7 @@ export default async function ProjectDetailPage({ params }: Props) {
       {/* Evidence Context & Scope */}
       <section
         aria-labelledby="record-scope-heading"
-        className="bg-white text-carbon py-16 sm:py-20 lg:py-24 border-b border-light-steel"
+        className="surface-light-ambient text-carbon py-16 sm:py-20 lg:py-24 border-b border-light-steel/70"
       >
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           <div className="lg:col-span-5 space-y-6">
@@ -109,7 +109,7 @@ export default async function ProjectDetailPage({ params }: Props) {
               headingId="record-scope-heading"
             />
 
-            <dl className="bg-light border border-light-steel rounded-xs divide-y divide-light-steel">
+            <dl className="surface-card-ambient rounded-xs divide-y divide-light-steel/80">
               <div className="p-5">
                 <dt className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-xii-green">
                   Classification
@@ -172,7 +172,7 @@ export default async function ProjectDetailPage({ params }: Props) {
           </div>
 
           <div className="lg:col-span-7 space-y-8">
-            <div className="bg-light p-6 sm:p-8 border border-light-steel rounded-xs">
+            <div className="surface-card-ambient p-6 sm:p-8 rounded-xs">
               <h3 className="font-heading font-bold text-xl text-abyssal mb-5">
                 Documented Scope of Services
               </h3>
@@ -180,7 +180,7 @@ export default async function ProjectDetailPage({ params }: Props) {
             </div>
 
             {isVerifiedCaseStudy && project.challenge && (
-              <div className="p-6 sm:p-8 bg-white border border-light-steel rounded-xs">
+              <div className="surface-card-precision p-6 sm:p-8 rounded-xs">
                 <h3 className="font-heading font-bold text-xl text-abyssal">
                   Operational Context &amp; Challenge
                 </h3>
@@ -193,7 +193,7 @@ export default async function ProjectDetailPage({ params }: Props) {
             {isVerifiedCaseStudy &&
               project.outcomes &&
               project.outcomes.length > 0 && (
-                <div className="p-6 sm:p-8 bg-white border border-light-steel rounded-xs">
+                <div className="surface-card-precision p-6 sm:p-8 rounded-xs">
                   <h3 className="font-heading font-bold text-xl text-abyssal mb-4">
                     Verified Outcomes
                   </h3>
@@ -208,7 +208,7 @@ export default async function ProjectDetailPage({ params }: Props) {
       {relatedRecords.length > 0 && (
         <section
           aria-labelledby="related-records-heading"
-          className="bg-light text-carbon py-16 sm:py-20 lg:py-24"
+          className="surface-technical-precision text-carbon py-16 sm:py-20 lg:py-24"
         >
           <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
             <div className="flex flex-wrap items-end justify-between gap-4 mb-8">

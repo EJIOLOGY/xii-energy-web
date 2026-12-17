@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { LegalDocument } from "@/data/legal";
 import { PageHero } from "@/components/ui/page-hero";
+import { Surface } from "@/components/ui/surface";
 
 export function LegalPageView({ doc }: { doc: LegalDocument }) {
   return (
@@ -18,9 +19,10 @@ export function LegalPageView({ doc }: { doc: LegalDocument }) {
         domain="Corporate Authority"
       />
 
-      <section
+      <Surface
+        treatment="light-ambient"
         aria-labelledby="legal-content-heading"
-        className="bg-white text-carbon py-16 sm:py-20 lg:py-24"
+        className="py-16 sm:py-20 lg:py-24"
       >
         <div className="max-w-3xl mx-auto px-5 sm:px-8 lg:px-10">
           {doc.sections ? (
@@ -40,7 +42,7 @@ export function LegalPageView({ doc }: { doc: LegalDocument }) {
               ))}
             </div>
           ) : (
-            <div className="p-8 bg-light border border-light-steel rounded-xs">
+            <div className="surface-card-ambient p-8 rounded-xs">
               <h2
                 id="legal-content-heading"
                 className="font-heading font-bold text-2xl text-abyssal"
@@ -64,7 +66,7 @@ export function LegalPageView({ doc }: { doc: LegalDocument }) {
             </div>
           )}
         </div>
-      </section>
+      </Surface>
     </>
   );
 }

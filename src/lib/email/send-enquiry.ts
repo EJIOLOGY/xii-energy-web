@@ -50,8 +50,8 @@ export async function sendEnquiry(
   ].join("\n");
 
   const htmlBody = `
-    <div style="font-family: Arial, sans-serif; color: #20282D; line-height: 1.6;">
-      <h2 style="margin-bottom: 12px; color: #14221C;">${escapeHtml(typeLabel)}</h2>
+    <div style="font-family: Arial, sans-serif; color: #0E151A; line-height: 1.6;">
+      <h2 style="margin-bottom: 12px; color: #09130E;">${escapeHtml(typeLabel)}</h2>
       <table style="border-collapse: collapse; width: 100%; max-width: 640px;">
         <tbody>
           <tr><td style="padding: 6px 8px; font-weight: 600;">Solution Area</td><td style="padding: 6px 8px;">${escapeHtml(solutionTitle)}</td></tr>
@@ -61,7 +61,7 @@ export async function sendEnquiry(
           <tr><td style="padding: 6px 8px; font-weight: 600;">Phone</td><td style="padding: 6px 8px;">${escapeHtml(data.phone || "Not provided")}</td></tr>
         </tbody>
       </table>
-      <h3 style="margin-top: 18px; margin-bottom: 6px; color: #14221C;">Message</h3>
+      <h3 style="margin-top: 18px; margin-bottom: 6px; color: #09130E;">Message</h3>
       <p style="white-space: pre-wrap;">${escapeHtml(data.message)}</p>
     </div>
   `.trim();

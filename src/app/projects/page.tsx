@@ -30,7 +30,7 @@ export default function ProjectsPage() {
 
       <Suspense
         fallback={
-          <div className="bg-light py-20 text-center text-industrial-grey">
+          <div className="surface-technical-precision py-20 text-center text-industrial-grey">
             Loading capability records...
           </div>
         }

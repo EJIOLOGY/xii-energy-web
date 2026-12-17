@@ -64,7 +64,7 @@ export const PROJECTS: ProjectRecord[] = [
     ],
     image: null,
     fallbackGradient:
-      "linear-gradient(135deg, #112019 0%, #183B4B 55%, #13753C 100%)",
+      "linear-gradient(135deg, #060D09 0%, #102E3D 55%, #0D7A38 100%)",
     relatedSolutionSlug: "power-generation-distribution",
     evidence: {
       source: "company-profile",
@@ -92,7 +92,7 @@ export const PROJECTS: ProjectRecord[] = [
       alt: "Fuel distribution tanker and downstream haulage logistics",
     },
     fallbackGradient:
-      "linear-gradient(135deg, #14221C 0%, #20282D 55%, #2C8548 100%)",
+      "linear-gradient(135deg, #09130E 0%, #0E151A 55%, #1C9448 100%)",
     relatedSolutionSlug: "petroleum-products-supply",
     evidence: {
       source: "company-profile",
@@ -122,7 +122,7 @@ export const PROJECTS: ProjectRecord[] = [
       alt: "Energy and infrastructure engineering installation environment",
     },
     fallbackGradient:
-      "linear-gradient(135deg, #0E1B15 0%, #183A27 60%, #78A94C 100%)",
+      "linear-gradient(135deg, #09130E 0%, #064E23 60%, #82BC24 100%)",
     relatedSolutionSlug: "epc-services",
     evidence: {
       source: "company-profile",
@@ -154,7 +154,7 @@ export const PROJECTS: ProjectRecord[] = [
       alt: "Offshore energy facility and coastal horizon",
     },
     fallbackGradient:
-      "linear-gradient(135deg, #10242B 0%, #14221C 58%, #13753C 100%)",
+      "linear-gradient(135deg, #102E3D 0%, #09130E 58%, #0D7A38 100%)",
     relatedSolutionSlug: "offshore-engineering",
     evidence: {
       source: "company-profile",
@@ -179,7 +179,7 @@ export const PROJECTS: ProjectRecord[] = [
     ],
     image: null,
     fallbackGradient:
-      "linear-gradient(125deg, #183B4B 0%, #2A4B5C 52%, #2C8548 100%)",
+      "linear-gradient(125deg, #102E3D 0%, #172128 52%, #1C9448 100%)",
     relatedSolutionSlug: "marine-logistics",
     evidence: {
       source: "company-profile",
@@ -209,7 +209,7 @@ export const PROJECTS: ProjectRecord[] = [
       alt: "Structural steel and engineering integrity inspection",
     },
     fallbackGradient:
-      "linear-gradient(110deg, #20282D 0%, #39434A 58%, #13753C 100%)",
+      "linear-gradient(110deg, #0E151A 0%, #172128 58%, #0D7A38 100%)",
     relatedSolutionSlug: "inspection-integrity",
     evidence: {
       source: "company-profile",
@@ -236,7 +236,7 @@ export const PROJECTS: ProjectRecord[] = [
     ],
     image: null,
     fallbackGradient:
-      "linear-gradient(125deg, #20282D 0%, #39434A 55%, #183B4B 100%)",
+      "linear-gradient(125deg, #0E151A 0%, #172128 55%, #102E3D 100%)",
     relatedSolutionSlug: "fabrication-industrial-manufacturing",
     evidence: {
       source: "company-profile",

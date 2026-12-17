@@ -2,12 +2,14 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { SOLUTION_PILLARS } from "@/data/solutions";
 import { Eyebrow } from "@/components/ui/eyebrow";
+import { Surface } from "@/components/ui/surface";
 
 export default function NotFound() {
   return (
-    <section
+    <Surface
+      treatment="light-ambient"
       aria-labelledby="not-found-heading"
-      className="bg-light text-carbon pt-36 pb-20 sm:pt-44 sm:pb-28"
+      className="pt-36 pb-20 sm:pt-44 sm:pb-28"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
         <div className="max-w-2xl">
@@ -49,7 +51,7 @@ export default function NotFound() {
               <Link
                 key={pillar.slug}
                 href={pillar.href}
-                className="group p-5 rounded-xs bg-white border border-light-steel hover:border-xii-green transition-all duration-200 hover:-translate-y-0.5 flex flex-col justify-between min-h-28"
+                className="group surface-card-ambient surface-transition surface-interactive p-5 rounded-xs flex flex-col justify-between min-h-28"
               >
                 <span className="font-mono text-xs font-semibold text-xii-green">
                   {pillar.index}
@@ -62,6 +64,6 @@ export default function NotFound() {
           </div>
         </div>
       </div>
-    </section>
+    </Surface>
   );
 }

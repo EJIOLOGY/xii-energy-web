@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { ProjectRecord } from "@/data/project";
 import { VisualFrame } from "@/components/ui/visual-frame";
+import { BlueprintVisual, inferBlueprintVariant } from "@/components/ui/blueprint-visual";
 
 export function ProjectCard({
   project,
@@ -16,28 +17,32 @@ export function ProjectCard({
 
   return (
     <article
-      className={`group flex flex-col rounded-xs overflow-hidden border transition-all duration-200 hover:-translate-y-0.5 ${
+      className={`group flex flex-col rounded-xs overflow-hidden surface-transition surface-interactive ${
         highlighted
-          ? "bg-abyssal text-white border-metallic/20 shadow-[0_14px_38px_rgba(17,32,25,0.12)]"
-          : "bg-white text-carbon border-light-steel hover:border-xii-green"
+          ? "surface-card-authority text-white"
+          : "surface-card-precision text-carbon"
       }`}
     >
       <div
         className={`relative w-full overflow-hidden ${
-          highlighted ? "h-56 sm:h-64" : "h-44 sm:h-48"
+          highlighted ? "h-60 sm:h-64" : "h-48 sm:h-52"
         }`}
       >
-        <VisualFrame
-          image={project.image}
-          fallbackGradient={project.fallbackGradient}
-          sizes={
-            highlighted
-              ? "(max-width: 1024px) 100vw, 58vw"
-              : "(max-width: 1024px) 100vw, 40vw"
-          }
-          className="w-full h-full"
-          imgClassName="transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-        />
+        {project.image ? (
+          <VisualFrame
+            image={project.image}
+            fallbackGradient={project.fallbackGradient}
+            sizes={highlighted ? "(max-width: 1024px) 100vw, 58vw" : "(max-width: 1024px) 100vw, 40vw"}
+            className="w-full h-full"
+            imgClassName="transition-transform duration-700 ease-out motion-reduce:transition-none group-hover:scale-[1.035]"
+          />
+        ) : (
+          <BlueprintVisual
+            domain="Precision Engineering"
+            variant={inferBlueprintVariant(project.pillarSlug)}
+            className="h-full w-full"
+          />
+        )}
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-linear-to-t from-abyssal/80 via-abyssal/25 to-transparent"
@@ -52,10 +57,10 @@ export function ProjectCard({
         </div>
       </div>
 
-      <div className="p-6 flex-1 flex flex-col justify-between">
+      <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
         <div>
           <p
-            className={`font-mono text-[11px] uppercase tracking-[0.1em] ${
+            className={`font-mono text-[10px] font-semibold uppercase tracking-[0.13em] ${
               highlighted ? "text-growth-lime" : "text-industrial-grey"
             }`}
           >
@@ -67,7 +72,7 @@ export function ProjectCard({
           </p>
 
           <h3
-            className={`mt-2 font-heading font-bold text-[19px] sm:text-[21px] leading-[1.25] transition-colors ${
+            className={`mt-2.5 font-heading text-[clamp(1.15rem,1.7vw,1.4rem)] font-bold leading-[1.2] tracking-[-0.02em] transition-colors ${
               highlighted
                 ? "text-white group-hover:text-growth-lime"
                 : "text-carbon group-hover:text-xii-green"
@@ -77,7 +82,7 @@ export function ProjectCard({
           </h3>
 
           <p
-            className={`mt-2.5 text-[14.5px] leading-[1.6] ${
+            className={`mt-3 max-w-[35ch] text-[14.5px] leading-[1.65] ${
               highlighted ? "text-light-steel/90" : "text-industrial-grey"
             }`}
           >
@@ -86,7 +91,7 @@ export function ProjectCard({
         </div>
 
         <div
-          className={`mt-6 pt-4 border-t flex items-center justify-between gap-3 ${
+          className={`mt-7 flex items-center justify-between gap-3 border-t pt-4 ${
             highlighted ? "border-white/15" : "border-light-steel"
           }`}
         >

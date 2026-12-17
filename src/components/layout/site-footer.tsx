@@ -58,6 +58,7 @@ export function SiteFooter() {
   return (
     <footer
       aria-labelledby="footer-heading"
+      data-surface="dark"
       className="relative w-full bg-footer text-white overflow-hidden"
     >
       <h2 id="footer-heading" className="sr-only">
@@ -72,7 +73,7 @@ export function SiteFooter() {
 
       {/* Atmospheric Topographic Contour Layer */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_30%,rgba(24,58,39,0.55)_0%,rgba(17,32,25,0.96)_72%,#0E1B15_100%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_30%,rgba(6,78,35,0.55)_0%,rgba(6,13,9,0.96)_72%,#040906_100%)]" />
         <svg
           className="absolute inset-0 w-full h-full opacity-[0.14]"
           viewBox="0 0 1440 600"
@@ -81,22 +82,22 @@ export function SiteFooter() {
         >
           <path
             d="M-120 90C180 -20 440 210 740 120C1040 30 1240 190 1560 90"
-            stroke="#2C8548"
+            stroke="#1C9448"
             strokeWidth="2.5"
           />
           <path
             d="M-120 190C200 80 460 310 760 220C1060 130 1260 290 1560 190"
-            stroke="#13753C"
+            stroke="#0D7A38"
             strokeWidth="2.5"
           />
           <path
             d="M-120 300C220 190 480 420 780 330C1080 240 1280 400 1560 300"
-            stroke="#2C8548"
+            stroke="#1C9448"
             strokeWidth="2.5"
           />
           <path
             d="M-120 410C240 300 500 530 800 440C1100 350 1300 510 1560 410"
-            stroke="#13753C"
+            stroke="#0D7A38"
             strokeWidth="2.5"
           />
           <ellipse
@@ -104,7 +105,7 @@ export function SiteFooter() {
             cy="300"
             rx="420"
             ry="200"
-            stroke="#2C8548"
+            stroke="#1C9448"
             strokeWidth="2"
           />
           <ellipse
@@ -112,7 +113,7 @@ export function SiteFooter() {
             cy="300"
             rx="290"
             ry="135"
-            stroke="#13753C"
+            stroke="#0D7A38"
             strokeWidth="2"
           />
         </svg>
@@ -186,7 +187,9 @@ export function SiteFooter() {
                       className="w-3.5 h-3.5 stroke-[2.5] text-energy-green transition-transform duration-200 group-hover:rotate-90"
                       aria-hidden="true"
                     />
-                    <span>{item.label}</span>
+                    <span className="link-underline link-underline-group pb-0.5">
+                      {item.label}
+                    </span>
                   </Link>
                 </li>
               ))}
@@ -222,7 +225,7 @@ export function SiteFooter() {
                         className="w-4 h-4 shrink-0 text-energy-green stroke-[2]"
                         aria-hidden="true"
                       />
-                      <span>{verifiedEmail}</span>
+                      <span className="link-underline pb-0.5">{verifiedEmail}</span>
                     </a>
                   )}
 
@@ -239,7 +242,7 @@ export function SiteFooter() {
                             href={`tel:${phone.value.replace(/[^+\d]/g, "")}`}
                             className="hover:text-growth-lime transition-colors min-h-11 inline-flex items-center"
                           >
-                            {phone.value}
+                            <span className="link-underline pb-0.5">{phone.value}</span>
                           </a>
                         ))}
                       </div>
@@ -285,7 +288,7 @@ export function SiteFooter() {
               <Link
                 key={item.label}
                 href={item.href}
-                className="hover:text-growth-lime transition-colors py-2"
+                className="link-underline hover:text-growth-lime transition-colors py-2"
               >
                 {item.label}
               </Link>

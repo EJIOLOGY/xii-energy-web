@@ -6,6 +6,7 @@ import { PageHero } from "@/components/ui/page-hero";
 import { SectionHeader } from "@/components/ui/section-header";
 import { CapabilityList } from "@/components/ui/capability-list";
 import { ContactCta } from "@/components/sections/contact-cta";
+import { Surface } from "@/components/ui/surface";
 
 export const metadata: Metadata = {
   title: "Sustainability & QHSE",
@@ -34,9 +35,10 @@ export default function SustainabilityPage() {
       />
 
       {/* HSE Policy & Safety Commitments */}
-      <section
+      <Surface
+        treatment="light-ambient"
         aria-labelledby="hse-policy-heading"
-        className="bg-white text-carbon py-16 sm:py-20 lg:py-24 border-b border-light-steel"
+        className="py-16 sm:py-20 lg:py-24 border-b border-light-steel/70"
       >
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
           <SectionHeader
@@ -47,7 +49,7 @@ export default function SustainabilityPage() {
           />
 
           <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8">
-            <div className="lg:col-span-7 p-6 sm:p-8 bg-light border border-light-steel rounded-xs">
+            <div className="lg:col-span-7 surface-card-ambient p-6 sm:p-8 rounded-xs">
               <div className="flex items-center gap-3 mb-5">
                 <ShieldCheck className="w-5 h-5 text-xii-green" aria-hidden="true" />
                 <h3 className="font-heading font-bold text-xl text-abyssal">
@@ -57,7 +59,7 @@ export default function SustainabilityPage() {
               <CapabilityList items={[...qhse.safetyCommitments]} />
             </div>
 
-            <div className="lg:col-span-5 p-6 sm:p-8 bg-light border border-light-steel rounded-xs">
+            <div className="lg:col-span-5 surface-card-ambient p-6 sm:p-8 rounded-xs">
               <div className="flex items-center gap-3 mb-5">
                 <Users className="w-5 h-5 text-xii-green" aria-hidden="true" />
                 <h3 className="font-heading font-bold text-xl text-abyssal">
@@ -68,13 +70,13 @@ export default function SustainabilityPage() {
             </div>
           </div>
         </div>
-      </section>
+      </Surface>
 
       {/* Environmental Responsibility & QHSE Management */}
-      <section
+      <Surface
+        treatment="dark-authority"
         aria-labelledby="env-qhse-heading"
-        className="text-white py-16 sm:py-20 lg:py-24"
-        style={{ background: "var(--gradient-offshore)" }}
+        className="py-16 sm:py-20 lg:py-24"
       >
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
           <SectionHeader
@@ -85,7 +87,7 @@ export default function SustainabilityPage() {
           />
 
           <div className="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <article className="p-7 sm:p-8 bg-abyssal/90 border border-metallic/20 rounded-xs">
+            <article className="surface-card-authority p-7 sm:p-8 rounded-xs">
               <div className="flex items-center gap-3 mb-5">
                 <Leaf className="w-5 h-5 text-growth-lime" aria-hidden="true" />
                 <h3 className="font-heading font-bold text-xl text-white">
@@ -98,7 +100,7 @@ export default function SustainabilityPage() {
               />
             </article>
 
-            <article className="p-7 sm:p-8 bg-abyssal/90 border border-metallic/20 rounded-xs">
+            <article className="surface-card-authority p-7 sm:p-8 rounded-xs">
               <div className="flex items-center gap-3 mb-5">
                 <ClipboardCheck
                   className="w-5 h-5 text-growth-lime"
@@ -112,12 +114,13 @@ export default function SustainabilityPage() {
             </article>
           </div>
         </div>
-      </section>
+      </Surface>
 
       {/* CSR Core Focuses */}
-      <section
+      <Surface
+        treatment="technical-precision"
         aria-labelledby="csr-heading"
-        className="bg-light text-carbon py-16 sm:py-20 lg:py-24 border-b border-light-steel"
+        className="py-16 sm:py-20 lg:py-24 border-b border-light-steel/70"
       >
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
           <SectionHeader
@@ -127,11 +130,11 @@ export default function SustainabilityPage() {
             headingId="csr-heading"
           />
 
-          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-light-steel border border-light-steel rounded-xs overflow-hidden">
+          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-light-steel/80 border border-light-steel/80 rounded-xs overflow-hidden shadow-[var(--shadow-ambient)]">
             {csrFocuses.map((item) => (
               <article
                 key={item.code}
-                className="bg-white p-7 flex flex-col justify-between"
+                className="surface-card-precision p-7 flex flex-col justify-between"
               >
                 <div>
                   <span className="font-mono text-xs font-semibold text-xii-green">
@@ -148,7 +151,7 @@ export default function SustainabilityPage() {
               </article>
             ))}
 
-            <div className="bg-abyssal text-white p-7 flex flex-col justify-between">
+            <div className="surface-card-authority text-white p-7 flex flex-col justify-between">
               <div>
                 <span className="font-mono text-xs font-semibold text-growth-lime">
                   DOCUMENTATION REQUESTS
@@ -173,7 +176,7 @@ export default function SustainabilityPage() {
             </div>
           </div>
         </div>
-      </section>
+      </Surface>
 
       <ContactCta />
     </>

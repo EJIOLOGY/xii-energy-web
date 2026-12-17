@@ -10,6 +10,7 @@ import { PageHero } from "@/components/ui/page-hero";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { SectionHeader } from "@/components/ui/section-header";
 import { ContactCta } from "@/components/sections/contact-cta";
+import { Surface } from "@/components/ui/surface";
 
 export const metadata: Metadata = {
   title: "Who We Are",
@@ -62,9 +63,10 @@ export default function WhoWeArePage() {
       </PageHero>
 
       {/* Company Overview */}
-      <section
+      <Surface
+        treatment="light-ambient"
         aria-labelledby="company-overview-heading"
-        className="bg-white text-carbon py-16 sm:py-20 lg:py-24 border-b border-light-steel"
+        className="py-16 sm:py-20 lg:py-24"
       >
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           <div className="lg:col-span-7">
@@ -94,7 +96,7 @@ export default function WhoWeArePage() {
             </p>
           </div>
 
-          <div className="lg:col-span-5 bg-light border border-light-steel rounded-xs divide-y divide-light-steel">
+          <div className="lg:col-span-5 surface-card-ambient rounded-xs divide-y divide-light-steel/80">
             <div className="p-6">
               <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-xii-green">
                 Legal Entity
@@ -121,13 +123,14 @@ export default function WhoWeArePage() {
             </div>
           </div>
         </div>
-      </section>
+      </Surface>
 
       {/* Vision, Mission & Operating Values */}
-      <section
+      <Surface
+        treatment="technical-precision"
         id="values"
         aria-labelledby="values-heading"
-        className="bg-light text-carbon py-16 sm:py-20 lg:py-24 border-b border-light-steel"
+        className="py-16 sm:py-20 lg:py-24 border-b border-light-steel/70"
       >
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
           <SectionHeader
@@ -137,7 +140,7 @@ export default function WhoWeArePage() {
           />
 
           <div className="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <article className="p-7 sm:p-8 bg-white border border-light-steel rounded-xs">
+            <article className="surface-card-ambient p-7 sm:p-8 rounded-xs">
               <span className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-xii-green">
                 Vision Statement
               </span>
@@ -146,7 +149,7 @@ export default function WhoWeArePage() {
               </blockquote>
             </article>
 
-            <article className="p-7 sm:p-8 bg-abyssal text-white border border-metallic/20 rounded-xs">
+            <article className="surface-card-authority p-7 sm:p-8 text-white rounded-xs">
               <span className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-growth-lime">
                 Mission Statement
               </span>
@@ -164,7 +167,7 @@ export default function WhoWeArePage() {
               {csrFocuses.map((focus) => (
                 <article
                   key={focus.code}
-                  className="p-6 bg-white border border-light-steel rounded-xs flex flex-col justify-between"
+                  className="surface-card-precision p-6 rounded-xs flex flex-col justify-between"
                 >
                   <div>
                     <span className="font-mono text-xs font-semibold text-xii-green">
@@ -182,14 +185,14 @@ export default function WhoWeArePage() {
             </div>
           </div>
         </div>
-      </section>
+      </Surface>
 
       {/* Leadership */}
-      <section
+      <Surface
+        treatment="dark-authority"
         id="leadership"
         aria-labelledby="leadership-heading"
-        className="text-white py-16 sm:py-20 lg:py-24"
-        style={{ background: "var(--gradient-steel)" }}
+        className="py-16 sm:py-20 lg:py-24"
       >
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
           <SectionHeader
@@ -199,7 +202,7 @@ export default function WhoWeArePage() {
             tone="dark"
           />
 
-          <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 bg-abyssal/90 border border-metallic/20 rounded-xs p-7 sm:p-10">
+          <div className="surface-card-authority mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 rounded-xs p-7 sm:p-10">
             <div className="lg:col-span-4 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-white/10 pb-6 lg:pb-0 lg:pr-8">
               <div>
                 <div
@@ -266,13 +269,13 @@ export default function WhoWeArePage() {
             </div>
           </div>
         </div>
-      </section>
+      </Surface>
 
       {/* Alliances & Operational Footprint */}
       <section
         id="partnerships"
         aria-labelledby="partnerships-heading"
-        className="bg-white text-carbon py-16 sm:py-20 lg:py-24"
+        className="surface-light-ambient text-carbon py-16 sm:py-20 lg:py-24"
       >
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
           <SectionHeader
@@ -287,7 +290,7 @@ export default function WhoWeArePage() {
               {verifiedPartnerships.map((partner) => (
                 <article
                   key={partner.name}
-                  className="p-6 sm:p-7 bg-light border border-light-steel rounded-xs"
+                  className="surface-card-precision p-6 sm:p-7 rounded-xs"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-xii-green">
@@ -307,7 +310,7 @@ export default function WhoWeArePage() {
               ))}
             </div>
 
-            <div className="lg:col-span-5 p-6 sm:p-7 bg-light border border-light-steel rounded-xs flex flex-col justify-between">
+            <div className="lg:col-span-5 surface-card-ambient p-6 sm:p-7 rounded-xs flex flex-col justify-between">
               <div>
                 <span className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-xii-green">
                   Operational Coverage

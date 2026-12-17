@@ -143,7 +143,7 @@ export function ContactForm({
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="bg-white border border-light-steel rounded-xs p-6 sm:p-8 lg:p-10 space-y-6"
+      className="surface-glass-light rounded-xs p-6 sm:p-8 lg:p-10 space-y-6"
     >
       {/* Validation Error Summary */}
       {errorEntries.length > 0 && (

@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Eyebrow } from "@/components/ui/eyebrow";
+import { Surface } from "@/components/ui/surface";
+import { Reveal } from "@/components/ui/reveal";
 
 const EXECUTION_PILLARS = [
   {
@@ -31,19 +33,16 @@ const EXECUTION_PILLARS = [
 
 export function OperationalExcellence() {
   return (
-    <section
+    <Surface
+      treatment="dark-authority"
+      vignette
+      hairline
       id="operational-excellence"
       aria-labelledby="opex-heading"
-      className="relative w-full text-white overflow-hidden border-t border-white/10"
-      style={{ background: "var(--gradient-offshore)" }}
+      className="w-full border-t border-white/10"
     >
-      <div
-        aria-hidden="true"
-        className="h-[3px] w-full bg-linear-to-r from-xii-green via-energy-green to-growth-lime"
-      />
-
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-20 sm:py-24 lg:py-28">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+      <div className="max-w-7xl mx-auto px-5 py-20 sm:px-8 sm:py-24 lg:px-10 lg:py-28">
+        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-5">
             <Eyebrow tone="dark" withRule>
               OPERATIONAL DISCIPLINE
@@ -51,12 +50,12 @@ export function OperationalExcellence() {
 
             <h2
               id="opex-heading"
-              className="mt-4 font-heading font-extrabold text-[clamp(1.9rem,3.8vw,3rem)] leading-[1.1] tracking-[-0.025em] text-white"
+              className="mt-5 max-w-[31rem] font-heading text-[clamp(2rem,3.8vw,3.2rem)] font-extrabold leading-[1.06] tracking-[-0.035em] text-white"
             >
               Disciplined planning, sourcing, and contract documentation.
             </h2>
 
-            <p className="mt-5 text-[15.5px] sm:text-[16.5px] leading-[1.68] text-light-steel/90">
+            <p className="mt-6 max-w-[34rem] text-[15.5px] leading-[1.7] text-light-steel/90 sm:text-[16.5px]">
               XII Energy structures execution around minimizing project
               realization lead time, coordinating across technical disciplines,
               and backing delivery with clear material and inspection records.
@@ -82,20 +81,26 @@ export function OperationalExcellence() {
             </div>
           </div>
 
-          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-px bg-white/15 border border-white/15 rounded-xs overflow-hidden">
-            {EXECUTION_PILLARS.map((pillar) => (
+          <div className="relative space-y-4 pl-8 sm:pl-10 lg:col-span-7">
+            <Reveal className="opex-rail absolute left-2 sm:left-3 top-2 bottom-2 w-px bg-growth-lime/45">
+              <span aria-hidden="true" />
+            </Reveal>
+            {EXECUTION_PILLARS.map((pillar, index) => (
               <article
                 key={pillar.code}
-                className="bg-abyssal/90 p-6 sm:p-7 flex flex-col justify-between"
+                className="surface-card-authority surface-transition surface-interactive relative flex min-h-[13.5rem] flex-col justify-between rounded-xs p-6 sm:p-8"
               >
+                <span className="absolute -left-[2.55rem] sm:-left-[3.05rem] top-7 flex h-6 w-6 items-center justify-center rounded-xs border border-growth-lime/60 bg-abyssal font-mono text-[10px] text-growth-lime">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
                 <div>
                   <span className="font-mono text-xs font-semibold tracking-[0.14em] text-growth-lime">
                     EXECUTION / {pillar.code}
                   </span>
-                  <h3 className="mt-4 font-heading font-bold text-[18px] leading-[1.3] text-white">
+                  <h3 className="mt-4 max-w-[38rem] font-heading text-[clamp(1.15rem,1.8vw,1.35rem)] font-bold leading-[1.2] tracking-[-0.02em] text-white">
                     {pillar.title}
                   </h3>
-                  <p className="mt-2.5 text-[14.5px] leading-[1.6] text-metallic">
+                  <p className="mt-3 max-w-[43rem] text-[14.5px] leading-[1.65] text-metallic">
                     {pillar.description}
                   </p>
                 </div>
@@ -105,6 +110,6 @@ export function OperationalExcellence() {
           </div>
         </div>
       </div>
-    </section>
+    </Surface>
   );
 }

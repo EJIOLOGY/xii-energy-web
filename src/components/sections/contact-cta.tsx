@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { getVerifiedEmail } from "@/data/site-config";
+import { Surface } from "@/components/ui/surface";
 
 interface ContactCtaProps {
   eyebrow?: string;
@@ -21,29 +22,26 @@ export function ContactCta({
   const verifiedEmail = getVerifiedEmail();
 
   return (
-    <section
+    <Surface
+      treatment="dark-authority"
+      vignette
+      hairline
       aria-labelledby="contact-cta-heading"
-      className="relative w-full text-white overflow-hidden"
-      style={{ background: "var(--gradient-authority)" }}
+      className="w-full border-t border-white/10"
     >
-      <div
-        aria-hidden="true"
-        className="h-[3px] w-full bg-linear-to-r from-xii-green via-eng-green to-growth-lime"
-      />
-
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-16 sm:py-20 lg:py-24">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8 lg:gap-12">
-          <div className="max-w-2xl">
+      <div className="max-w-7xl mx-auto px-5 py-16 sm:px-8 sm:py-20 lg:px-10 lg:py-[5.5rem]">
+        <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-center lg:gap-16">
+          <div className="max-w-[43rem]">
             <Eyebrow tone="dark">{eyebrow}</Eyebrow>
 
             <h2
               id="contact-cta-heading"
-              className="mt-3 font-heading font-extrabold text-[clamp(1.85rem,3.6vw,2.75rem)] leading-[1.12] tracking-[-0.025em] text-white"
+              className="mt-4 font-heading text-[clamp(2rem,3.7vw,3.15rem)] font-extrabold leading-[1.07] tracking-[-0.035em] text-white"
             >
               {heading}
             </h2>
 
-            <p className="mt-4 text-[15.5px] sm:text-[16.5px] leading-[1.65] text-light-steel/90 max-w-xl">
+            <p className="mt-5 max-w-[38rem] text-[15.5px] leading-[1.7] text-light-steel/90 sm:text-[16.5px]">
               {description}
             </p>
           </div>
@@ -51,7 +49,7 @@ export function ContactCta({
           <div className="flex flex-col sm:flex-row lg:flex-col items-start sm:items-center lg:items-end gap-4 shrink-0">
             <Link
               href={ctaHref}
-              className="group inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xs font-semibold text-[15px] text-carbon transition-transform duration-150 hover:-translate-y-0.5 active:scale-[0.985] min-h-12"
+              className="group inline-flex min-h-12 items-center justify-center gap-2.5 rounded-xs px-7 py-3.5 text-[15px] font-semibold text-carbon shadow-[0_10px_24px_rgb(0_0_0_/_0.16)] transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_28px_rgb(0_0_0_/_0.22)] active:scale-[0.985] motion-reduce:transition-none"
               style={{ background: "var(--gradient-lime-signal)" }}
             >
               <span>{ctaLabel}</span>
@@ -69,6 +67,6 @@ export function ContactCta({
           </div>
         </div>
       </div>
-    </section>
+    </Surface>
   );
 }

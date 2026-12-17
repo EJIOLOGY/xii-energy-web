@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Manrope, Inter, IBM_Plex_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "@/styles/globals.css";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
@@ -11,29 +11,69 @@ import {
   getVerifiedEmail,
 } from "@/data/site-config";
 
-const manrope = Manrope({
+const manrope = localFont({
+  src: [
+    {
+      path: "../fonts/manrope-latin-700-normal.woff2",
+      weight: "700",
+      style: "normal",
+    },
+    {
+      path: "../fonts/manrope-latin-800-normal.woff2",
+      weight: "800",
+      style: "normal",
+    },
+  ],
   variable: "--font-manrope",
-  subsets: ["latin"],
-  weight: ["700", "800"],
   display: "swap",
 });
 
-const inter = Inter({
+const inter = localFont({
+  src: [
+    {
+      path: "../fonts/inter-latin-400-normal.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../fonts/inter-latin-500-normal.woff2",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "../fonts/inter-latin-600-normal.woff2",
+      weight: "600",
+      style: "normal",
+    },
+  ],
   variable: "--font-inter",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
   display: "swap",
 });
 
-const ibmPlexMono = IBM_Plex_Mono({
+const ibmPlexMono = localFont({
+  src: [
+    {
+      path: "../fonts/ibm-plex-mono-latin-400-normal.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../fonts/ibm-plex-mono-latin-500-normal.woff2",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "../fonts/ibm-plex-mono-latin-600-normal.woff2",
+      weight: "600",
+      style: "normal",
+    },
+  ],
   variable: "--font-ibm-plex-mono",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
   display: "swap",
 });
 
 export const viewport: Viewport = {
-  themeColor: "#14221C",
+  themeColor: "#09130E",
 };
 
 export const metadata: Metadata = {
@@ -67,7 +107,7 @@ function buildOrganizationJsonLd() {
     "@type": "Organization",
     name: SITE_CONFIG.name,
     url: SITE_CONFIG.siteUrl,
-    logo: `${SITE_CONFIG.siteUrl}/logos/XII-Energy-Logo-Colour-Transparent.png`,
+    logo: `${SITE_CONFIG.siteUrl}/logos/xii-logo.png`,
     foundingDate: "2019-10-16",
     description: SITE_CONFIG.description,
   };
@@ -104,10 +144,15 @@ export default function RootLayout({
   const jsonLd = buildOrganizationJsonLd();
 
   return (
-    <html lang="en" data-type="service">
+    <html lang="en" data-type="service" suppressHydrationWarning>
       <head>
         <meta name="page-type" content="service" />
         <meta name="site-kind" content="other" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "document.documentElement.classList.add('js');",
+          }}
+        />
       </head>
       <body
         className={`${manrope.variable} ${inter.variable} ${ibmPlexMono.variable}`}

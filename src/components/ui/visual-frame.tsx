@@ -27,7 +27,7 @@ export function VisualFrame({
 }: VisualFrameProps) {
   return (
     <div
-      className={`relative overflow-hidden ${className}`}
+      className={`relative isolate overflow-hidden bg-deep-ocean ${className}`}
       style={{ background: fallbackGradient }}
     >
       {image && (
@@ -38,7 +38,7 @@ export function VisualFrame({
           priority={priority}
           sizes={sizes}
           quality={84}
-          className={`object-cover ${imgClassName}`}
+          className={`object-cover object-center ${imgClassName}`}
         />
       )}
     </div>

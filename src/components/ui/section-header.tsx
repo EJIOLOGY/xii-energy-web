@@ -20,7 +20,7 @@ export function SectionHeader({
   const isCentered = align === "center";
 
   return (
-    <div className={isCentered ? "text-center max-w-3xl mx-auto" : "max-w-3xl"}>
+    <div className={isCentered ? "max-w-[46rem] mx-auto text-center" : "max-w-[46rem]"}>
       <div className={isCentered ? "flex justify-center" : ""}>
         <Eyebrow tone={tone} withRule={!isCentered}>
           {eyebrow}
@@ -29,7 +29,7 @@ export function SectionHeader({
 
       <h2
         id={headingId}
-        className={`mt-3 font-heading font-extrabold text-[clamp(1.85rem,3.6vw,2.85rem)] leading-[1.12] tracking-[-0.025em] ${
+        className={`mt-4 font-heading font-extrabold text-[clamp(2rem,3.6vw,3.15rem)] leading-[1.07] tracking-[-0.035em] ${
           tone === "dark" ? "text-white" : "text-abyssal"
         }`}
       >
@@ -38,9 +38,9 @@ export function SectionHeader({
 
       {description && (
         <p
-          className={`mt-4 text-[15.5px] sm:text-[17px] leading-[1.65] ${
+          className={`mt-5 max-w-[39rem] text-[15.5px] sm:text-[17px] leading-[1.68] ${
             tone === "dark" ? "text-metallic" : "text-industrial-grey"
-          } ${isCentered ? "max-w-2xl mx-auto" : "max-w-2xl"}`}
+          } ${isCentered ? "mx-auto" : ""}`}
         >
           {description}
         </p>

@@ -70,7 +70,7 @@ export default function ContactPage() {
       {/* Enquiry Channels */}
       <section
         aria-labelledby="enquiry-routing-heading"
-        className="bg-white text-carbon py-14 sm:py-16 border-b border-light-steel"
+        className="surface-technical-precision text-carbon py-14 sm:py-16 border-b border-light-steel/70"
       >
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
           <h2 id="enquiry-routing-heading" className="sr-only">
@@ -84,10 +84,10 @@ export default function ContactPage() {
                 <Link
                   key={channel.type}
                   href={`/contact?type=${channel.type}#enquiry-form`}
-                  className="group p-6 bg-light border border-light-steel hover:border-xii-green rounded-xs transition-all duration-200 hover:-translate-y-0.5 flex flex-col justify-between"
+                  className="group surface-card-precision surface-transition surface-interactive p-6 rounded-xs flex flex-col justify-between"
                 >
                   <div>
-                    <div className="w-10 h-10 rounded-xs bg-white border border-light-steel text-xii-green flex items-center justify-center mb-4">
+                    <div className="surface-glass-light w-10 h-10 rounded-xs text-xii-green flex items-center justify-center mb-4">
                       <Icon className="w-5 h-5" aria-hidden="true" />
                     </div>
                     <h3 className="font-heading font-bold text-lg text-abyssal group-hover:text-xii-green transition-colors">
@@ -111,7 +111,7 @@ export default function ContactPage() {
       <section
         id="enquiry-form"
         aria-labelledby="contact-form-heading"
-        className="bg-light text-carbon py-16 sm:py-20 lg:py-24"
+        className="surface-light-ambient text-carbon py-16 sm:py-20 lg:py-24"
       >
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           <div className="lg:col-span-4 space-y-6">
@@ -128,7 +128,7 @@ export default function ContactPage() {
             </p>
 
             {hasVerifiedContacts && (
-              <div className="bg-white border border-light-steel rounded-xs p-6 space-y-5">
+              <div className="surface-card-ambient rounded-xs p-6 space-y-5">
                 <h3 className="font-heading font-bold text-base text-abyssal">
                   Verified Contact Channels
                 </h3>
@@ -184,7 +184,7 @@ export default function ContactPage() {
           <div className="lg:col-span-8">
             <Suspense
               fallback={
-                <div className="bg-white border border-light-steel rounded-xs p-10 text-industrial-grey">
+                <div className="surface-card-ambient rounded-xs p-10 text-industrial-grey">
                   Loading enquiry form...
                 </div>
               }
