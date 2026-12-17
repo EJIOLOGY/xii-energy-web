@@ -1,8 +1,14 @@
 import React from "react";
 
-export type SurfaceTone = "emerald" | "authority" | "ocean" | "action" | "light";
+export type SurfaceTone =
+  | "emerald"
+  | "authority"
+  | "ocean"
+  | "action"
+  | "light";
 export type SurfaceTreatment =
   | "light-ambient"
+  | "light-ambient-deep"
   | "dark-authority"
   | "technical-precision";
 
@@ -39,6 +45,7 @@ const TONE_STYLES: Partial<Record<SurfaceTone, React.CSSProperties>> = {
 
 const TREATMENT_CLASSES: Record<SurfaceTreatment, string> = {
   "light-ambient": "surface-light-ambient text-carbon",
+  "light-ambient-deep": "surface-light-ambient-deep text-carbon",
   "dark-authority": "surface-dark-authority text-white",
   "technical-precision": "surface-technical-precision text-carbon",
 };
@@ -63,9 +70,7 @@ export function Surface({
   children,
 }: SurfaceProps) {
   const Tag = as;
-  const isDark = treatment
-    ? treatment === "dark-authority"
-    : tone !== "light";
+  const isDark = treatment ? treatment === "dark-authority" : tone !== "light";
   const surfaceClass = treatment
     ? TREATMENT_CLASSES[treatment]
     : TONE_CLASSES[tone];

@@ -13,7 +13,7 @@ interface CardRailProps {
 export function CardRail({
   label,
   tone = "light",
-  itemClassName = "w-[86%] sm:w-[62%] lg:w-[40%]",
+  itemClassName = "w-[86%] sm:w-[62%] lg:w-[42%]",
   children,
 }: CardRailProps) {
   const trackRef = useRef<HTMLDivElement | null>(null);
@@ -66,7 +66,9 @@ export function CardRail({
       ? firstChild.offsetWidth + 20
       : Math.max(280, track.clientWidth * 0.75);
 
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     track.scrollBy({
       left: direction * step,
       behavior: reduced ? "auto" : "smooth",
@@ -85,8 +87,8 @@ export function CardRail({
 
   const isDark = tone === "dark";
   const btnClasses = isDark
-    ? "surface-glass-dark text-white hover:border-growth-lime hover:text-growth-lime disabled:opacity-35 disabled:hover:border-white/20 disabled:hover:text-white"
-    : "surface-glass-light text-carbon hover:border-xii-green hover:text-xii-green disabled:opacity-35 disabled:hover:border-light-steel disabled:hover:text-carbon";
+    ? "border-white/20 bg-abyssal/80 text-white hover:border-xii-green hover:bg-forest disabled:opacity-35 disabled:hover:border-white/20 disabled:hover:bg-abyssal/80"
+    : "border-light-steel bg-white text-carbon hover:border-xii-green hover:text-xii-green disabled:opacity-35 disabled:hover:border-light-steel disabled:hover:text-carbon";
 
   return (
     <div
@@ -99,10 +101,14 @@ export function CardRail({
         <p
           aria-live="polite"
           className={`font-mono text-xs font-semibold tracking-[0.14em] tabular-nums ${
-            isDark ? "text-growth-lime" : "text-xii-green"
+            isDark ? "text-light-steel" : "text-xii-green"
           }`}
         >
-          {activeIndex + 1} / {total}
+          <span className={isDark ? "text-white" : "text-carbon"}>
+            {String(activeIndex + 1).padStart(2, "0")}
+          </span>
+          {" / "}
+          {String(total).padStart(2, "0")}
         </p>
 
         <div className="flex items-center gap-2">
@@ -111,7 +117,7 @@ export function CardRail({
             aria-label="Previous"
             disabled={!canPrev}
             onClick={() => scrollStep(-1)}
-            className={`inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-xs border transition-[color,border-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[var(--shadow-ambient)] disabled:cursor-not-allowed disabled:hover:translate-y-0 disabled:hover:shadow-none motion-reduce:transition-none ${btnClasses}`}
+            className={`min-w-11 min-h-11 inline-flex items-center justify-center rounded-xs border transition-colors cursor-pointer disabled:cursor-not-allowed ${btnClasses}`}
           >
             <ChevronLeft className="w-5 h-5" aria-hidden="true" />
           </button>
@@ -120,7 +126,7 @@ export function CardRail({
             aria-label="Next"
             disabled={!canNext}
             onClick={() => scrollStep(1)}
-            className={`inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-xs border transition-[color,border-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[var(--shadow-ambient)] disabled:cursor-not-allowed disabled:hover:translate-y-0 disabled:hover:shadow-none motion-reduce:transition-none ${btnClasses}`}
+            className={`min-w-11 min-h-11 inline-flex items-center justify-center rounded-xs border transition-colors cursor-pointer disabled:cursor-not-allowed ${btnClasses}`}
           >
             <ChevronRight className="w-5 h-5" aria-hidden="true" />
           </button>
@@ -133,7 +139,7 @@ export function CardRail({
         onScroll={syncScrollState}
         onKeyDown={handleKeyDown}
         aria-label={`${label} items`}
-        className="flex gap-5 overflow-x-auto rounded-xs pb-3 scroll-smooth snap-x snap-mandatory no-scrollbar focus-visible:outline-2 focus-visible:outline-offset-4"
+        className="flex items-stretch gap-5 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-2 scroll-smooth focus-visible:outline-2 focus-visible:outline-offset-4 rounded-xs"
       >
         {items.map((child, idx) => (
           <div

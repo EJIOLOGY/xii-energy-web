@@ -51,7 +51,7 @@ export const SOLUTION_PILLARS: SolutionPillar[] = [
     gradientDomain: "Energy Flow",
     image: null,
     fallbackGradient:
-      "radial-gradient(120% 140% at 92% 8%, rgba(184,224,90,0.24) 0%, transparent 58%), linear-gradient(118deg, #102E3D 0%, #0D7A38 45%, #1C9448 100%)",
+      "radial-gradient(120% 140% at 92% 8%, rgba(28,148,72,0.24) 0%, transparent 58%), linear-gradient(118deg, #102E3D 0%, #0D7A38 45%, #1C9448 100%)",
     capabilities: [
       "Customised turnkey power solutions for small-to-medium scale power plants",
       "Consulting services for power generation facilities of varied types and sizes",
@@ -112,7 +112,7 @@ export const SOLUTION_PILLARS: SolutionPillar[] = [
       alt: "Fuel tanker and downstream petroleum distribution logistics",
     },
     fallbackGradient:
-      "radial-gradient(90% 100% at 85% 15%, rgba(130,188,36,0.28) 0%, transparent 65%), linear-gradient(135deg, #09130E 0%, #0D7A38 65%, #1C9448 100%)",
+      "radial-gradient(90% 100% at 85% 15%, rgba(28,148,72,0.28) 0%, transparent 65%), linear-gradient(135deg, #09130E 0%, #0D7A38 65%, #1C9448 100%)",
     capabilities: [
       "Commercial haulage and supply of Premium Motor Spirit (PMS)",
       "Commercial supply of Automotive Gas Oil (AGO)",
@@ -405,7 +405,7 @@ export const SOLUTION_PILLARS: SolutionPillar[] = [
     gradientDomain: "Precision Engineering",
     image: null,
     fallbackGradient:
-      "radial-gradient(85% 85% at 90% 15%, rgba(184,224,90,0.2) 0%, transparent 60%), linear-gradient(135deg, #0E151A 0%, #172128 55%, #102E3D 100%)",
+      "radial-gradient(85% 85% at 90% 15%, rgba(28,148,72,0.2) 0%, transparent 60%), linear-gradient(135deg, #0E151A 0%, #172128 55%, #102E3D 100%)",
     capabilities: [
       "End-to-end fabrication, machining, welding, and coating to client specification",
       "Workmanship across material grades from structural S355 to stainless steel 316L",

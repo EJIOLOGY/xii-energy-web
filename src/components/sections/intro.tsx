@@ -1,15 +1,12 @@
 import Image from "next/image";
-import type { CSSProperties } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { Reveal } from "@/components/ui/reveal";
-import { IntroPillars } from "@/components/sections/intro-pillars";
 import { Surface } from "@/components/ui/surface";
 
-// OWNER: headline and supporting copy supplied for this homepage redesign.
 const INTRO_COPY = {
-  eyebrow: "WHO WE ARE / CORPORATE OVERVIEW",
+  eyebrow: "WHO WE ARE",
   headlineLead: "A leading",
   headlineAccent: "African service provider",
   headlineEnd: "to the energy industry.",
@@ -17,32 +14,166 @@ const INTRO_COPY = {
     "XII Energy and Resources Limited is a Nigerian energy and engineering services company driven by the ambition to advance Africa's energy future.",
     "We bring together engineering expertise, innovative thinking, and strategic partnerships to address complex energy challenges, supporting the development of reliable, efficient, and sustainable infrastructure.",
   ],
-  tagline: "BUILDING A MORE SECURE ENERGY FUTURE TOGETHER",
-  caption: "XII ENERGY & RESOURCES LIMITED",
 } as const;
 
-// OWNER: simplified Africa outline and network motif; confirm use.
 function AfricaNetwork() {
+  const hubs = [
+    { id: "lagos", x: 92, y: 95, primary: true },
+    { id: "dakar", x: 40, y: 74, primary: false },
+    { id: "algiers", x: 92, y: 31, primary: false },
+    { id: "cairo", x: 148, y: 36, primary: false },
+    { id: "horn", x: 184, y: 74, primary: false },
+    { id: "nairobi", x: 162, y: 108, primary: false },
+    { id: "luanda", x: 108, y: 132, primary: false },
+    { id: "joburg", x: 136, y: 170, primary: false },
+  ] as const;
+
+  const arcs = [
+    // Primary corridors radiating from Nigeria hub
+    "M92 95 Q64 70 40 74",
+    "M92 95 Q76 60 92 31",
+    "M92 95 Q114 54 148 36",
+    "M92 95 Q140 70 184 74",
+    "M92 95 Q130 92 162 108",
+    "M92 95 Q94 118 108 132",
+    "M92 95 Q106 144 136 170",
+    // Secondary continental interconnects
+    "M40 74 Q58 40 92 31",
+    "M92 31 Q120 20 148 36",
+    "M148 36 Q174 48 184 74",
+    "M184 74 Q180 94 162 108",
+    "M162 108 Q160 144 136 170",
+    "M108 132 Q118 158 136 170",
+    "M40 74 Q64 118 108 132",
+  ];
+
+  const continentPath =
+    "M68 24 C82 20, 102 22, 114 26 C122 29, 134 24, 150 28 C156 30, 158 40, 166 54 C174 62, 186 64, 194 70 C192 80, 180 92, 174 106 C170 120, 168 132, 160 146 C152 160, 146 176, 136 186 C126 196, 114 196, 110 184 C106 170, 102 152, 98 136 C94 122, 94 110, 92 102 C86 96, 74 98, 60 94 C44 90, 32 82, 34 68 C36 56, 46 44, 56 32 C60 28, 64 25, 68 24 Z";
+
+  const madagascarPath =
+    "M176 146 C182 142, 188 148, 186 158 C184 168, 180 176, 174 178 C170 172, 172 156, 176 146 Z";
+
   return (
     <svg
-      viewBox="0 0 110 120"
+      viewBox="26 16 174 184"
       fill="none"
       aria-hidden="true"
-      className="h-[78%] max-h-64 w-auto"
+      preserveAspectRatio="xMidYMid meet"
+      className="h-[85%] w-[85%] select-none"
     >
-      <path
-        d="M30 10 40 6 52 7 60 10 67 9 72 14 80 16 88 15 91 20 94 28 98 36 104 46 106 52 98 56 94 64 91 72 87 82 82 92 76 102 68 110 62 112 56 106 52 98 50 90 47 82 45 72 47 64 42 62 34 64 26 63 18 60 10 58 4 52 2 44 3 36 6 28 11 22 18 17 24 13Z"
-        stroke="rgba(255,255,255,0.6)"
-        strokeWidth="1"
-        strokeLinejoin="round"
+      <defs>
+        {/* Subtle dot-matrix grid clipped inside Africa */}
+        <pattern
+          id="xii-africa-dots"
+          width="5.5"
+          height="5.5"
+          patternUnits="userSpaceOnUse"
+        >
+          <circle cx="1.6" cy="1.6" r="0.85" fill="rgba(255,255,255,0.28)" />
+        </pattern>
+
+        <clipPath id="xii-africa-clip">
+          <path d={continentPath} />
+          <path d={madagascarPath} />
+        </clipPath>
+
+        {/* Soft hub glow */}
+        <radialGradient id="xii-hub-glow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="#ffffff" stopOpacity="0.95" />
+          <stop offset="45%" stopColor="#4ade80" stopOpacity="0.4" />
+          <stop offset="100%" stopColor="#064e23" stopOpacity="0" />
+        </radialGradient>
+
+        {/* Arc line gradient */}
+        <linearGradient id="xii-arc-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="rgba(255,255,255,0.18)" />
+          <stop offset="50%" stopColor="rgba(255,255,255,0.62)" />
+          <stop offset="100%" stopColor="rgba(255,255,255,0.2)" />
+        </linearGradient>
+      </defs>
+
+      {/* Subtle architectural range rings centered on Nigeria */}
+      <circle
+        cx="92"
+        cy="95"
+        r="34"
+        stroke="rgba(255,255,255,0.08)"
+        strokeWidth="0.6"
+        strokeDasharray="2 3"
       />
-      <path d="M99 80 102 84 101 94 97 98 95 90Z" stroke="rgba(255,255,255,0.6)" strokeWidth="1" />
-      <path d="m17 39 24 2 21-20m-21 20 20 24 25-26m-25 26 10 23 7 22m-42-45 32 23" stroke="rgba(255,255,255,0.35)" strokeWidth="0.8" />
-      {[
-        [17, 39], [41, 41], [62, 21], [62, 65], [71, 88], [94, 53],
-      ].map(([cx, cy]) => (
-        <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r="1.6" fill="var(--color-growth-lime)" />
-      ))}
+      <circle
+        cx="92"
+        cy="95"
+        r="64"
+        stroke="rgba(255,255,255,0.06)"
+        strokeWidth="0.6"
+      />
+      <circle
+        cx="92"
+        cy="95"
+        r="92"
+        stroke="rgba(255,255,255,0.04)"
+        strokeWidth="0.6"
+      />
+
+      {/* Base continent fill */}
+      <path
+        d={continentPath}
+        fill="rgba(16, 86, 46, 0.28)"
+        stroke="rgba(255,255,255,0.24)"
+        strokeWidth="0.85"
+      />
+      <path
+        d={madagascarPath}
+        fill="rgba(16, 86, 46, 0.28)"
+        stroke="rgba(255,255,255,0.22)"
+        strokeWidth="0.8"
+      />
+
+      {/* Dot-matrix texture clipped cleanly to Africa */}
+      <rect
+        x="26"
+        y="16"
+        width="174"
+        height="184"
+        fill="url(#xii-africa-dots)"
+        clipPath="url(#xii-africa-clip)"
+      />
+
+      {/* Curved interconnectivity arcs */}
+      <g>
+        {arcs.map((d) => (
+          <path
+            key={d}
+            d={d}
+            stroke="url(#xii-arc-grad)"
+            strokeWidth="0.85"
+            strokeLinecap="round"
+          />
+        ))}
+      </g>
+
+      {/* Interconnectivity hub nodes */}
+      {hubs.map((hub) =>
+        hub.primary ? (
+          <g key={hub.id}>
+            <circle cx={hub.x} cy={hub.y} r="14" fill="url(#xii-hub-glow)" />
+            <circle
+              cx={hub.x}
+              cy={hub.y}
+              r="6"
+              stroke="rgba(255,255,255,0.65)"
+              strokeWidth="0.8"
+            />
+            <circle cx={hub.x} cy={hub.y} r="2.6" fill="#ffffff" />
+          </g>
+        ) : (
+          <g key={hub.id}>
+            <circle cx={hub.x} cy={hub.y} r="7" fill="url(#xii-hub-glow)" />
+            <circle cx={hub.x} cy={hub.y} r="1.75" fill="#ffffff" />
+          </g>
+        ),
+      )}
     </svg>
   );
 }
@@ -53,92 +184,126 @@ export function Intro() {
       treatment="light-ambient"
       id="who-we-are"
       aria-labelledby="who-we-are-heading"
-      className="border-b border-light-steel/70"
-      style={{ "--intro-u": "min(calc(100vw / 1672), calc(1920px / 1672))" } as CSSProperties}
+      className="relative overflow-hidden border-b border-light-steel/70"
     >
-      <svg aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full" preserveAspectRatio="none" viewBox="0 0 1672 941" fill="none">
-        <path d="M430 -80C520 120 536 320 641 570" stroke="rgba(14,21,26,0.05)" strokeWidth="1" />
-        <path d="M520 -90C610 120 630 336 742 585" stroke="rgba(14,21,26,0.04)" strokeWidth="1" />
-        <path d="M965 1010C1110 835 1285 790 1678 820" stroke="rgba(14,21,26,0.05)" strokeWidth="1" />
+      {/* Subtle architectural arcs */}
+      <svg
+        aria-hidden="true"
+        className="pointer-events-none hidden lg:block absolute inset-0 h-full w-full"
+        preserveAspectRatio="none"
+        viewBox="0 0 1672 941"
+        fill="none"
+      >
+        <path
+          d="M430 -80C520 120 536 320 641 570"
+          stroke="rgba(14,21,26,0.045)"
+          strokeWidth="1"
+        />
+        <path
+          d="M520 -90C610 120 630 336 742 585"
+          stroke="rgba(14,21,26,0.035)"
+          strokeWidth="1"
+        />
       </svg>
-      <div className="relative mx-auto min-h-[100svh] max-w-[1672px] px-5 pt-16 sm:px-8 sm:pt-20 lg:min-h-[min(100svh,calc(var(--intro-u)*941))] lg:px-[calc(var(--intro-u)*97)] lg:pt-[calc(var(--intro-u)*73)]">
-        <div className="grid grid-cols-1 items-start lg:grid-cols-12 lg:gap-x-8">
-          <div className="relative z-10 lg:col-span-5">
+
+      <div className="relative z-10 mx-auto max-w-[1440px] px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-10">
+          {/* Left Editorial Column */}
+          <div className="lg:col-span-5">
             <Reveal>
               <Eyebrow withRule>{INTRO_COPY.eyebrow}</Eyebrow>
             </Reveal>
+
             <Reveal delayMs={60}>
               <h2
                 id="who-we-are-heading"
-                className="mt-[calc(var(--intro-u,1px)*34)] max-w-[calc(var(--intro-u,1px)*640)] font-heading text-[clamp(2rem,4vw,4rem)] font-extrabold leading-[1.02] tracking-[-0.02em] text-carbon sm:text-[clamp(2.25rem,3.95vw,4.5rem)] lg:text-[clamp(2.25rem,calc(var(--intro-u)*66),4.5rem)]"
+                className="mt-4 max-w-[520px] font-heading text-[clamp(2rem,3.35vw,3.15rem)] font-extrabold leading-[1.06] tracking-[-0.025em] text-carbon"
               >
                 {INTRO_COPY.headlineLead}{" "}
-                <span className="text-xii-green">{INTRO_COPY.headlineAccent}</span>{" "}
+                <span className="text-xii-green">
+                  {INTRO_COPY.headlineAccent}
+                </span>{" "}
                 {INTRO_COPY.headlineEnd}
               </h2>
             </Reveal>
+
             <Reveal delayMs={120}>
-              <div className="mt-[calc(var(--intro-u,1px)*26)] max-w-[calc(var(--intro-u,1px)*560)] space-y-[calc(var(--intro-u,1px)*18)] text-[16px] leading-[1.45] text-carbon/85 sm:text-[17px] lg:text-[clamp(0.9375rem,calc(var(--intro-u)*17),1.0625rem)] lg:leading-[1.37]">
-                {INTRO_COPY.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+              <div className="mt-5 max-w-[480px] space-y-3.5 text-[15px] leading-[1.6] text-carbon/80">
+                {INTRO_COPY.paragraphs.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
               </div>
             </Reveal>
+
             <Reveal delayMs={120}>
               <Link
                 href="/who-we-are"
-                className="group mt-[calc(var(--intro-u,1px)*24)] inline-flex min-h-11 items-center gap-2 rounded-full border border-xii-green px-5 py-2.5 text-[15px] font-semibold text-xii-green transition-[border-color,color,transform] duration-200 hover:-translate-y-0.5 hover:border-energy-green hover:text-energy-green focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-xii-green motion-reduce:transition-none lg:h-[calc(var(--intro-u)*42)] lg:px-[calc(var(--intro-u)*20)]"
+                className="group mt-6 inline-flex min-h-11 items-center gap-2 rounded-full border border-xii-green px-6 py-2.5 text-[14.5px] font-semibold text-forest transition-colors duration-200 hover:border-forest hover:bg-forest hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-xii-green motion-reduce:transition-none"
               >
                 <span>About Our Company</span>
-                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true" />
+                <ArrowRight
+                  className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none"
+                  aria-hidden="true"
+                />
               </Link>
             </Reveal>
           </div>
 
-          <div className="lg:absolute lg:inset-y-0 lg:right-0 lg:w-[59.3%]">
-            <div className="relative mx-auto mt-10 h-[320px] w-full max-w-[620px] sm:h-[420px] lg:absolute lg:right-0 lg:top-0 lg:mt-0 lg:h-[calc(var(--intro-u)*599)] lg:w-full lg:max-w-none">
-              {/* Portrait polygon: broad left panel with softened top-left and angled right edge. */}
-              <Reveal className="absolute inset-y-0 left-0 w-[68%] overflow-hidden rounded-tl-[min(8.4vw,140px)] [clip-path:polygon(0%_14%,62%_0%,44%_100%,4%_83%)]">
-                {/* Placeholder stand-in: replace with owner-approved public/images/intro/intro-portrait.webp. */}
-                <Image
-                  src="/images/hero/jjc.jpg"
-                  alt="Industrial personnel in protective workwear inspecting pipeline equipment"
-                  fill
-                  sizes="(max-width: 767px) 75vw, (max-width: 1023px) 70vw, 38vw"
-                  className="object-cover object-[72%_center]"
-                />
-              </Reveal>
-
-              {/* Green polygon: angled top-right field with original decorative Africa network. */}
-              <Reveal delayMs={60} className="absolute right-0 top-0 flex h-[56%] w-[48%] items-start justify-center overflow-hidden bg-[linear-gradient(160deg,var(--color-forest),var(--color-xii-green))] pt-[4%] [clip-path:polygon(53%_0,100%_0,100%_56%,47%_49%)]">
-                <AfricaNetwork />
-              </Reveal>
-
-              {/* Offshore polygon: existing offshore slide fallback until an approved asset is supplied. */}
-              <Reveal delayMs={120} className="absolute right-0 top-[54%] hidden h-[41%] w-[45%] overflow-hidden [clip-path:polygon(22%_0,100%_0,100%_98%,28%_100%)] md:block">
-                <Image
-                  src="/images/hero/slide-02-offshore.avif"
-                  alt="Offshore vessel beside an energy production facility"
-                  fill
-                  sizes="(max-width: 767px) 40vw, (max-width: 1023px) 42vw, 24vw"
-                  className="object-cover object-center"
-                />
-              </Reveal>
-
-              {/* Lower green polygon: tagline is intentionally integrated into the collage. */}
-              <div className="absolute bottom-0 right-0 flex h-[20%] w-full flex-row items-center justify-center gap-3 bg-[linear-gradient(160deg,var(--color-forest),var(--color-xii-green))] px-5 text-center text-white sm:h-[19%] lg:top-[95%] lg:h-[45%] lg:w-[35%] lg:flex-col lg:items-center lg:bg-[linear-gradient(160deg,var(--color-forest),var(--color-xii-green))] lg:[clip-path:polygon(65%_0,100%_0,100%_100%,48%_100%)]">
-                <p className="max-w-[13rem] font-mono text-[10px] leading-[1.7] tracking-[0.28em] sm:text-xs lg:[writing-mode:vertical-rl]">
-                  {INTRO_COPY.tagline}
-                </p>
-                <span aria-hidden="true" className="h-px w-10 bg-white/80" />
+          {/* Right Slanted Collage — Parallel Diagonal Seams via skewX */}
+          <div className="lg:col-span-7 overflow-hidden sm:overflow-visible">
+            <div className="relative mx-auto flex h-[300px] w-full max-w-[680px] -skew-x-[11deg] gap-2.5 px-3 sm:h-[380px] sm:gap-3 lg:h-[430px] lg:max-w-none lg:px-6 xl:h-[465px]">
+              {/* Strip 1: Refinery / EPC Infrastructure */}
+              <div className="relative my-5 w-[24%] shrink-0 overflow-hidden rounded-[6px] bg-carbon shadow-[0_18px_40px_-20px_rgba(9,19,14,0.35)]">
+                <div className="absolute -inset-x-[38%] inset-y-0 skew-x-[11deg]">
+                  <Image
+                    src="/images/hero/slide-01-epc.webp"
+                    alt="Refinery process units and industrial infrastructure"
+                    fill
+                    sizes="(max-width: 1023px) 28vw, 18vw"
+                    className="object-cover object-center"
+                  />
+                </div>
               </div>
 
-              <p className="absolute -bottom-7 right-0 font-mono text-[9px] tracking-[0.2em] text-industrial-grey sm:text-[10px] lg:-bottom-[calc(var(--intro-u)*300)]">
-                {INTRO_COPY.caption}
-              </p>
+              {/* Strip 2: Primary Engineer / Inspection Portrait */}
+              <div className="relative w-[41%] shrink-0 overflow-hidden rounded-[6px] bg-carbon shadow-[0_24px_56px_-20px_rgba(9,19,14,0.45)]">
+                <div className="absolute -inset-x-[30%] inset-y-0 skew-x-[11deg]">
+                  <Image
+                    src="/images/hero/jjc.jpg"
+                    alt="Industrial personnel in protective workwear inspecting pipeline equipment"
+                    fill
+                    sizes="(max-width: 1023px) 44vw, 26vw"
+                    className="object-cover object-[66%_center]"
+                  />
+                </div>
+              </div>
+
+              {/* Strip 3: Africa Network Emerald Tile + Offshore Platform */}
+              <div className="flex w-[35%] flex-col gap-2.5 sm:gap-3 py-3">
+                <div className="relative flex h-[38%] items-center justify-center overflow-hidden rounded-[6px] bg-[linear-gradient(155deg,var(--color-forest)_0%,var(--color-abyssal)_100%)] p-1">
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -top-6 right-0 h-28 w-28 rounded-full bg-eng-green/25 blur-2xl"
+                  />
+                  <div className="relative z-10 flex h-full w-full items-center justify-center skew-x-[11deg]">
+                    <AfricaNetwork />
+                  </div>
+                </div>
+
+                <div className="relative h-[62%] w-full overflow-hidden rounded-[6px] bg-deep-ocean shadow-[0_18px_40px_-20px_rgba(9,19,14,0.4)]">
+                  <div className="absolute -inset-x-[30%] inset-y-0 skew-x-[11deg]">
+                    <Image
+                      src="/images/hero/slide-02-offshore.avif"
+                      alt="Offshore energy infrastructure at sea"
+                      fill
+                      sizes="(max-width: 1023px) 38vw, 22vw"
+                      className="object-cover object-center"
+                    />
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
-        </div>
-        <div className="mt-12 sm:mt-14 lg:absolute lg:left-[calc(var(--intro-u)*97)] lg:top-[calc(var(--intro-u)*605)] lg:mt-0 lg:w-[76%] lg:pt-0">
-          <IntroPillars />
         </div>
       </div>
     </Surface>
