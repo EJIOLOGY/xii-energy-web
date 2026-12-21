@@ -143,7 +143,7 @@ export function ContactForm({
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="surface-glass-light rounded-xs p-6 sm:p-8 lg:p-10 space-y-6"
+      className="surface-glass-light rounded-xs p-5 sm:p-7 lg:p-8 space-y-5 sm:space-y-6"
     >
       {/* Validation Error Summary */}
       {errorEntries.length > 0 && (
@@ -178,7 +178,7 @@ export function ContactForm({
       )}
 
       {/* Enquiry Category & Solution Area */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
         <div>
           <label
             htmlFor="contact-enquiryType"
