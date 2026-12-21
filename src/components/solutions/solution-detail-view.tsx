@@ -38,7 +38,7 @@ export function SolutionDetailView({ pillar }: { pillar: SolutionPillar }) {
         <div className="flex flex-wrap gap-4">
           <Link
             href={`/contact?topic=${pillar.slug}`}
-            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xs font-semibold text-[15px] text-carbon transition-transform duration-150 hover:-translate-y-0.5 min-h-12"
+            className="m-press-pill ui-pill gap-2 px-6 font-semibold text-[15px] text-carbon transition-transform duration-150 hover:-translate-y-0.5"
             style={{ background: "var(--gradient-lime-signal)" }}
           >
             <span>Enquire About {pillar.shortTitle}</span>
@@ -46,7 +46,7 @@ export function SolutionDetailView({ pillar }: { pillar: SolutionPillar }) {
           </Link>
           <Link
             href="/solutions"
-            className="inline-flex items-center px-5 py-3.5 rounded-xs border border-white/25 hover:border-growth-lime text-sm font-semibold text-white hover:text-growth-lime transition-colors min-h-12"
+            className="ui-pill border border-white/25 px-5 text-sm font-semibold text-white transition-colors hover:border-growth-lime hover:text-growth-lime"
           >
             All Solutions
           </Link>
@@ -57,13 +57,14 @@ export function SolutionDetailView({ pillar }: { pillar: SolutionPillar }) {
       <Surface
         treatment="light-ambient"
         aria-labelledby="solution-overview-heading"
-        className="py-[72px] sm:py-20 lg:py-24 border-b border-light-steel/70"
+        className="py-[var(--space-section)] lg:py-[var(--space-section-desktop)]"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           <div className="lg:col-span-5">
             <SectionHeader
               eyebrow="CAPABILITY OVERVIEW"
-              title="Scope & Technical Focus"
+            title="Scope and technical focus"
+            accent="technical focus"
               headingId="solution-overview-heading"
             />
             <p className="mt-5 text-[16px] leading-[1.7] text-industrial-grey">
@@ -71,7 +72,7 @@ export function SolutionDetailView({ pillar }: { pillar: SolutionPillar }) {
             </p>
           </div>
 
-          <div className="lg:col-span-7 surface-card-ambient p-6 sm:p-8 rounded-xs">
+          <div className="ui-card-light lg:col-span-7 p-7 sm:p-8">
             <h3 className="font-heading font-bold text-xl text-abyssal mb-5">
               Supported Capabilities
             </h3>
@@ -84,12 +85,12 @@ export function SolutionDetailView({ pillar }: { pillar: SolutionPillar }) {
       <Surface
         treatment="technical-precision"
         aria-labelledby="solution-breakdown-heading"
-        className="py-[72px] sm:py-20 lg:py-24 border-b border-light-steel/70"
+        className="py-[var(--space-section)] lg:py-[var(--space-section-desktop)]"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-10">
           <SectionHeader
             eyebrow="EXECUTION STRUCTURE"
-            title={`${pillar.shortTitle} Disciplines & Delivery`}
+              title={`${pillar.shortTitle} disciplines and delivery`}
             headingId="solution-breakdown-heading"
           />
 
@@ -103,7 +104,7 @@ export function SolutionDetailView({ pillar }: { pillar: SolutionPillar }) {
             {pillar.sections.map((section, idx) => (
               <article
                 key={section.title}
-                className="surface-card-precision p-7 rounded-xs flex flex-col justify-between"
+                className="ui-card-light m-press-card flex flex-col justify-between p-7"
               >
                 <div>
                   <span className="font-mono text-xs font-semibold text-xii-green">
@@ -138,14 +139,14 @@ export function SolutionDetailView({ pillar }: { pillar: SolutionPillar }) {
       <Surface
         treatment="light-ambient"
         aria-labelledby="solution-related-heading"
-        className="py-[72px] sm:py-20 lg:py-24"
+        className="rounded-t-[30px] py-[var(--space-section)] lg:rounded-t-[56px] lg:py-[var(--space-section-desktop)]"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-10 space-y-14">
           {relatedProjects.length > 0 && (
             <div>
               <SectionHeader
                 eyebrow="PROFILE EXPERIENCE"
-                title={`Related ${pillar.shortTitle} Capability Record`}
+                title={`Related ${pillar.shortTitle} capability record`}
                 headingId="solution-related-heading"
               />
               <div className="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-6">

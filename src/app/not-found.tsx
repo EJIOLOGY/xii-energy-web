@@ -9,14 +9,14 @@ export default function NotFound() {
     <Surface
       treatment="light-ambient"
       aria-labelledby="not-found-heading"
-      className="pt-[146px] pb-[72px] sm:pt-44 sm:pb-28"
+      className="min-h-screen pt-[146px] pb-[var(--space-section)] sm:pt-44 lg:pb-[var(--space-section-desktop)]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-10">
         <div className="max-w-2xl">
           <Eyebrow withRule>ERROR 404 • RESOURCE NOT FOUND</Eyebrow>
           <h1
             id="not-found-heading"
-            className="mt-4 font-heading font-extrabold text-[clamp(2rem,4.5vw,3.25rem)] leading-[1.1] tracking-[-0.025em] text-abyssal"
+            className="mt-4 type-h2 text-abyssal"
           >
             The page you requested could not be found.
           </h1>
@@ -28,14 +28,14 @@ export default function NotFound() {
           <div className="mt-8 flex flex-wrap gap-4">
             <Link
               href="/"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xs bg-xii-green hover:bg-eng-green text-white font-semibold text-[15px] transition-colors min-h-12"
+              className="m-press-pill ui-pill gap-2 bg-xii-green px-6 text-[15px] font-semibold text-white transition-colors hover:bg-eng-green"
             >
               <span>Return Home</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xs border border-carbon/25 hover:border-xii-green text-carbon hover:text-xii-green font-semibold text-[15px] bg-white transition-colors min-h-12"
+              className="ui-pill gap-2 border border-carbon/25 bg-white px-6 text-[15px] font-semibold text-carbon transition-colors hover:border-xii-green hover:text-xii-green"
             >
               <span>Contact Us</span>
             </Link>
@@ -51,7 +51,7 @@ export default function NotFound() {
               <Link
                 key={pillar.slug}
                 href={pillar.href}
-                className="group surface-card-ambient surface-transition surface-interactive p-5 rounded-xs flex flex-col justify-between min-h-28"
+                className="group ui-card-light m-press-card flex min-h-28 flex-col justify-between p-6"
               >
                 <span className="font-mono text-xs font-semibold text-xii-green">
                   {pillar.index}

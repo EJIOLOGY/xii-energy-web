@@ -212,6 +212,14 @@
     --m-card-radius: 30px;
     --m-card-pad: 32px;
     --m-section-y: 72px;
+
+    /* Shared homepage-derived composition scale. */
+    --radius-card: 30px;
+    --radius-card-desktop: 28px;
+    --radius-panel: 24px;
+    --radius-pill: 9999px;
+    --space-section: 72px;
+    --space-section-desktop: 96px;
   }
 
   *,
@@ -267,6 +275,90 @@
 }
 
 @layer utilities {
+  .type-hero {
+    font-family: var(--font-manrope), Arial, sans-serif;
+    font-weight: 800;
+    font-size: clamp(2.25rem, 5.4vw, 3.85rem);
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+  }
+
+  .type-h2 {
+    font-family: var(--font-manrope), Arial, sans-serif;
+    font-weight: 800;
+    font-size: clamp(2rem, 3.6vw, 3.15rem);
+    line-height: 1.07;
+    letter-spacing: -0.035em;
+  }
+
+  .type-lead {
+    font-size: clamp(1rem, 2vw, 1.125rem);
+    line-height: 1.58;
+  }
+
+  .type-eyebrow {
+    font-family: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .type-card-title {
+    font-family: var(--font-manrope), Arial, sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.22;
+    letter-spacing: -0.015em;
+  }
+
+  .type-card-body {
+    font-size: 0.90625rem;
+    line-height: 1.6;
+  }
+
+  .ui-card-light,
+  .ui-card-dark,
+  .ui-card-glass {
+    border-radius: var(--radius-card);
+  }
+
+  .ui-card-light {
+    background: var(--surface-glass-light-fallback);
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-ambient);
+  }
+
+  .ui-card-dark {
+    background: var(--surface-glass-dark-fallback);
+    border: 1px solid var(--border-glass-dark);
+    box-shadow: var(--shadow-authority);
+  }
+
+  .ui-card-glass {
+    background: var(--surface-glass-dark);
+    border: 1px solid var(--border-glass-dark);
+    box-shadow: var(--shadow-authority);
+    backdrop-filter: blur(16px);
+  }
+
+  .ui-pill {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-pill);
+  }
+
+  @media (min-width: 768px) {
+    .ui-card-light,
+    .ui-card-dark,
+    .ui-card-glass {
+      border-radius: var(--radius-card-desktop);
+    }
+  }
+
   .font-heading {
     font-family: var(--font-manrope), Arial, sans-serif;
   }

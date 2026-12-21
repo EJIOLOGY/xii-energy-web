@@ -8,6 +8,7 @@ import {
   type PillarFilterId,
 } from "@/data/project";
 import { ProjectCard } from "@/components/ui/project-card";
+import { SectionHeader } from "@/components/ui/section-header";
 import { Surface } from "@/components/ui/surface";
 
 const VALID_FILTERS = new Set<string>(PROJECT_FILTERS.map((f) => f.id));
@@ -32,23 +33,11 @@ export function ProjectsPortfolioView() {
     <Surface
       treatment="technical-precision"
       aria-labelledby="portfolio-filter-heading"
-      className="py-[72px] sm:py-20 lg:py-24 border-b border-light-steel/70"
+      className="py-[var(--space-section)] lg:py-[var(--space-section-desktop)]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-10">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-light-steel">
-          <div>
-            <h2
-              id="portfolio-filter-heading"
-              className="font-heading font-extrabold text-2xl sm:text-3xl text-abyssal"
-            >
-              Filter by Solution Pillar
-            </h2>
-            <p className="mt-2 text-[15px] text-industrial-grey max-w-2xl">
-              Use these records during tender screening to review documented
-              scopes by discipline. Named client case studies will be added only
-              after formal approval for publication.
-            </p>
-          </div>
+        <div className="flex flex-col gap-5 border-b border-light-steel pb-7 md:flex-row md:items-end md:justify-between">
+          <SectionHeader eyebrow="CAPABILITY EXPERIENCE" title="Capability records by solution pillar" accent="solution pillar" headingId="portfolio-filter-heading" description="Use these records during tender screening to review documented scopes by discipline. Named client case studies will be added only after formal approval for publication." />
           <p
             aria-live="polite"
             className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-xii-green shrink-0"
@@ -71,7 +60,7 @@ export function ProjectsPortfolioView() {
                 type="button"
                 aria-pressed={active}
                 onClick={() => handleFilterChange(tab.id)}
-                className={`px-4 py-2.5 rounded-xs text-[13.5px] font-semibold transition-colors cursor-pointer border min-h-11 ${
+                className={`ui-pill cursor-pointer border px-4 text-[13.5px] font-semibold transition-colors ${
                   active
                     ? "bg-xii-green text-white border-xii-green"
                     : "surface-glass-light text-carbon border-light-steel hover:border-xii-green hover:text-xii-green"
@@ -91,7 +80,7 @@ export function ProjectsPortfolioView() {
             ))}
           </div>
         ) : (
-          <div className="surface-card-ambient mt-10 p-10 rounded-xs text-center max-w-2xl mx-auto">
+          <div className="ui-card-light mx-auto mt-10 max-w-2xl p-10 text-center">
             <h3 className="font-heading font-bold text-xl text-abyssal">
               No published case studies in this filter yet
             </h3>
@@ -104,13 +93,13 @@ export function ProjectsPortfolioView() {
               <button
                 type="button"
                 onClick={() => handleFilterChange("all")}
-                className="px-5 py-2.5 rounded-xs bg-xii-green text-white text-sm font-semibold min-h-11 cursor-pointer"
+                className="ui-pill cursor-pointer bg-xii-green px-5 text-sm font-semibold text-white"
               >
                 Show All Capabilities
               </button>
               <Link
                 href="/contact"
-                className="px-5 py-2.5 rounded-xs border border-light-steel text-carbon text-sm font-semibold hover:border-xii-green min-h-11 inline-flex items-center"
+                className="ui-pill border border-light-steel px-5 text-sm font-semibold text-carbon hover:border-xii-green"
               >
                 Contact Our Team
               </Link>

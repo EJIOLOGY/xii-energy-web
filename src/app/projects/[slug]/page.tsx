@@ -76,7 +76,7 @@ export default async function ProjectDetailPage({ params }: Props) {
         <div className="flex flex-wrap gap-4">
           <Link
             href={`/contact?topic=${project.pillarSlug}`}
-            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xs font-semibold text-[15px] text-carbon transition-transform duration-150 hover:-translate-y-0.5 min-h-12"
+            className="m-press-pill ui-pill gap-2 px-6 font-semibold text-[15px] text-carbon transition-transform duration-150 hover:-translate-y-0.5"
             style={{ background: "var(--gradient-lime-signal)" }}
           >
             <span>Discuss a Similar Requirement</span>
@@ -85,7 +85,7 @@ export default async function ProjectDetailPage({ params }: Props) {
           {parentSolution && (
             <Link
               href={parentSolution.href}
-              className="inline-flex items-center px-5 py-3.5 rounded-xs border border-white/25 hover:border-growth-lime text-sm font-semibold text-white hover:text-growth-lime transition-colors min-h-12"
+              className="ui-pill border border-white/25 px-5 text-sm font-semibold text-white transition-colors hover:border-growth-lime hover:text-growth-lime"
             >
               View {parentSolution.shortTitle} Pillar
             </Link>
@@ -97,7 +97,7 @@ export default async function ProjectDetailPage({ params }: Props) {
       <Surface
         treatment="light-ambient"
         aria-labelledby="record-scope-heading"
-        className="py-[72px] sm:py-20 lg:py-24 border-b border-light-steel/70"
+        className="py-[var(--space-section)] lg:py-[var(--space-section-desktop)]"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           <div className="lg:col-span-5 space-y-6">
@@ -111,7 +111,7 @@ export default async function ProjectDetailPage({ params }: Props) {
               headingId="record-scope-heading"
             />
 
-            <dl className="surface-card-ambient rounded-xs divide-y divide-light-steel/80">
+            <dl className="ui-card-light divide-y divide-light-steel/80">
               <div className="p-5">
                 <dt className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-xii-green">
                   Classification
@@ -174,7 +174,7 @@ export default async function ProjectDetailPage({ params }: Props) {
           </div>
 
           <div className="lg:col-span-7 space-y-8">
-            <div className="surface-card-ambient p-6 sm:p-8 rounded-xs">
+            <div className="ui-card-light p-7 sm:p-8">
               <h3 className="font-heading font-bold text-xl text-abyssal mb-5">
                 Documented Scope of Services
               </h3>
@@ -182,7 +182,7 @@ export default async function ProjectDetailPage({ params }: Props) {
             </div>
 
             {isVerifiedCaseStudy && project.challenge && (
-              <div className="surface-card-precision p-6 sm:p-8 rounded-xs">
+              <div className="ui-card-light p-7 sm:p-8">
                 <h3 className="font-heading font-bold text-xl text-abyssal">
                   Operational Context &amp; Challenge
                 </h3>
@@ -195,7 +195,7 @@ export default async function ProjectDetailPage({ params }: Props) {
             {isVerifiedCaseStudy &&
               project.outcomes &&
               project.outcomes.length > 0 && (
-                <div className="surface-card-precision p-6 sm:p-8 rounded-xs">
+              <div className="ui-card-light p-7 sm:p-8">
                   <h3 className="font-heading font-bold text-xl text-abyssal mb-4">
                     Verified Outcomes
                   </h3>
@@ -212,7 +212,7 @@ export default async function ProjectDetailPage({ params }: Props) {
           treatment="technical-precision"
           hairline
           aria-labelledby="related-records-heading"
-          className="py-[72px] sm:py-20 lg:py-24"
+          className="rounded-t-[30px] py-[var(--space-section)] lg:rounded-t-[56px] lg:py-[var(--space-section-desktop)]"
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-10">
             <div className="flex flex-wrap items-end justify-between gap-4 mb-8">

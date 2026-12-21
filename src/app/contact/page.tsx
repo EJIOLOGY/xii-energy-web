@@ -10,6 +10,7 @@ import {
 import { PageHero } from "@/components/ui/page-hero";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { ContactForm } from "@/components/contact/contact-form";
+import { Surface } from "@/components/ui/surface";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -68,9 +69,10 @@ export default function ContactPage() {
       />
 
       {/* Enquiry Channels */}
-      <section
+      <Surface
+        treatment="technical-precision"
         aria-labelledby="enquiry-routing-heading"
-        className="surface-technical-precision text-carbon py-14 sm:py-16 border-b border-light-steel/70"
+        className="py-[var(--space-section)] lg:py-[var(--space-section-desktop)]"
       >
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
           <h2 id="enquiry-routing-heading" className="sr-only">
@@ -84,7 +86,7 @@ export default function ContactPage() {
                 <Link
                   key={channel.type}
                   href={`/contact?type=${channel.type}#enquiry-form`}
-                  className="group surface-card-precision surface-transition surface-interactive p-6 rounded-xs flex flex-col justify-between"
+                  className="group ui-card-light m-press-card flex flex-col justify-between p-7"
                 >
                   <div>
                     <div className="surface-glass-light w-10 h-10 rounded-xs text-xii-green flex items-center justify-center mb-4">
@@ -105,13 +107,14 @@ export default function ContactPage() {
             })}
           </div>
         </div>
-      </section>
+      </Surface>
 
       {/* Structured Enquiry Form & Verified Contact Details */}
-      <section
+      <Surface
+        treatment="light-ambient"
         id="enquiry-form"
         aria-labelledby="contact-form-heading"
-        className="surface-light-ambient text-carbon py-16 sm:py-20 lg:py-24"
+        className="py-[var(--space-section)] lg:py-[var(--space-section-desktop)]"
       >
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           <div className="lg:col-span-4 space-y-6">
@@ -193,7 +196,7 @@ export default function ContactPage() {
             </Suspense>
           </div>
         </div>
-      </section>
+      </Surface>
     </>
   );
 }

@@ -3,6 +3,7 @@ import { Eyebrow } from "@/components/ui/eyebrow";
 interface SectionHeaderProps {
   eyebrow: string;
   title: string;
+  accent?: string;
   description?: string;
   headingId?: string;
   tone?: "light" | "dark";
@@ -12,6 +13,7 @@ interface SectionHeaderProps {
 export function SectionHeader({
   eyebrow,
   title,
+  accent,
   description,
   headingId,
   tone = "light",
@@ -33,7 +35,17 @@ export function SectionHeader({
           tone === "dark" ? "text-white" : "text-abyssal"
         }`}
       >
-        {title}
+        {accent && title.includes(accent) ? (
+          <>
+            {title.slice(0, title.indexOf(accent))}
+            <span className={tone === "dark" ? "text-growth-lime" : "text-xii-green"}>
+              {accent}
+            </span>
+            {title.slice(title.indexOf(accent) + accent.length)}
+          </>
+        ) : (
+          title
+        )}
       </h2>
 
       {description && (

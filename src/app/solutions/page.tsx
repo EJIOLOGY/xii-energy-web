@@ -57,12 +57,13 @@ export default function SolutionsPage() {
       <Surface
         treatment="light-ambient"
         aria-labelledby="solutions-matrix-heading"
-        className="py-[72px] sm:py-20 lg:py-24"
+        className="py-[var(--space-section)] lg:py-[var(--space-section-desktop)]"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-10">
           <SectionHeader
             eyebrow="SERVICE ARCHITECTURE"
-            title="Seven Core Solution Pillars"
+            title="Seven core solution pillars"
+            accent="solution pillars"
             description="Select any division to review supported technical scopes, physical testing or material specifications, and related capabilities."
             headingId="solutions-matrix-heading"
             tone="light"
@@ -80,12 +81,13 @@ export default function SolutionsPage() {
       <Surface
         treatment="technical-precision"
         aria-labelledby="delivery-methodology-heading"
-        className="py-[72px] sm:py-20 lg:py-24 border-t border-light-steel/70"
+        className="rounded-t-[30px] py-[var(--space-section)] lg:rounded-t-[56px] lg:py-[var(--space-section-desktop)]"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-10">
           <SectionHeader
             eyebrow="INTEGRATED DELIVERY"
-            title="Connecting engineering coordination, sourcing, and verification."
+            title="Connecting coordination, sourcing, and verification."
+            accent="sourcing, and verification."
             headingId="delivery-methodology-heading"
           />
 
@@ -93,7 +95,7 @@ export default function SolutionsPage() {
             {INTEGRATED_DELIVERY_STEPS.map((step) => (
               <article
                 key={step.code}
-                className="surface-card-precision p-7 rounded-xs"
+                className="ui-card-light m-press-card p-7"
               >
                 <span className="font-mono text-xs font-semibold text-xii-green">
                   STAGE / {step.code}
@@ -108,7 +110,7 @@ export default function SolutionsPage() {
             ))}
           </div>
 
-          <div className="mt-10 pt-8 border-t border-light-steel flex flex-wrap items-center justify-between gap-4">
+          <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-light-steel pt-8">
             <p className="text-[15.5px] text-industrial-grey">
               Looking for capability profiles across all seven pillars?
             </p>

@@ -31,6 +31,18 @@ function getReducedMotionServerSnapshot() {
   return false;
 }
 
+function subscribeClientRender() {
+  return () => {};
+}
+
+function getClientRenderSnapshot() {
+  return true;
+}
+
+function getServerRenderSnapshot() {
+  return false;
+}
+
 /* -------------------------------------------------------------------------- */
 /*  Content                                                                    */
 /* -------------------------------------------------------------------------- */
@@ -127,10 +139,12 @@ export function OperationalExcellence() {
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const [touchHeld, setTouchHeld] = useState(false);
-  const [hasMounted, setHasMounted] = useState(false);
-
   // Leave every stage available in the server-rendered markup for no-JavaScript use.
-  useEffect(() => setHasMounted(true), []);
+  const hasMounted = useSyncExternalStore(
+    subscribeClientRender,
+    getClientRenderSnapshot,
+    getServerRenderSnapshot,
+  );
 
   // Observe whether at least 50% of the section is in view
   useEffect(() => {

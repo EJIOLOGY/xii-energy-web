@@ -44,19 +44,19 @@ export default function WhoWeArePage() {
         <div className="flex flex-wrap gap-3">
           <a
             href="#values"
-            className="inline-flex items-center px-4 py-2.5 rounded-xs border border-white/25 hover:border-growth-lime text-sm font-semibold text-white hover:text-growth-lime transition-colors min-h-11"
+            className="ui-pill border border-white/25 px-5 text-sm font-semibold text-white transition-colors hover:border-growth-lime hover:text-growth-lime"
           >
             Vision, Mission &amp; Values
           </a>
           <a
             href="#leadership"
-            className="inline-flex items-center px-4 py-2.5 rounded-xs border border-white/25 hover:border-growth-lime text-sm font-semibold text-white hover:text-growth-lime transition-colors min-h-11"
+            className="ui-pill border border-white/25 px-5 text-sm font-semibold text-white transition-colors hover:border-growth-lime hover:text-growth-lime"
           >
             Leadership
           </a>
           <a
             href="#partnerships"
-            className="inline-flex items-center px-4 py-2.5 rounded-xs border border-white/25 hover:border-growth-lime text-sm font-semibold text-white hover:text-growth-lime transition-colors min-h-11"
+            className="ui-pill border border-white/25 px-5 text-sm font-semibold text-white transition-colors hover:border-growth-lime hover:text-growth-lime"
           >
             Alliances &amp; Footprint
           </a>
@@ -67,14 +67,14 @@ export default function WhoWeArePage() {
       <Surface
         treatment="light-ambient"
         aria-labelledby="company-overview-heading"
-        className="py-[72px] sm:py-20 lg:py-24"
+        className="py-[var(--space-section)] lg:py-[var(--space-section-desktop)]"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           <div className="lg:col-span-7">
             <Eyebrow withRule>COMPANY OVERVIEW</Eyebrow>
             <h2
               id="company-overview-heading"
-              className="mt-4 font-heading font-extrabold text-[clamp(1.75rem,3.4vw,2.5rem)] leading-[1.15] text-abyssal"
+              className="mt-4 type-h2 text-abyssal"
             >
               Positioned across downstream fuel supply, power, and oilfield
               engineering.
@@ -97,7 +97,7 @@ export default function WhoWeArePage() {
             </p>
           </div>
 
-          <div className="lg:col-span-5 surface-card-ambient rounded-xs divide-y divide-light-steel/80">
+          <div className="ui-card-light lg:col-span-5 divide-y divide-light-steel/80">
             <div className="p-6">
               <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-xii-green">
                 Legal Entity
@@ -131,17 +131,18 @@ export default function WhoWeArePage() {
         treatment="technical-precision"
         id="values"
         aria-labelledby="values-heading"
-        className="py-[72px] sm:py-20 lg:py-24 border-b border-light-steel/70"
+        className="py-[var(--space-section)] lg:py-[var(--space-section-desktop)]"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-10">
           <SectionHeader
             eyebrow="STRATEGIC DIRECTION & VALUES"
             title="Sector ambition guided by governance, viable growth, and human dignity."
+            accent="viable growth"
             headingId="values-heading"
           />
 
           <div className="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <article className="surface-card-ambient p-7 sm:p-8 rounded-xs">
+            <article className="ui-card-light m-press-card p-7 sm:p-8">
               <span className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-xii-green">
                 Vision Statement
               </span>
@@ -150,7 +151,7 @@ export default function WhoWeArePage() {
               </blockquote>
             </article>
 
-            <article className="surface-card-authority p-7 sm:p-8 text-white rounded-xs">
+            <article className="ui-card-dark m-press-card p-7 sm:p-8 text-white">
               <span className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-growth-lime">
                 Mission Statement
               </span>
@@ -168,7 +169,7 @@ export default function WhoWeArePage() {
               {csrFocuses.map((focus) => (
                 <article
                   key={focus.code}
-                  className="surface-card-precision p-6 rounded-xs flex flex-col justify-between"
+                  className="ui-card-light m-press-card p-7 flex flex-col justify-between"
                 >
                   <div>
                     <span className="font-mono text-xs font-semibold text-xii-green">
@@ -193,7 +194,7 @@ export default function WhoWeArePage() {
         treatment="dark-authority"
         id="leadership"
         aria-labelledby="leadership-heading"
-        className="py-[72px] sm:py-20 lg:py-24"
+        className="rounded-t-[30px] py-[var(--space-section)] lg:rounded-t-[56px] lg:py-[var(--space-section-desktop)]"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-10">
           <SectionHeader
@@ -203,7 +204,7 @@ export default function WhoWeArePage() {
             tone="dark"
           />
 
-          <div className="mt-10 grid grid-cols-1 lg:grid-cols-[46fr_54fr] lg:h-[90svh] lg:min-h-[520px] overflow-hidden rounded-[24px] bg-abyssal border border-white/12 shadow-[0_28px_72px_-28px_rgba(0,0,0,0.65)]">
+          <div className="ui-card-dark mt-10 grid grid-cols-1 lg:grid-cols-[46fr_54fr] lg:h-[90svh] lg:min-h-[520px] overflow-hidden">
             {/* Left (46%): Edge-to-Edge MD Portrait */}
             <div className="relative min-h-[380px] sm:min-h-[460px] lg:min-h-0 lg:h-full bg-carbon">
               <Image
@@ -296,12 +297,13 @@ export default function WhoWeArePage() {
         hairline
         id="partnerships"
         aria-labelledby="partnerships-heading"
-        className="py-[72px] sm:py-20 lg:py-24"
+        className="py-[var(--space-section)] lg:py-[var(--space-section-desktop)]"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-10">
           <SectionHeader
             eyebrow="ALLIANCES & OPERATIONAL FOOTPRINT"
             title="Verified strategic partnerships and regional supply coverage."
+            accent="regional supply coverage."
             description="XII Energy builds operational delivery around verified alliances with partners sharing technical and quality commitments."
             headingId="partnerships-heading"
           />
@@ -311,7 +313,7 @@ export default function WhoWeArePage() {
               {verifiedPartnerships.map((partner) => (
                 <article
                   key={partner.name}
-                  className="surface-card-precision p-6 sm:p-7 rounded-xs"
+                  className="ui-card-light m-press-card p-7"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-xii-green">
@@ -331,7 +333,7 @@ export default function WhoWeArePage() {
               ))}
             </div>
 
-            <div className="lg:col-span-5 surface-card-ambient p-6 sm:p-7 rounded-xs flex flex-col justify-between">
+            <div className="ui-card-light lg:col-span-5 flex flex-col justify-between p-7">
               <div>
                 <span className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-xii-green">
                   Operational Coverage

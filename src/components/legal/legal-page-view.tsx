@@ -22,7 +22,7 @@ export function LegalPageView({ doc }: { doc: LegalDocument }) {
       <Surface
         treatment="light-ambient"
         aria-labelledby="legal-content-heading"
-        className="py-[72px] sm:py-20 lg:py-24"
+        className="py-[var(--space-section)] lg:py-[var(--space-section-desktop)]"
       >
         <div className="max-w-3xl mx-auto px-4 sm:px-8 lg:px-10">
           {doc.sections ? (
@@ -42,7 +42,7 @@ export function LegalPageView({ doc }: { doc: LegalDocument }) {
               ))}
             </div>
           ) : (
-            <div className="surface-card-ambient p-8 rounded-xs">
+            <div className="ui-card-light p-8">
               <h2
                 id="legal-content-heading"
                 className="font-heading font-bold text-2xl text-abyssal"
@@ -57,7 +57,7 @@ export function LegalPageView({ doc }: { doc: LegalDocument }) {
               <div className="mt-6">
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xs bg-xii-green hover:bg-eng-green text-white text-sm font-semibold transition-colors min-h-11"
+                  className="m-press-pill ui-pill gap-2 bg-xii-green px-5 text-sm font-semibold text-white transition-colors hover:bg-eng-green"
                 >
                   <span>Contact XII Energy</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />

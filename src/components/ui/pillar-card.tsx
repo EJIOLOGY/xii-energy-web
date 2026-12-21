@@ -14,7 +14,7 @@ export function PillarCard({
   featured?: boolean;
 }) {
   return (
-    <article className="group m-press-card flex h-full w-full flex-col surface-card-authority surface-transition surface-interactive rounded-[30px] md:rounded-xs overflow-hidden isolate">
+    <article className="group ui-card-dark m-press-card flex h-full w-full flex-col overflow-hidden isolate">
       <div className="relative h-48 sm:h-52 w-full shrink-0 overflow-hidden border-b border-metallic/15">
         {pillar.image ? (
           <VisualFrame
