@@ -31,7 +31,7 @@ export function SectionHeader({
 
       <h2
         id={headingId}
-        className={`mt-4 font-heading font-bold md:font-extrabold text-[2.3125rem] md:text-[clamp(2rem,3.6vw,3.15rem)] leading-[0.98] md:leading-[1.07] tracking-[-0.03em] md:tracking-[-0.035em] ${
+        className={`mt-5 type-h2 ${
           tone === "dark" ? "text-white" : "text-abyssal"
         }`}
       >
@@ -50,7 +50,7 @@ export function SectionHeader({
 
       {description && (
         <p
-          className={`mt-5 max-w-[39rem] text-[15.5px] sm:text-[17px] leading-[1.68] ${
+          className={`mt-6 max-w-[45rem] type-lead ${
             tone === "dark" ? "text-metallic" : "text-industrial-grey"
           } ${isCentered ? "mx-auto" : ""}`}
         >

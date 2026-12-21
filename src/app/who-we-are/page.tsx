@@ -69,17 +69,20 @@ export default function WhoWeArePage() {
         aria-labelledby="company-overview-heading"
         className="py-[var(--space-section)] lg:py-[var(--space-section-desktop)]"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           <div className="lg:col-span-7">
             <Eyebrow withRule>COMPANY OVERVIEW</Eyebrow>
             <h2
               id="company-overview-heading"
               className="mt-4 type-h2 text-abyssal"
             >
-              Positioned across downstream fuel supply, power, and oilfield
-              engineering.
+              Built for energy delivery, strategic alliances, and operational confidence.
             </h2>
-            <p className="mt-5 text-[16px] leading-[1.7] text-industrial-grey">
+          </div>
+
+          <div className="border-l-4 border-xii-green pl-6 lg:col-span-5 lg:mt-10">
+            <p className="type-lead text-carbon">
               XII Energy and Resources Limited was incorporated in Nigeria on{" "}
               {incorporationDate.value}. The company operates across commercial
               petroleum products haulage and supply—covering Premium Motor
@@ -87,7 +90,11 @@ export default function WhoWeArePage() {
               (DPK), and LPFO across the south-west geo-political zone—alongside
               multidisciplinary energy and engineering delivery.
             </p>
-            <p className="mt-4 text-[16px] leading-[1.7] text-industrial-grey">
+          </div>
+          </div>
+
+          <div className="mt-14 grid grid-cols-1 gap-8 text-[18px] leading-[1.65] text-industrial-grey lg:grid-cols-2 lg:gap-16">
+            <p>
               Its broader capabilities encompass Power Generation and
               Distribution, Engineering, Procurement and Construction (EPC),
               Offshore Engineering, Haulage and Logistics Services, Project
@@ -95,32 +102,31 @@ export default function WhoWeArePage() {
               equipment for Base Transceiver Station (BTS) sites, asset
               inspection services, and industrial fabrication.
             </p>
-          </div>
-
-          <div className="ui-card-light lg:col-span-5 divide-y divide-light-steel/80">
-            <div className="p-6">
+            <div className="grid grid-cols-1 divide-y divide-light-steel/80 border-y border-light-steel/80">
+              <div className="py-5">
               <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-xii-green">
                 Legal Entity
               </p>
-              <p className="mt-1.5 font-heading font-bold text-base text-abyssal">
+              <p className="mt-1.5 font-heading font-bold text-lg text-abyssal">
                 XII Energy and Resources Limited (Nigeria)
               </p>
             </div>
-            <div className="p-6">
+              <div className="py-5">
               <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-xii-green">
                 Incorporation Date
               </p>
-              <p className="mt-1.5 font-heading font-bold text-base text-abyssal">
+              <p className="mt-1.5 font-heading font-bold text-lg text-abyssal">
                 {incorporationDate.value}
               </p>
             </div>
-            <div className="p-6">
+              <div className="py-5">
               <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-xii-green">
                 Core Disciplines
               </p>
-              <p className="mt-1.5 font-heading font-bold text-base text-abyssal">
+              <p className="mt-1.5 font-heading font-bold text-lg text-abyssal">
                 Seven Solution Pillars &bull; Strategic Partnerships
               </p>
+            </div>
             </div>
           </div>
         </div>
@@ -142,19 +148,17 @@ export default function WhoWeArePage() {
           />
 
           <div className="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <article className="ui-card-light m-press-card p-7 sm:p-8">
-              <span className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-xii-green">
-                Vision Statement
-              </span>
+            <article className="ui-story-card m-press-card p-7 sm:p-9">
+              <div className="flex items-start justify-between gap-4"><span className="font-heading text-5xl font-extrabold leading-none tracking-[-0.05em] text-xii-green">01</span><span className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-industrial-grey">Vision</span></div>
+              <span aria-hidden="true" className="mt-7 block h-0.5 w-10 bg-xii-green" />
               <blockquote className="mt-4 font-heading font-bold text-[20px] sm:text-[22px] leading-[1.38] text-abyssal">
                 &ldquo;{visionAndMission.vision}&rdquo;
               </blockquote>
             </article>
 
-            <article className="ui-card-dark m-press-card p-7 sm:p-8 text-white">
-              <span className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-growth-lime">
-                Mission Statement
-              </span>
+            <article className="ui-card-dark m-press-card p-7 sm:p-9 text-white">
+              <div className="flex items-start justify-between gap-4"><span className="font-heading text-5xl font-extrabold leading-none tracking-[-0.05em] text-growth-lime">02</span><span className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-light-steel">Mission</span></div>
+              <span aria-hidden="true" className="mt-7 block h-0.5 w-10 bg-growth-lime" />
               <blockquote className="mt-4 font-heading font-bold text-[20px] sm:text-[22px] leading-[1.38] text-white">
                 &ldquo;{visionAndMission.mission}&rdquo;
               </blockquote>

@@ -12,7 +12,7 @@ export function Eyebrow({
       {withRule && (
         <span
           aria-hidden="true"
-          className="h-[2px] w-9 rounded-full bg-linear-to-r from-xii-green to-growth-lime shrink-0"
+          className="h-[2px] w-9 rounded-full bg-xii-green shrink-0"
         />
       )}
       <p

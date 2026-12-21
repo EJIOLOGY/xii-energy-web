@@ -37,8 +37,9 @@ export function PageHero({
     <section
       data-surface="dark"
       aria-labelledby="page-hero-heading"
-      className="surface-dark-authority relative w-full overflow-hidden pt-[146px] pb-[72px] text-white md:pt-36 md:pb-20 lg:pt-40 lg:pb-24"
+      className="surface-dark-authority relative flex min-h-[min(720px,88svh)] w-full items-end overflow-hidden pt-[146px] pb-[72px] text-white md:pt-36 md:pb-20 lg:pt-40 lg:pb-24"
     >
+      <div aria-hidden="true" className="surface-atmospheric-grid absolute inset-0 z-[1] opacity-70" />
       {image && (
         <>
           <VisualFrame
@@ -53,7 +54,7 @@ export function PageHero({
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 z-0 bg-linear-to-r from-abyssal/95 via-abyssal/80 to-deep-ocean/65"
+            className="absolute inset-0 z-0 bg-abyssal/75"
           />
         </>
       )}
@@ -61,19 +62,19 @@ export function PageHero({
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 lg:px-10">
         <Breadcrumb items={breadcrumbs} />
 
-        <div className="max-w-[48rem]">
+        <div className="max-w-[62rem]">
           <Eyebrow tone="dark" withRule>
             {eyebrow}
           </Eyebrow>
 
           <h1
             id="page-hero-heading"
-            className="mt-5 font-heading font-bold md:font-extrabold text-[clamp(2.75rem,11vw,3rem)] md:text-[clamp(2.5rem,4.6vw,3.75rem)] leading-[0.98] md:leading-[1.04] tracking-[-0.03em] md:tracking-[-0.04em] text-white"
+            className="mt-6 max-w-[15ch] type-hero text-white"
           >
             {title}
           </h1>
 
-          <p className="mt-6 max-w-[40rem] text-[20px] sm:text-[22px] md:text-[18px] leading-[1.23] md:leading-[1.7] tracking-[-0.01em] md:tracking-normal text-light-steel/95">
+          <p className="mt-7 max-w-[55ch] type-lead text-light-steel/95">
             {description}
           </p>
 
@@ -84,7 +85,7 @@ export function PageHero({
       {/* Bottom Precision Accent Hairline */}
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 h-[3px] bg-linear-to-r from-xii-green via-eng-green to-growth-lime"
+        className="absolute inset-x-0 bottom-0 h-1 bg-xii-green"
       />
     </section>
   );

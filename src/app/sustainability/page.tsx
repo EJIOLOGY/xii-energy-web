@@ -68,7 +68,7 @@ export default function SustainabilityPage() {
       </section>
 
       <Surface treatment="light-ambient" id="safety" aria-labelledby="safety-heading" className="py-[var(--space-section)] lg:py-[var(--space-section-desktop)]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-8 lg:px-10"><SectionHeader eyebrow="HEALTH & SAFETY" title="Shared safety starts with clear responsibilities." accent="clear responsibilities." headingId="safety-heading" description="XII Energy is committed to complying with applicable health and safety legislation while eliminating or minimising hazards so far as reasonably practicable." />
+        <div className="mx-auto max-w-7xl px-4 sm:px-8 lg:px-10"><SectionHeader eyebrow="HEALTH & SAFETY" title="Shared safety starts with clear responsibilities." accent="clear responsibilities." headingId="safety-heading" description="XII Energy is committed to complying with applicable health and safety legislation while eliminating or minimising hazards so far as reasonably practicable." align="center" />
           <div className="mt-10 grid gap-5 lg:grid-cols-2"><DisclosureCard icon={ShieldCheck} label="Company commitment" title="A safe and healthy workplace" items={[...qhse.safetyCommitments]} /><DisclosureCard icon={Users} label="Worker responsibility" title="Care, procedure, and participation" items={[...qhse.workerResponsibilities]} /></div>
         </div>
       </Surface>
@@ -80,7 +80,7 @@ export default function SustainabilityPage() {
       </Surface>
 
       <Surface treatment="technical-precision" id="csr" aria-labelledby="csr-heading" className="py-[var(--space-section)] lg:py-[var(--space-section-desktop)]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-8 lg:px-10"><SectionHeader eyebrow="CORPORATE SOCIAL RESPONSIBILITY" title="Focuses for responsible business conduct." accent="responsible business conduct." headingId="csr-heading" description="XII Energy upholds respect for human and cultural diversity and works to eradicate discrimination, degrading labour, child labour, and forced labour." />
+        <div className="mx-auto max-w-7xl px-4 sm:px-8 lg:px-10"><SectionHeader eyebrow="CORPORATE SOCIAL RESPONSIBILITY" title="Focuses for responsible business conduct." accent="responsible business conduct." headingId="csr-heading" description="XII Energy upholds respect for human and cultural diversity and works to eradicate discrimination, degrading labour, child labour, and forced labour." align="center" />
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{csrFocuses.map((item) => <article key={item.code} className="ui-card-light m-press-card flex min-h-[220px] flex-col justify-between p-7"><p className="type-eyebrow text-xii-green">CSR / {item.code}</p><div><h3 className="type-card-title text-carbon">{item.title}</h3><p className="mt-3 type-card-body text-industrial-grey">{item.description}</p></div><span className="mt-6 h-0.5 w-9 bg-xii-green" aria-hidden="true" /></article>)}</div>
         </div>
       </Surface>
