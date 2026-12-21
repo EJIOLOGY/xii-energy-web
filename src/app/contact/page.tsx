@@ -156,7 +156,7 @@ export default function ContactPage() {
                           {verifiedPhones.map((phone) => (
                             <a
                               key={phone.value}
-                              href={`tel:${phone.value.replace(/[^+\\d]/g, "")}`}
+                              href={`tel:${phone.value.replace(/[^+0-9]/g, "")}`}
                               className="text-sm font-semibold text-white transition-colors hover:text-growth-lime"
                             >
                               {phone.value}
