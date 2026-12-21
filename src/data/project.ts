@@ -25,6 +25,7 @@ export interface ProjectRecord {
   client?: string;
   dateRange?: string;
   location?: string;
+  caption: string;
   summary: string;
   scope: string[];
   challenge?: string;
@@ -54,6 +55,8 @@ export const PROJECTS: ProjectRecord[] = [
     pillarLabel: "Power Generation & Distribution",
     recordType: "capability",
     sector: "Power Generation, Transmission & Distribution",
+    caption:
+      "Turnkey small-to-medium power, mini-grids, and distribution networks",
     summary:
       "Customised turnkey power solutions, engineering consulting, concept-to-commissioning transmission planning, and EPC/O&M across overhead and underground distribution networks.",
     scope: [
@@ -62,7 +65,10 @@ export const PROJECTS: ProjectRecord[] = [
       "Concept-to-commissioning transmission and distribution engineering from mini-grids and substations to extra-high-voltage backbone",
       "Off-grid EPC and operations & maintenance (O&M) for overhead and underground distribution systems",
     ],
-    image: null,
+    image: {
+      src: "/projects/power-generation-01.avif",
+      alt: "Industrial power generation turbine hall and distribution facility",
+    },
     fallbackGradient:
       "linear-gradient(135deg, #060D09 0%, #102E3D 55%, #0D7A38 100%)",
     relatedSolutionSlug: "power-generation-distribution",
@@ -80,6 +86,7 @@ export const PROJECTS: ProjectRecord[] = [
     pillarLabel: "Petroleum Products Supply",
     recordType: "capability",
     sector: "Downstream Supply & Haulage",
+    caption: "Commercial AGO Supply & Storage Dispatch — Southwest Nigeria",
     summary:
       "Commercial-quantity haulage and supply of PMS, AGO, DPK, and LPFO across the south-west geo-political zone, supported by storage tank reserves and diesel generator lubricants via NIPCO PLC.",
     scope: [
@@ -88,7 +95,7 @@ export const PROJECTS: ProjectRecord[] = [
       "Strategic partnership with NIPCO PLC supplying mono-grade and multi-grade diesel generator lubricants on short notice",
     ],
     image: {
-      src: "/images/hero/slide-03-petroleum.webp",
+      src: "/projects/haulage-service.jpeg",
       alt: "Fuel distribution tanker and downstream haulage logistics",
     },
     fallbackGradient:
@@ -109,6 +116,8 @@ export const PROJECTS: ProjectRecord[] = [
     pillarLabel: "Engineering, Procurement & Construction (EPC)",
     recordType: "capability",
     sector: "Oil, Gas, Power & Telecommunications Infrastructure",
+    caption:
+      "Multidisciplinary EPC, construction liaison, and BTS transmission",
     summary:
       "Independent EPC execution and client construction liaison representation in oil, gas, and power, alongside inland/international procurement and BTS transmission equipment supply and installation.",
     scope: [
@@ -139,6 +148,8 @@ export const PROJECTS: ProjectRecord[] = [
     pillarLabel: "Offshore Engineering",
     recordType: "capability",
     sector: "Offshore & Hydrocarbon Engineering",
+    caption:
+      "Integrated offshore pipeline, process, structural, and electrical work",
     summary:
       "Integrated offshore engineering capabilities uniting pipeline management, instrumentation and metering, process, construction, mechanical and structural, and electrical engineering.",
     scope: [
@@ -164,12 +175,12 @@ export const PROJECTS: ProjectRecord[] = [
   },
   {
     slug: "haulage-logistics-and-marine-supply-support",
-    title:
-      "Haulage, Logistics Handling & Marine-Sector Manufacturing Support",
+    title: "Haulage, Logistics Handling & Marine-Sector Manufacturing Support",
     pillarSlug: "marine-logistics",
     pillarLabel: "Marine & Logistics",
     recordType: "capability",
     sector: "Haulage, Logistics & Marine Support",
+    caption: "Commercial fuel haulage, dispatch logistics, and marine support",
     summary:
       "Commercial fuel haulage, coordinated logistics handling, and component manufacturing support contracts serving the marine and engineering industries.",
     scope: [
@@ -196,6 +207,7 @@ export const PROJECTS: ProjectRecord[] = [
     pillarLabel: "Inspection & Integrity Services",
     recordType: "capability",
     sector: "Oil & Gas, Marine, Ports & Industrial Assets",
+    caption: "NDT, pressure testing, and statutory asset integrity inspections",
     summary:
       "Asset statutory inspection support, safety operations supervision, maintenance solutions, and nine inspection methods covering NDT, DPI, MPI, RT, UTM, VT, CITI, RAI, and pressure testing.",
     scope: [
@@ -226,6 +238,7 @@ export const PROJECTS: ProjectRecord[] = [
     pillarLabel: "Fabrication & Industrial Manufacturing",
     recordType: "capability",
     sector: "Marine & Engineering Manufacturing",
+    caption: "S355 and 316L fabrication, welding, and traceable documentation",
     summary:
       "Specification fabrication, machining, welding, and coating from structural S355 to 316L alloys across custom single items and component batches with client-ready documentation packages.",
     scope: [
@@ -254,7 +267,9 @@ export function getFeaturedProjects(limit = 3): ProjectRecord[] {
   return getPublishedProjects().slice(0, limit);
 }
 
-export function getProjectsByPillar(pillarSlug: PillarFilterId): ProjectRecord[] {
+export function getProjectsByPillar(
+  pillarSlug: PillarFilterId,
+): ProjectRecord[] {
   const published = getPublishedProjects();
   if (pillarSlug === "all") return published;
   return published.filter((item) => item.pillarSlug === pillarSlug);

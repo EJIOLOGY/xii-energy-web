@@ -206,7 +206,7 @@ export function Intro() {
         />
       </svg>
 
-      <div className="relative z-10 mx-auto max-w-[1440px] px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
+      <div className="relative z-10 mx-auto max-w-[1440px] px-4 py-[72px] sm:px-8 sm:py-20 lg:px-12 lg:py-24">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-10">
           {/* Left Editorial Column */}
           <div className="lg:col-span-5">
@@ -217,7 +217,7 @@ export function Intro() {
             <Reveal delayMs={60}>
               <h2
                 id="who-we-are-heading"
-                className="mt-4 max-w-[520px] font-heading text-[clamp(2rem,3.35vw,3.15rem)] font-extrabold leading-[1.06] tracking-[-0.025em] text-carbon"
+                className="mt-4 max-w-[520px] font-heading text-[2.3125rem] leading-[0.98] tracking-[-0.03em] sm:text-[clamp(2rem,3.35vw,3.15rem)] font-bold sm:font-extrabold sm:leading-[1.06] sm:tracking-[-0.025em] text-carbon"
               >
                 {INTRO_COPY.headlineLead}{" "}
                 <span className="text-xii-green">
@@ -260,6 +260,7 @@ export function Intro() {
                     alt="Refinery process units and industrial infrastructure"
                     fill
                     sizes="(max-width: 1023px) 28vw, 18vw"
+                    quality={85}
                     className="object-cover object-center"
                   />
                 </div>
@@ -273,6 +274,7 @@ export function Intro() {
                     alt="Industrial personnel in protective workwear inspecting pipeline equipment"
                     fill
                     sizes="(max-width: 1023px) 44vw, 26vw"
+                    quality={85}
                     className="object-cover object-[66%_center]"
                   />
                 </div>
@@ -297,6 +299,7 @@ export function Intro() {
                       alt="Offshore energy infrastructure at sea"
                       fill
                       sizes="(max-width: 1023px) 38vw, 22vw"
+                      quality={85}
                       className="object-cover object-center"
                     />
                   </div>

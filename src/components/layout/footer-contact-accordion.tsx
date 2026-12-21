@@ -19,8 +19,12 @@ export function FooterContactAccordion({
         aria-controls="footer-contact-panel"
         className="w-full py-4 flex items-center justify-between text-left lg:hidden cursor-pointer min-h-11"
       >
-        <span className="font-heading font-bold text-[15.5px] text-white">
-          Get in touch
+        <span className="flex items-center gap-3 font-heading font-bold text-[13px] uppercase tracking-[0.14em] text-white">
+          <span
+            aria-hidden="true"
+            className="h-[2px] w-7 shrink-0 bg-growth-lime"
+          />
+          <span>Get in Touch</span>
         </span>
         <ChevronDown
           className={`w-4 h-4 text-light-steel/80 transition-transform duration-200 ${
@@ -30,8 +34,12 @@ export function FooterContactAccordion({
         />
       </button>
 
-      <h3 className="hidden lg:block font-heading font-bold text-[17px] tracking-[-0.01em] text-white mb-4">
-        Get in touch
+      <h3 className="hidden lg:flex items-center gap-3 font-heading font-bold text-[13px] uppercase tracking-[0.14em] text-white mb-5">
+        <span
+          aria-hidden="true"
+          className="h-[2px] w-7 shrink-0 bg-growth-lime"
+        />
+        <span>Get in Touch</span>
       </h3>
 
       <div

@@ -22,9 +22,9 @@ export function LegalPageView({ doc }: { doc: LegalDocument }) {
       <Surface
         treatment="light-ambient"
         aria-labelledby="legal-content-heading"
-        className="py-16 sm:py-20 lg:py-24"
+        className="py-[72px] sm:py-20 lg:py-24"
       >
-        <div className="max-w-3xl mx-auto px-5 sm:px-8 lg:px-10">
+        <div className="max-w-3xl mx-auto px-4 sm:px-8 lg:px-10">
           {doc.sections ? (
             <div className="space-y-10">
               <h2 id="legal-content-heading" className="sr-only">

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import {
@@ -66,9 +67,9 @@ export default function WhoWeArePage() {
       <Surface
         treatment="light-ambient"
         aria-labelledby="company-overview-heading"
-        className="py-16 sm:py-20 lg:py-24"
+        className="py-[72px] sm:py-20 lg:py-24"
       >
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           <div className="lg:col-span-7">
             <Eyebrow withRule>COMPANY OVERVIEW</Eyebrow>
             <h2
@@ -130,9 +131,9 @@ export default function WhoWeArePage() {
         treatment="technical-precision"
         id="values"
         aria-labelledby="values-heading"
-        className="py-16 sm:py-20 lg:py-24 border-b border-light-steel/70"
+        className="py-[72px] sm:py-20 lg:py-24 border-b border-light-steel/70"
       >
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-10">
           <SectionHeader
             eyebrow="STRATEGIC DIRECTION & VALUES"
             title="Sector ambition guided by governance, viable growth, and human dignity."
@@ -187,14 +188,14 @@ export default function WhoWeArePage() {
         </div>
       </Surface>
 
-      {/* Leadership */}
+      {/* Leadership — 46/54 Split Card (90svh on desktop) */}
       <Surface
         treatment="dark-authority"
         id="leadership"
         aria-labelledby="leadership-heading"
-        className="py-16 sm:py-20 lg:py-24"
+        className="py-[72px] sm:py-20 lg:py-24"
       >
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-10">
           <SectionHeader
             eyebrow="LEADERSHIP & GOVERNANCE"
             title="Executive Leadership"
@@ -202,68 +203,86 @@ export default function WhoWeArePage() {
             tone="dark"
           />
 
-          <div className="surface-card-authority mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 rounded-xs p-7 sm:p-10">
-            <div className="lg:col-span-4 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-white/10 pb-6 lg:pb-0 lg:pr-8">
-              <div>
-                <div
-                  aria-hidden="true"
-                  className="w-20 h-20 rounded-xs bg-deep-ocean border border-growth-lime/40 flex items-center justify-center font-heading font-extrabold text-2xl text-growth-lime"
-                >
-                  LJ
-                </div>
-                <p className="mt-5 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-growth-lime">
+          <div className="mt-10 grid grid-cols-1 lg:grid-cols-[46fr_54fr] lg:h-[90svh] lg:min-h-[520px] overflow-hidden rounded-[24px] bg-abyssal border border-white/12 shadow-[0_28px_72px_-28px_rgba(0,0,0,0.65)]">
+            {/* Left (46%): Edge-to-Edge MD Portrait */}
+            <div className="relative min-h-[380px] sm:min-h-[460px] lg:min-h-0 lg:h-full bg-carbon">
+              <Image
+                src="/images/md_profile1.png"
+                alt={`${leadership.name}, ${leadership.role} at XII Energy`}
+                fill
+                quality={90}
+                priority
+                sizes="(max-width: 1023px) 100vw, 46vw"
+                className="object-cover object-top"
+              />
+            </div>
+
+            {/* Right (54%): Structured Editorial Bio Panel */}
+            <div className="flex flex-col justify-between bg-[#062413] px-7 py-9 sm:px-10 sm:py-11 lg:px-12 lg:py-10 xl:px-14 xl:py-12">
+              {/* 1. Identity Header */}
+              <div className="pb-6 border-b border-white/12">
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-growth-lime">
                   {leadership.role}
                 </p>
-                <h3 className="mt-2 font-heading font-extrabold text-2xl sm:text-3xl text-white">
+                <h3 className="mt-2 font-heading font-bold text-[clamp(1.9rem,3vw,2.55rem)] leading-[1.06] tracking-[-0.025em] text-white">
                   {leadership.name}
                 </h3>
               </div>
 
-              <div className="mt-6 pt-5 border-t border-white/10">
-                <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-metallic">
-                  Registered Engineering &amp; Management Profile
+              {/* 2. Concise Narrative Bio */}
+              <div className="my-auto py-7">
+                <h4 className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-white/55">
+                  Executive Background
+                </h4>
+                <p className="mt-3 max-w-[54ch] text-[15px] xl:text-[15.5px] leading-[1.68] text-white/88">
+                  Engr. Lawal Jubril is the Managing Director of XII Energy and
+                  Resources Limited, bringing strategic leadership in business
+                  development, start-up governance, and commercial execution
+                  across IT, agriculture, and oil servicing boards. Prior to
+                  leading XII Energy, he served as Lead Bid Manager at Baklang
+                  Group and held commercial and contract management roles at
+                  B&amp;V Energy Offshore Services Limited.
                 </p>
               </div>
-            </div>
 
-            <div className="lg:col-span-8 space-y-6">
-              <p className="text-[16px] leading-[1.7] text-light-steel">
-                {leadership.summary}
-              </p>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4 border-t border-white/10">
+              {/* 3. Scannable Credentials Strip */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-6 border-t border-white/12">
                 <div>
-                  <h4 className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-growth-lime mb-3">
-                    Academic &amp; Professional Training
+                  <h4 className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-growth-lime">
+                    Education &amp; Training
                   </h4>
-                  <ul className="space-y-2.5 text-[14.5px] leading-[1.55] text-metallic">
-                    {leadership.education.map((edu) => (
-                      <li key={edu} className="flex items-start gap-2.5">
-                        <span
-                          aria-hidden="true"
-                          className="w-1.5 h-1.5 rounded-full bg-growth-lime mt-2 shrink-0"
-                        />
-                        <span>{edu}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  <div className="mt-2.5 space-y-1.5 text-[13px] leading-[1.45] text-white/80">
+                    <p className="text-white/95 font-medium">
+                      MBA, Obafemi Awolowo University
+                    </p>
+                    <p>
+                      BSc Civil &amp; Environmental Eng., University of Lagos
+                    </p>
+                    <p className="text-white/60 text-[12px]">
+                      City &amp; Guilds &middot; Lagos Business School &middot;
+                      JK Michaels
+                    </p>
+                  </div>
                 </div>
 
                 <div>
-                  <h4 className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-growth-lime mb-3">
-                    Engineering Registration &amp; Memberships
+                  <h4 className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-growth-lime">
+                    Registrations &amp; Bodies
                   </h4>
-                  <ul className="space-y-2.5 text-[14.5px] leading-[1.55] text-metallic">
-                    {leadership.affiliations.map((aff) => (
-                      <li key={aff} className="flex items-start gap-2.5">
-                        <span
-                          aria-hidden="true"
-                          className="w-1.5 h-1.5 rounded-full bg-growth-lime mt-2 shrink-0"
-                        />
-                        <span>{aff}</span>
-                      </li>
+                  <div className="mt-2.5 flex flex-wrap gap-2">
+                    {["COREN", "NSE", "NICE", "NCS"].map((body) => (
+                      <span
+                        key={body}
+                        className="inline-flex items-center rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 font-mono text-[11px] font-semibold tracking-[0.06em] text-white/90"
+                      >
+                        {body}
+                      </span>
                     ))}
-                  </ul>
+                  </div>
+                  <p className="mt-2.5 text-[12px] leading-[1.4] text-white/60">
+                    Registered Engineer &amp; affiliated member across
+                    engineering and IT bodies.
+                  </p>
                 </div>
               </div>
             </div>
@@ -272,12 +291,14 @@ export default function WhoWeArePage() {
       </Surface>
 
       {/* Alliances & Operational Footprint */}
-      <section
+      <Surface
+        treatment="light-ambient"
+        hairline
         id="partnerships"
         aria-labelledby="partnerships-heading"
-        className="surface-light-ambient text-carbon py-16 sm:py-20 lg:py-24"
+        className="py-[72px] sm:py-20 lg:py-24"
       >
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-10">
           <SectionHeader
             eyebrow="ALLIANCES & OPERATIONAL FOOTPRINT"
             title="Verified strategic partnerships and regional supply coverage."
@@ -319,10 +340,13 @@ export default function WhoWeArePage() {
                   Nigeria &amp; South-West Downstream Supply
                 </h3>
                 <p className="mt-2.5 text-[15px] leading-[1.65] text-industrial-grey">
-                  Downstream petroleum haulage and commercial product supply
-                  serve stations across Nigeria&apos;s south-west geo-political
-                  zone, while engineering, inspection, and fabrication divisions
-                  operate across the Nigerian oil, gas, and power sectors.
+                  {/* SOURCE-REF: https://www.petrofac.com/who-we-are/our-structure */}
+                  Downstream fuel haulage serves commercial stations in
+                  Nigeria&apos;s south-west geo-political zone. Separately,
+                  engineering, inspection, and fabrication scopes are structured
+                  around dedicated discipline leads, with shared QHSE and
+                  commercial oversight guiding partner coordination and risk
+                  review.
                 </p>
 
                 {verifiedOffices.length > 0 && (
@@ -356,7 +380,7 @@ export default function WhoWeArePage() {
             </div>
           </div>
         </div>
-      </section>
+      </Surface>
 
       <ContactCta />
     </>

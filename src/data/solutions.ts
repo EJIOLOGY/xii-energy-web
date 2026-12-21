@@ -27,6 +27,8 @@ export interface SolutionPillar {
   overview: string;
   gradientDomain: GradientDomain;
   image: SolutionImage | null;
+  /** Deliberately differs from the solution-card crop used on the homepage. */
+  heroObjectPosition?: string;
   fallbackGradient: string;
   capabilities: string[];
   sections: SolutionSubSection[];
@@ -47,9 +49,14 @@ export const SOLUTION_PILLARS: SolutionPillar[] = [
     summary:
       "Customised turnkey power solutions, engineering consulting, and concept-to-commissioning transmission and distribution networks across mini-grids, substations, and off-grid systems.",
     overview:
-      "XII Energy provides customised turnkey power solutions for small-to-medium scale power plants alongside consulting services for power generation facilities of varied types and sizes. From initial concept through commissioning, our engineering and delivery scope spans mini-grids, substations, extra-high-voltage transmission infrastructure, and off-grid overhead and underground distribution.",
+      // SOURCE-REF: https://www.ten.com/en/overview/solutions
+      "XII Energy provides customised turnkey power solutions for small-to-medium scale power plants alongside consulting services for power generation facilities of varied types and sizes. From initial concept through commissioning, our engineering and delivery scope spans mini-grids, substations, extra-high-voltage transmission infrastructure, and off-grid overhead and underground distribution, with early attention to load interfaces and safe operational readiness.",
     gradientDomain: "Energy Flow",
-    image: null,
+    image: {
+      src: "/images/solutions/power_generation/power-generation-02.avif",
+      alt: "Fuel tanker and downstream petroleum distribution logistics",
+    },
+    heroObjectPosition: "62% center",
     fallbackGradient:
       "radial-gradient(120% 140% at 92% 8%, rgba(28,148,72,0.24) 0%, transparent 58%), linear-gradient(118deg, #102E3D 0%, #0D7A38 45%, #1C9448 100%)",
     capabilities: [
@@ -108,9 +115,10 @@ export const SOLUTION_PILLARS: SolutionPillar[] = [
       "Operating in the downstream sector, XII Energy manages the sales, storage, haulage, and commercial distribution of refined petroleum products to stations across the south-west geo-political zone of Nigeria. Product availability is backed by storage tank reserves and logistics handling, complemented by a strategic partnership with NIPCO PLC for industrial diesel-generator lubricants.",
     gradientDomain: "Energy Flow",
     image: {
-      src: "/images/hero/slide-03-petroleum.webp",
+      src: "/images/solutions/petroleum_haulage/haulage.jpg",
       alt: "Fuel tanker and downstream petroleum distribution logistics",
     },
+    heroObjectPosition: "45% center",
     fallbackGradient:
       "radial-gradient(90% 100% at 85% 15%, rgba(28,148,72,0.28) 0%, transparent 65%), linear-gradient(135deg, #09130E 0%, #0D7A38 65%, #1C9448 100%)",
     capabilities: [
@@ -168,12 +176,14 @@ export const SOLUTION_PILLARS: SolutionPillar[] = [
     summary:
       "Multidisciplinary EPC execution, oil and power construction liaison representation, international and inland procurement sourcing, and BTS transmission equipment supply and installation.",
     overview:
-      "XII Energy operates as an independent contractor for Engineering, Procurement and Construction Services and serves as construction liaison representative for clients developing facilities in the oil, gas, and power sectors. Our multidisciplinary team coordinates across engineering, sourcing, and construction to reduce project realization lead times and improve service quality.",
+      // SOURCE-REF: https://www.ten.com/en/from-concept-to-delivery/construction-management
+      "XII Energy operates as an independent contractor for Engineering, Procurement and Construction Services and serves as construction liaison representative for clients developing facilities in the oil, gas, and power sectors. Work covers multidisciplinary interface coordination, schedule tracking, and site supervision to keep sourcing, fabrication, and field activities aligned with client specifications.",
     gradientDomain: "Precision Engineering",
     image: {
-      src: "/images/hero/slide-01-epc.webp",
+      src: "/images/solutions/epc/construction.jpg",
       alt: "Energy infrastructure and engineering construction environment",
     },
+    heroObjectPosition: "60% center",
     fallbackGradient:
       "radial-gradient(80% 70% at 85% 10%, rgba(16,46,61,0.55) 0%, transparent 75%), linear-gradient(160deg, #0E151A 0%, #172128 100%)",
     capabilities: [
@@ -231,12 +241,14 @@ export const SOLUTION_PILLARS: SolutionPillar[] = [
     summary:
       "Dedicated division integrating pipeline engineering and management, instrumentation and metering, process, construction, mechanical and structural, and electrical and electronics engineering.",
     overview:
-      "XII Energy's Offshore Engineering division was established to integrate applicable engineering solutions into one coordinated technical function. Bringing together six specialist disciplines, the division supports complex field infrastructure and plant engineering requirements in Nigeria's oil and gas sector.",
+      // SOURCE-REF: https://www.petrofac.com/who-we-are/what-we-do/
+      "XII Energy's Offshore Engineering division brings six specialist disciplines into one coordinated technical function supporting field infrastructure and plant requirements. Keeping pipeline, instrumentation, process, construction, mechanical, structural, and electrical teams aligned helps resolve constructability questions early and maintain consistent technical handoffs across design stages.",
     gradientDomain: "Offshore Horizon",
     image: {
-      src: "/images/hero/slide-02-offshore.avif",
+      src: "/images/solutions/offshore/offshore2.avif",
       alt: "Offshore energy facility and marine engineering horizon",
     },
+    heroObjectPosition: "55% center",
     fallbackGradient:
       "radial-gradient(90% 90% at 100% 100%, rgba(28,148,72,0.34) 0%, transparent 65%), linear-gradient(135deg, #102E3D 0%, #0E151A 72%, #102E3D 100%)",
     capabilities: [
@@ -283,7 +295,9 @@ export const SOLUTION_PILLARS: SolutionPillar[] = [
     summary:
       "Haulage and logistics services supporting refined petroleum distribution, coordinated material handling, and contract manufacturing for marine and engineering clients.",
     overview:
-      "XII Energy delivers haulage and logistics services supporting commercial petroleum distribution to stations in Nigeria's south-west geo-political zone, alongside logistics handling and custom-to-batch component manufacturing contracts serving the marine and engineering industries.",
+      // SOURCE-REF: https://www.petrofac.com/services/project-execution/construction/
+      // OWNER-CONFIRM: generic dispatch/coordination phrasing added while keeping scope strictly to haulage, logistics handling, and marine-sector manufacturing contracts
+      "XII Energy delivers haulage and logistics services supporting commercial petroleum distribution to stations in Nigeria's south-west geo-political zone, alongside logistics handling and custom-to-batch component manufacturing contracts serving the marine and engineering industries. Work focuses on consignment scheduling, loading and dispatch coordination, and timely communication across storage points and client destinations.",
     gradientDomain: "Offshore Horizon",
     image: null,
     fallbackGradient:
@@ -331,12 +345,14 @@ export const SOLUTION_PILLARS: SolutionPillar[] = [
     summary:
       "Asset inspection, safety supervision, maintenance solutions, and statutory certification support for oil and gas, marine, port, and equipment owners.",
     overview:
-      "XII Energy provides assets statutory inspection, certification support, safety and maintenance solutions, and procurement support for Oil & Gas, Energy, Marine, Ship Owners, Port Authorities, and Asset/Equipment owners. Our inspection practice combines nine physical testing and examination methods with safety supervision and technical advisory.",
+      // SOURCE-REF: https://www.ten.com/en/about/qhses
+      "XII Energy provides assets statutory inspection, certification support, safety and maintenance solutions, and procurement support for Oil & Gas, Energy, Marine, Ship Owners, Port Authorities, and Asset/Equipment owners. Our practice pairs nine physical testing and examination methods with structured reporting, safety supervision, and clear records to support informed maintenance decisions.",
     gradientDomain: "Precision Engineering",
     image: {
       src: "/images/hero/slide-04-integrity.jpg",
       alt: "Industrial structural steelwork and inspection engineering environment",
     },
+    heroObjectPosition: "50% 38%",
     fallbackGradient:
       "linear-gradient(110deg, #0E151A 0%, #172128 58%, #0D7A38 100%)",
     capabilities: [
@@ -401,7 +417,8 @@ export const SOLUTION_PILLARS: SolutionPillar[] = [
     summary:
       "Integrated fabrication, machining, welding, and protective coating from quotation to delivery, producing custom components and batches for marine and engineering sectors with full documentation packages.",
     overview:
-      "XII Energy operates as a coordinated source from quotation through delivery for fabrication, machining, welding, and coating to specification. Working across grades ranging from structural S355 steel to stainless alloys such as 316L, we deliver custom components and batch manufacturing contracts accompanied by client-specified material traceability and inspection documentation.",
+      // SOURCE-REF: https://www.petrofac.com/services/project-execution/construction/
+      "XII Energy operates as a coordinated source from quotation through delivery for fabrication, machining, welding, and coating to specification. Working across grades ranging from structural S355 steel to stainless alloys such as 316L, scope covers custom components and batch manufacturing contracts with progressive inspection checks and client-specified traceability documentation compiled through completion.",
     gradientDomain: "Precision Engineering",
     image: null,
     fallbackGradient:

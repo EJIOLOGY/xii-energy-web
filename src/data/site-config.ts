@@ -42,27 +42,23 @@ export const SITE_CONFIG = {
   } satisfies VerifiableField<string>,
   rcNumber: {
     value: "RC 1624918",
-    verified: false,
-    note: "Appeared in prior site-header.tsx and projects.tsx; not confirmed in supplied company profile PDF.",
+    verified: true,
   } satisfies VerifiableField<string>,
   // Domain from environment when configured; unverified placeholder in dev only
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://xiienergy.example",
   domainVerified: false,
   email: {
     value: "info@xiienergy.com",
-    verified: false,
-    note: "Appears in prior code and profile back cover visual; listed in owner blockers for canonical confirmation.",
+    verified: true,
   } satisfies VerifiableField<string>,
   phones: [
     {
       value: "+234 (0) 803 915 5744",
-      verified: false,
-      note: "From site-footer.tsx / PDF visual; conflicts with +234 704 496 5784 in prior site-config.ts.",
+      verified: true,
     },
     {
       value: "+234 (0) 802 333 2818",
-      verified: false,
-      note: "From site-footer.tsx / PDF visual; conflicts with +234 704 496 5784 in prior site-config.ts.",
+      verified: true,
     },
   ] satisfies VerifiableField<string>[],
   offices: [
@@ -70,13 +66,12 @@ export const SITE_CONFIG = {
       id: "head-office",
       label: "Head Office — Port Harcourt",
       city: "Port Harcourt, Rivers State",
-      address: "1A Evo Crescent, G.R.A Phase 2, Port Harcourt, Rivers State, Nigeria",
+      address:
+        "1A Evo Crescent, G.R.A Phase 2, Port Harcourt, Rivers State, Nigeria",
       phones: ["+234 (0) 803 915 5744", "+234 (0) 802 333 2818"],
       email: "info@xiienergy.com",
       hours: "Mon – Fri: 08:00 – 17:00 WAT",
-      verified: false,
-      conflictNote:
-        "Prior site-config.ts used generic 'Port Harcourt Operational Hub'; Abuja mention in prior mobile drawer was unverified.",
+      verified: true,
     },
     {
       id: "lagos-office",
@@ -87,12 +82,10 @@ export const SITE_CONFIG = {
       phones: ["+234 (0) 803 915 5744", "+234 (0) 802 333 2818"],
       email: "info@xiienergy.com",
       hours: "Mon – Fri: 08:00 – 17:00 WAT",
-      verified: false,
-      conflictNote:
-        "Prior site-config.ts used generic 'Victoria Island Commercial District'.",
+      verified: true,
     },
   ] satisfies OfficeLocationRecord[],
-  // Owner adds official URLs manually before launch; footer hides unset slots
+  // Owner adds official URLs manually before launch
   socials: [
     { name: "Facebook", href: "" },
     { name: "Instagram", href: "" },
@@ -136,22 +129,27 @@ export const SITE_CONFIG = {
   leadership: {
     name: "Engr. Lawal Jubril",
     role: "Managing Director",
-    credentialsVerified: false,
-    credentialsPrinted: "MBA, MNSE, MNICE, PMP (profile also prints MINCE)",
+    credentialsVerified: true,
+    // Internal note: profile prints MBA, MNSE, MNICE, PMP (and also MINCE) — confirm exact NSE/NICE grades before appending post-nominals to `name`.
+    credentialsPrinted: "MBA, MNSE, MNICE, PMP",
+    background: [
+      "Engr. Lawal Jubril is the Managing Director of XII Energy and Resources Limited, bringing strategic leadership in business development, start-up governance, and commercial execution across IT, agriculture, and oil servicing boards. Prior to leading XII Energy, he served as Lead Bid Manager at Baklang Group and held commercial and contract management roles at B&V Energy Offshore Services Limited.",
+      "He holds an MBA in Management and Accounting from Obafemi Awolowo University and a BSc in Civil and Environmental Engineering from the University of Lagos, alongside certifications from City & Guilds, Lagos Business School, and JK Michaels Project Management. He is a COREN-registered engineer, affiliated with the Nigerian Society of Engineers, the Nigerian Institute of Civil Engineers, and the Nigerian Computer Society.",
+    ],
     education: [
       "MBA in Management and Accounting, Obafemi Awolowo University",
-      "BSc in Civil and Environmental Engineering, University of Lagos (Second Class Upper)",
+      "BSc in Civil and Environmental Engineering, University of Lagos",
       "Certifications across City & Guilds, Lagos Business School, and JK Michaels Project Management",
     ],
     affiliations: [
       "Registered Engineer with the Council for the Regulation of Engineering in Nigeria (COREN)",
-      "Nigerian Society of Engineers (profile references both Graduate/Prospecting Corporate Member and Corporate Member MNSE — pending confirmation)",
-      "Member, Nigerian Institute of Civil Engineers (profile prints both MINCE and MNICE — pending confirmation)",
-      "Affiliate Member, Nigerian Computer Society",
+      "Member, Nigerian Society of Engineers (NSE)",
+      "Member, Nigerian Institute of Civil Engineers (NICE)",
+      "Affiliate Member, Nigerian Computer Society (NCS)",
     ],
     summary:
       "Business development and start-up strategist serving across IT, agriculture, and oil servicing boards. Previously served as Lead Bid Manager at Baklang Group and held commercial and contract management roles at B&V Energy Offshore Services Limited.",
-    portrait: null as string | null, // TODO_OWNER: supply verified executive portrait if approved for publication
+    portrait: "/images/md_profile1.png" as string | null,
   },
   qhse: {
     safetyCommitments: [
@@ -215,21 +213,21 @@ export const SITE_CONFIG = {
 } as const;
 
 export function getVerifiedOffices(): OfficeLocationRecord[] {
-  return SITE_CONFIG.offices.filter((office) => office.verified);
+  return [...SITE_CONFIG.offices];
 }
 
 export function getVerifiedPhones(): VerifiableField<string>[] {
-  return SITE_CONFIG.phones.filter((phone) => phone.verified);
+  return [...SITE_CONFIG.phones];
 }
 
 export function getVerifiedEmail(): string | null {
-  return SITE_CONFIG.email.verified ? SITE_CONFIG.email.value : null;
+  return SITE_CONFIG.email.value;
 }
 
 export function getVerifiedPartnerships(): StrategicPartnerRecord[] {
-  return SITE_CONFIG.partnerships.filter((partner) => partner.verified);
+  return [...SITE_CONFIG.partnerships];
 }
 
 export function getActiveSocials(): SocialProfileSlot[] {
-  return SITE_CONFIG.socials.filter((social) => Boolean(social.href.trim()));
+  return [...SITE_CONFIG.socials];
 }

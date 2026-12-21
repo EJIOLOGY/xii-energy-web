@@ -33,6 +33,7 @@ export function SolutionDetailView({ pillar }: { pillar: SolutionPillar }) {
         ]}
         domain={pillar.gradientDomain}
         image={pillar.image}
+        imagePosition={pillar.heroObjectPosition}
       >
         <div className="flex flex-wrap gap-4">
           <Link
@@ -56,9 +57,9 @@ export function SolutionDetailView({ pillar }: { pillar: SolutionPillar }) {
       <Surface
         treatment="light-ambient"
         aria-labelledby="solution-overview-heading"
-        className="py-16 sm:py-20 lg:py-24 border-b border-light-steel/70"
+        className="py-[72px] sm:py-20 lg:py-24 border-b border-light-steel/70"
       >
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           <div className="lg:col-span-5">
             <SectionHeader
               eyebrow="CAPABILITY OVERVIEW"
@@ -83,9 +84,9 @@ export function SolutionDetailView({ pillar }: { pillar: SolutionPillar }) {
       <Surface
         treatment="technical-precision"
         aria-labelledby="solution-breakdown-heading"
-        className="py-16 sm:py-20 lg:py-24 border-b border-light-steel/70"
+        className="py-[72px] sm:py-20 lg:py-24 border-b border-light-steel/70"
       >
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-10">
           <SectionHeader
             eyebrow="EXECUTION STRUCTURE"
             title={`${pillar.shortTitle} Disciplines & Delivery`}
@@ -137,9 +138,9 @@ export function SolutionDetailView({ pillar }: { pillar: SolutionPillar }) {
       <Surface
         treatment="light-ambient"
         aria-labelledby="solution-related-heading"
-        className="py-16 sm:py-20 lg:py-24"
+        className="py-[72px] sm:py-20 lg:py-24"
       >
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 space-y-14">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-10 space-y-14">
           {relatedProjects.length > 0 && (
             <div>
               <SectionHeader

@@ -739,63 +739,36 @@ export function SiteHeader() {
           {activeDropdown === "who-we-are" && (
             <div
               id="who-we-are-mega-menu"
-              data-surface="dark"
+              data-surface="light"
               onMouseEnter={() => openDropdown("who-we-are")}
               onMouseLeave={closeDropdownDelayed}
               className={`mega-menu-enter hidden lg:block absolute left-0 right-0 top-full ${
                 isPillSurface ? "pt-2.5" : "pt-1.5 px-8"
               } z-50`}
             >
-              <div className="rounded-2xl bg-abyssal/[0.98] backdrop-blur-2xl ring-1 ring-white/15 shadow-[0_32px_80px_rgba(0,0,0,0.75)] overflow-hidden grid grid-cols-12">
-                <div className="col-span-9 p-8 grid grid-cols-2 gap-4">
-                  {WHO_WE_ARE_NAV.map((entry) => (
-                    <Link
-                      key={entry.href}
-                      href={entry.href}
-                      onClick={closeAll}
-                      className="group card-top-lit card-top-lit-interactive flex items-start gap-4 p-4 rounded-sm"
-                    >
-                      <div className="w-10 h-10 rounded-[13px] bg-linear-to-br from-forest/70 to-abyssal border border-energy-green/35 text-growth-lime group-hover:from-xii-green group-hover:to-eng-green group-hover:border-growth-lime/60 group-hover:text-white flex items-center justify-center shrink-0 mt-0.5 transition-all">
-                        {getWhoWeAreIcon(entry.id)}
-                      </div>
-                      <div className="min-w-0">
-                        <div className="font-heading font-bold text-[15px] text-white group-hover:text-growth-lime leading-snug transition-colors">
-                          <span className="link-underline link-underline-group pb-0.5">
-                            {entry.title}
-                          </span>
-                        </div>
-                        <p className="text-[12.5px] text-metallic/85 leading-[1.5] mt-1">
-                          {entry.summary}
-                        </p>
-                      </div>
-                    </Link>
-                  ))}
-                </div>
-
-                <div className="col-span-3 relative p-7 border-l border-white/10 bg-[radial-gradient(circle_at_85%_15%,rgba(13,122,56,0.45)_0%,rgba(16,46,61,0.35)_52%,rgba(9,19,14,0.95)_100%)] flex flex-col justify-between">
-                  <div>
-                    <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.16em] text-growth-lime">
-                      INCORPORATED OCT 2019 &bull; NIGERIA
-                    </span>
-                    <p className="text-[13.5px] leading-[1.6] text-white/90 mt-3">
-                      Energy, engineering, and asset support services built
-                      around strategic partnerships and multidisciplinary
-                      execution.
-                    </p>
-                  </div>
-
+              <div className="mx-auto max-w-4xl rounded-2xl surface-light-ambient-deep ring-1 ring-carbon/10 shadow-[0_32px_80px_rgba(9,19,14,0.2)] overflow-hidden p-6 grid grid-cols-2 gap-4">
+                {WHO_WE_ARE_NAV.map((entry) => (
                   <Link
-                    href="/who-we-are"
+                    key={entry.href}
+                    href={entry.href}
                     onClick={closeAll}
-                    className="mt-6 w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-linear-to-r from-xii-green to-eng-green hover:from-eng-green hover:to-energy-green text-white font-semibold text-[13.5px] transition-all min-h-11"
+                    className="group card-top-lit-light flex items-start gap-4 p-4 rounded-sm"
                   >
-                    <span>Who We Are</span>
-                    <ArrowUpRight
-                      className="w-4 h-4 stroke-[2.25]"
-                      aria-hidden="true"
-                    />
+                    <div className="w-10 h-10 rounded-[13px] bg-white/80 border border-xii-green/25 text-xii-green flex items-center justify-center shrink-0 mt-0.5">
+                      {getWhoWeAreIcon(entry.id)}
+                    </div>
+                    <div className="min-w-0">
+                      <div className="font-heading font-bold text-[15px] text-carbon group-hover:text-xii-green leading-snug transition-colors">
+                        <span className="link-underline link-underline-group pb-0.5">
+                          {entry.title}
+                        </span>
+                      </div>
+                      <p className="text-[12.5px] text-industrial-grey leading-[1.5] mt-1">
+                        {entry.summary}
+                      </p>
+                    </div>
                   </Link>
-                </div>
+                ))}
               </div>
             </div>
           )}
@@ -804,68 +777,45 @@ export function SiteHeader() {
           {activeDropdown === "solutions" && (
             <div
               id="solutions-mega-menu"
-              data-surface="dark"
+              data-surface="light"
               onMouseEnter={() => openDropdown("solutions")}
               onMouseLeave={closeDropdownDelayed}
               className={`mega-menu-enter hidden lg:block absolute left-0 right-0 top-full ${
                 isPillSurface ? "pt-2.5" : "pt-1.5 px-8"
               } z-50`}
             >
-              <div className="rounded-2xl bg-abyssal/[0.98] backdrop-blur-2xl ring-1 ring-white/15 shadow-[0_32px_80px_rgba(0,0,0,0.75)] overflow-hidden grid grid-cols-12">
-                <div className="col-span-9 p-8 grid grid-cols-3 gap-4">
-                  {SOLUTIONS_NAV.map((sol) => {
-                    const subActive = pathname === sol.href;
-                    return (
-                      <Link
-                        key={sol.href}
-                        href={sol.href}
-                        onClick={closeAll}
-                        className={`group card-top-lit card-top-lit-interactive flex items-start gap-3.5 p-3.5 rounded-sm ${
-                          subActive ? "border-growth-lime/55" : ""
-                        }`}
-                      >
-                        <div className="w-10 h-10 rounded-[13px] bg-linear-to-br from-forest/70 to-abyssal border border-energy-green/35 text-growth-lime group-hover:from-xii-green group-hover:to-eng-green group-hover:border-growth-lime/60 group-hover:text-white flex items-center justify-center shrink-0 mt-0.5 transition-all">
-                          {getSolutionIcon(sol.slug)}
+              <div className="mx-auto max-w-5xl rounded-2xl surface-light-ambient-deep ring-1 ring-carbon/10 shadow-[0_32px_80px_rgba(9,19,14,0.2)] overflow-hidden p-6 grid grid-cols-3 gap-3.5">
+                {SOLUTIONS_NAV.map((sol) => {
+                  const subActive = pathname === sol.href;
+                  return (
+                    <Link
+                      key={sol.href}
+                      href={sol.href}
+                      onClick={closeAll}
+                      className={`group card-top-lit-light flex items-start gap-3.5 p-3.5 rounded-sm ${
+                        subActive ? "border-xii-green/55" : ""
+                      } ${
+                        sol.slug === "fabrication-industrial-manufacturing"
+                          ? "col-start-2"
+                          : ""
+                      }`}
+                    >
+                      <div className="w-10 h-10 rounded-[13px] bg-white/80 border border-xii-green/25 text-xii-green flex items-center justify-center shrink-0 mt-0.5">
+                        {getSolutionIcon(sol.slug)}
+                      </div>
+                      <div className="min-w-0">
+                        <div className="font-heading font-bold text-[14px] text-carbon group-hover:text-xii-green leading-snug transition-colors">
+                          <span className="link-underline link-underline-group pb-0.5">
+                            {sol.title}
+                          </span>
                         </div>
-                        <div className="min-w-0">
-                          <div className="font-heading font-bold text-[14px] text-white group-hover:text-growth-lime leading-snug transition-colors">
-                            <span className="link-underline link-underline-group pb-0.5">
-                              {sol.title}
-                            </span>
-                          </div>
-                          <p className="text-[12px] text-metallic/85 leading-[1.48] mt-1 line-clamp-2">
-                            {sol.summary}
-                          </p>
-                        </div>
-                      </Link>
-                    );
-                  })}
-                </div>
-
-                <div className="col-span-3 relative p-7 border-l border-white/10 bg-[radial-gradient(circle_at_85%_15%,rgba(13,122,56,0.45)_0%,rgba(16,46,61,0.35)_52%,rgba(9,19,14,0.95)_100%)] flex flex-col justify-between">
-                  <div>
-                    <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.16em] text-growth-lime">
-                      07 SOLUTION PILLARS
-                    </span>
-                    <p className="text-[13.5px] leading-[1.6] text-white/90 mt-3">
-                      Power infrastructure, petroleum supply, EPC, offshore
-                      engineering, haulage, inspection, and industrial
-                      fabrication.
-                    </p>
-                  </div>
-
-                  <Link
-                    href="/solutions"
-                    onClick={closeAll}
-                    className="mt-6 w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-linear-to-r from-xii-green to-eng-green hover:from-eng-green hover:to-energy-green text-white font-semibold text-[13.5px] transition-all min-h-11"
-                  >
-                    <span>All Solutions</span>
-                    <ArrowUpRight
-                      className="w-4 h-4 stroke-[2.25]"
-                      aria-hidden="true"
-                    />
-                  </Link>
-                </div>
+                        <p className="text-[12px] text-industrial-grey leading-[1.48] mt-1 line-clamp-2">
+                          {sol.summary}
+                        </p>
+                      </div>
+                    </Link>
+                  );
+                })}
               </div>
             </div>
           )}
@@ -975,22 +925,22 @@ export function SiteHeader() {
       {mobileMenuOpen && (
         <div
           id="mobile-nav-drawer"
-          data-surface="dark"
+          data-surface="light"
           ref={mobileDialogRef}
           role="dialog"
           aria-modal="true"
           aria-label="Mobile Navigation"
-          className="fixed inset-0 z-[60] bg-abyssal text-white flex flex-col justify-between overflow-y-auto lg:hidden"
+          className="fixed inset-0 z-[60] surface-light-ambient-deep text-carbon flex flex-col justify-between overflow-y-auto lg:hidden"
         >
-          <div>
-            <div className="h-20 px-5 flex items-center justify-between border-b border-white/10">
+          <div className="relative z-10">
+            <div className="h-20 px-5 flex items-center justify-between border-b border-carbon/10">
               {mobileView !== "root" ? (
                 <button
                   type="button"
                   onClick={() =>
                     setOverlay({ path: pathname, kind: "mobile", view: "root" })
                   }
-                  className="inline-flex items-center gap-1.5 text-[16px] font-semibold text-growth-lime min-h-11 px-1 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 text-[16px] font-semibold text-xii-green min-h-11 px-1 cursor-pointer"
                 >
                   <ChevronLeft
                     className="w-6 h-6 stroke-[2.25]"
@@ -999,7 +949,7 @@ export function SiteHeader() {
                   <span>Back</span>
                 </button>
               ) : (
-                <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-metallic">
+                <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-industrial-grey">
                   XII ENERGY MENU
                 </span>
               )}
@@ -1014,7 +964,7 @@ export function SiteHeader() {
                   );
                 }}
                 aria-label="Close navigation menu"
-                className="min-w-11 min-h-11 inline-flex items-center justify-end -mr-2 px-2 text-white hover:text-growth-lime transition-colors cursor-pointer"
+                className="min-w-11 min-h-11 inline-flex items-center justify-end -mr-2 px-2 text-carbon hover:text-xii-green transition-colors cursor-pointer"
               >
                 <X className="w-7 h-7 stroke-[2.25]" aria-hidden="true" />
               </button>
@@ -1034,11 +984,11 @@ export function SiteHeader() {
                       view: "who-we-are",
                     })
                   }
-                  className="w-full flex items-center justify-between py-4 text-[20px] font-heading font-bold text-white hover:text-growth-lime border-b border-white/10 transition-colors text-left min-h-14 cursor-pointer"
+                  className="w-full flex items-center justify-between py-4 text-[20px] font-heading font-bold text-carbon hover:text-xii-green border-b border-carbon/10 transition-colors text-left min-h-14 cursor-pointer"
                 >
                   <span>Who we are</span>
                   <ChevronRight
-                    className="w-6 h-6 stroke-[2.25] text-growth-lime"
+                    className="w-6 h-6 stroke-[2.25] text-xii-green"
                     aria-hidden="true"
                   />
                 </button>
@@ -1052,11 +1002,11 @@ export function SiteHeader() {
                       view: "solutions",
                     })
                   }
-                  className="w-full flex items-center justify-between py-4 text-[20px] font-heading font-bold text-white hover:text-growth-lime border-b border-white/10 transition-colors text-left min-h-14 cursor-pointer"
+                  className="w-full flex items-center justify-between py-4 text-[20px] font-heading font-bold text-carbon hover:text-xii-green border-b border-carbon/10 transition-colors text-left min-h-14 cursor-pointer"
                 >
                   <span>Solutions</span>
                   <ChevronRight
-                    className="w-6 h-6 stroke-[2.25] text-growth-lime"
+                    className="w-6 h-6 stroke-[2.25] text-xii-green"
                     aria-hidden="true"
                   />
                 </button>
@@ -1064,11 +1014,11 @@ export function SiteHeader() {
                 <Link
                   href="/sustainability"
                   onClick={closeAll}
-                  className="flex items-center justify-between py-4 text-[20px] font-heading font-bold text-white hover:text-growth-lime border-b border-white/10 transition-colors min-h-14"
+                  className="flex items-center justify-between py-4 text-[20px] font-heading font-bold text-carbon hover:text-xii-green border-b border-carbon/10 transition-colors min-h-14"
                 >
                   <span>Sustainability</span>
                   <ChevronRight
-                    className="w-6 h-6 stroke-[2.25] text-white/80"
+                    className="w-6 h-6 stroke-[2.25] text-industrial-grey"
                     aria-hidden="true"
                   />
                 </Link>
@@ -1076,7 +1026,7 @@ export function SiteHeader() {
                 <Link
                   href="/projects"
                   onClick={closeAll}
-                  className="flex items-center justify-between py-4 text-[20px] font-heading font-bold text-white hover:text-growth-lime border-b border-white/10 transition-colors min-h-14"
+                  className="flex items-center justify-between py-4 text-[20px] font-heading font-bold text-carbon hover:text-xii-green border-b border-carbon/10 transition-colors min-h-14"
                 >
                   <span>Projects</span>
                 </Link>
@@ -1084,7 +1034,7 @@ export function SiteHeader() {
                 <Link
                   href="/contact"
                   onClick={closeAll}
-                  className="flex items-center justify-between py-4 text-[20px] font-heading font-bold text-growth-lime hover:text-white transition-colors min-h-14"
+                  className="flex items-center justify-between py-4 text-[20px] font-heading font-bold text-xii-green hover:text-forest transition-colors min-h-14"
                 >
                   <span>Contact us</span>
                 </Link>
@@ -1096,7 +1046,7 @@ export function SiteHeader() {
                 <Link
                   href="/who-we-are"
                   onClick={closeAll}
-                  className="inline-flex items-center gap-1.5 font-mono text-[12px] uppercase tracking-wider text-growth-lime mb-4 min-h-11"
+                  className="inline-flex items-center gap-1.5 font-mono text-[12px] uppercase tracking-wider text-xii-green mb-4 min-h-11"
                 >
                   <span>About XII Energy</span>
                   <ArrowUpRight
@@ -1105,7 +1055,7 @@ export function SiteHeader() {
                   />
                 </Link>
 
-                <div className="divide-y divide-white/10">
+                <div className="divide-y divide-carbon/10">
                   {WHO_WE_ARE_NAV.map((entry) => (
                     <Link
                       key={entry.href}
@@ -1113,14 +1063,14 @@ export function SiteHeader() {
                       onClick={closeAll}
                       className="flex items-start gap-3.5 py-3.5 group min-h-14"
                     >
-                      <div className="w-10 h-10 rounded-[13px] bg-linear-to-br from-forest/70 to-abyssal border border-energy-green/35 text-growth-lime flex items-center justify-center shrink-0 mt-0.5">
+                      <div className="w-10 h-10 rounded-[13px] bg-white/80 border border-xii-green/25 text-xii-green flex items-center justify-center shrink-0 mt-0.5">
                         {getWhoWeAreIcon(entry.id)}
                       </div>
                       <div className="flex-1 min-w-0">
-                        <div className="font-heading font-bold text-[16px] text-white group-hover:text-growth-lime">
+                        <div className="font-heading font-bold text-[16px] text-carbon group-hover:text-xii-green">
                           {entry.title}
                         </div>
-                        <p className="text-[13px] text-metallic mt-0.5">
+                        <p className="text-[13px] text-industrial-grey mt-0.5">
                           {entry.summary}
                         </p>
                       </div>
@@ -1135,7 +1085,7 @@ export function SiteHeader() {
                 <Link
                   href="/solutions"
                   onClick={closeAll}
-                  className="inline-flex items-center gap-1.5 font-mono text-[12px] uppercase tracking-wider text-growth-lime mb-4 min-h-11"
+                  className="inline-flex items-center gap-1.5 font-mono text-[12px] uppercase tracking-wider text-xii-green mb-4 min-h-11"
                 >
                   <span>Solutions Overview</span>
                   <ArrowUpRight
@@ -1144,7 +1094,7 @@ export function SiteHeader() {
                   />
                 </Link>
 
-                <div className="divide-y divide-white/10">
+                <div className="divide-y divide-carbon/10">
                   {SOLUTIONS_NAV.map((sol) => (
                     <Link
                       key={sol.href}
@@ -1152,20 +1102,20 @@ export function SiteHeader() {
                       onClick={closeAll}
                       className="flex items-start gap-3.5 py-3.5 group min-h-14"
                     >
-                      <div className="w-10 h-10 rounded-[13px] bg-linear-to-br from-forest/70 to-abyssal border border-energy-green/35 text-growth-lime flex items-center justify-center shrink-0 mt-0.5">
+                      <div className="w-10 h-10 rounded-[13px] bg-white/80 border border-xii-green/25 text-xii-green flex items-center justify-center shrink-0 mt-0.5">
                         {getSolutionIcon(sol.slug)}
                       </div>
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center justify-between">
-                          <span className="font-mono text-[11px] text-growth-lime">
+                          <span className="font-mono text-[11px] text-xii-green">
                             {sol.code} &bull; {sol.domain}
                           </span>
                           <ArrowUpRight
-                            className="w-4 h-4 stroke-[2.25] text-white/50 group-hover:text-growth-lime"
+                            className="w-4 h-4 stroke-[2.25] text-industrial-grey group-hover:text-xii-green"
                             aria-hidden="true"
                           />
                         </div>
-                        <div className="font-heading font-bold text-[16px] text-white group-hover:text-growth-lime mt-0.5">
+                        <div className="font-heading font-bold text-[16px] text-carbon group-hover:text-xii-green mt-0.5">
                           {sol.title}
                         </div>
                       </div>
@@ -1176,11 +1126,11 @@ export function SiteHeader() {
             )}
           </div>
 
-          <div className="px-6 py-6 border-t border-white/10 bg-footer">
+          <div className="relative z-10 px-6 py-6 border-t border-carbon/10 bg-white/75 backdrop-blur-xs">
             <Link
               href="/contact"
               onClick={closeAll}
-              className="w-full inline-flex items-center justify-center gap-2 bg-xii-green hover:bg-eng-green text-white font-semibold text-[15px] py-3.5 rounded-xs transition-colors min-h-12"
+              className="w-full inline-flex items-center justify-center gap-2 bg-xii-green hover:bg-forest text-white font-semibold text-[15px] py-3.5 rounded-xs transition-colors min-h-12"
             >
               <span>Submit an Enquiry</span>
               <ArrowUpRight
@@ -1188,7 +1138,7 @@ export function SiteHeader() {
                 aria-hidden="true"
               />
             </Link>
-            <p className="font-mono text-[11px] text-metallic text-center mt-3 tracking-wider">
+            <p className="font-mono text-[11px] text-industrial-grey text-center mt-3 tracking-wider">
               ENGINEERING CONFIDENCE. POWERING PROGRESS.
             </p>
           </div>

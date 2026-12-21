@@ -135,7 +135,7 @@ export function Solutions() {
       </svg>
 
       {/* Tighter top spacing */}
-      <div className="relative z-10 pt-8 pb-14 sm:pt-10 sm:pb-16 lg:pt-12 lg:pb-16">
+      <div className="relative z-10 pt-[72px] pb-[72px] sm:pt-10 sm:pb-16 lg:pt-12 lg:pb-16">
         <div
           role="region"
           aria-roledescription="carousel"
@@ -148,7 +148,7 @@ export function Solutions() {
           <div
             ref={trackRef}
             onScroll={handleScroll}
-            className="no-scrollbar flex items-center gap-6 overflow-x-auto px-5 pt-2 pb-6 sm:gap-7 sm:px-8 lg:pl-[max(4rem,calc((100vw-1440px)/2+4rem))] lg:pr-[20vw]"
+            className="no-scrollbar flex items-center gap-4 overflow-x-auto px-4 pt-2 pb-6 sm:gap-7 sm:px-8 lg:pl-[max(4rem,calc((100vw-1440px)/2+4rem))] lg:pr-[20vw]"
           >
             {/* Scrollable Left Editorial Intro Column */}
             <div className="w-[80vw] max-w-[300px] shrink-0 pr-2 lg:w-[290px] lg:max-w-none lg:pr-8 xl:w-[320px]">
@@ -190,9 +190,9 @@ export function Solutions() {
                   onClick={() => {
                     if (!isActive) goTo(idx);
                   }}
-                  className={`group relative flex shrink-0 flex-col overflow-hidden rounded-lg transition-all duration-500 ease-out motion-reduce:transition-none ${
+                  className={`group m-press-card relative flex shrink-0 flex-col overflow-hidden isolate rounded-[30px] md:rounded-lg transition-all duration-500 ease-out motion-reduce:transition-none ${
                     isActive
-                      ? "w-[80vw] max-w-[385px] min-h-[420px] sm:min-h-[445px] bg-forest text-white shadow-[0_24px_48px_-22px_rgba(9,19,14,0.42)]"
+                      ? "w-[calc(100vw-48px)] max-w-[385px] min-h-[420px] sm:min-h-[445px] bg-forest text-white shadow-[0_24px_48px_-22px_rgba(9,19,14,0.42)]"
                       : "w-[68vw] max-w-[270px] min-h-[330px] sm:min-h-[345px] cursor-pointer bg-abyssal text-white shadow-[0_14px_28px_-18px_rgba(9,19,14,0.28)] hover:bg-forest/95"
                   }`}
                 >
@@ -227,7 +227,7 @@ export function Solutions() {
                   {/* Card Content */}
                   <div
                     className={`flex flex-1 flex-col justify-between ${
-                      isActive ? "p-6" : "p-5"
+                      isActive ? "p-8 md:p-6" : "p-6 md:p-5"
                     }`}
                   >
                     <div>
@@ -291,7 +291,7 @@ export function Solutions() {
         </div>
 
         {/* Centered Bottom Controls (hides prev/next arrow at edges) */}
-        <div className="mt-6 flex items-center justify-center gap-6 px-5 sm:gap-8">
+        <div className="mt-6 flex items-center justify-center gap-6 px-4 sm:gap-8">
           <button
             type="button"
             aria-label="Previous solution"

@@ -32,9 +32,9 @@ export function ProjectsPortfolioView() {
     <Surface
       treatment="technical-precision"
       aria-labelledby="portfolio-filter-heading"
-      className="py-16 sm:py-20 lg:py-24 border-b border-light-steel/70"
+      className="py-[72px] sm:py-20 lg:py-24 border-b border-light-steel/70"
     >
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-light-steel">
           <div>
             <h2
@@ -44,9 +44,9 @@ export function ProjectsPortfolioView() {
               Filter by Solution Pillar
             </h2>
             <p className="mt-2 text-[15px] text-industrial-grey max-w-2xl">
-              Records currently displayed are capability and delivery profiles
-              drawn directly from XII Energy&apos;s corporate profile, rather
-              than named project case studies.
+              Use these records during tender screening to review documented
+              scopes by discipline. Named client case studies will be added only
+              after formal approval for publication.
             </p>
           </div>
           <p

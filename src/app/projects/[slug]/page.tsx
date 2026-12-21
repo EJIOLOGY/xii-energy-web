@@ -13,6 +13,7 @@ import { SectionHeader } from "@/components/ui/section-header";
 import { CapabilityList } from "@/components/ui/capability-list";
 import { ProjectCard } from "@/components/ui/project-card";
 import { ContactCta } from "@/components/sections/contact-cta";
+import { Surface } from "@/components/ui/surface";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -93,11 +94,12 @@ export default async function ProjectDetailPage({ params }: Props) {
       </PageHero>
 
       {/* Evidence Context & Scope */}
-      <section
+      <Surface
+        treatment="light-ambient"
         aria-labelledby="record-scope-heading"
-        className="surface-light-ambient text-carbon py-16 sm:py-20 lg:py-24 border-b border-light-steel/70"
+        className="py-[72px] sm:py-20 lg:py-24 border-b border-light-steel/70"
       >
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           <div className="lg:col-span-5 space-y-6">
             <SectionHeader
               eyebrow={isVerifiedCaseStudy ? "PROJECT FACTS" : "PROFILE BASIS"}
@@ -202,15 +204,17 @@ export default async function ProjectDetailPage({ params }: Props) {
               )}
           </div>
         </div>
-      </section>
+      </Surface>
 
       {/* Related Records */}
       {relatedRecords.length > 0 && (
-        <section
+        <Surface
+          treatment="technical-precision"
+          hairline
           aria-labelledby="related-records-heading"
-          className="surface-technical-precision text-carbon py-16 sm:py-20 lg:py-24"
+          className="py-[72px] sm:py-20 lg:py-24"
         >
-          <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+          <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-10">
             <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
               <SectionHeader
                 eyebrow="CONTINUE EXPLORING"
@@ -232,7 +236,7 @@ export default async function ProjectDetailPage({ params }: Props) {
               ))}
             </div>
           </div>
-        </section>
+        </Surface>
       )}
 
       <ContactCta

@@ -17,6 +17,7 @@ interface PageHeroProps {
   breadcrumbs: BreadcrumbItem[];
   domain?: GradientDomain | "Corporate Authority";
   image?: { src: string; alt: string } | null;
+  imagePosition?: string;
   children?: React.ReactNode;
 }
 
@@ -27,6 +28,7 @@ export function PageHero({
   breadcrumbs,
   domain = "Corporate Authority",
   image = null,
+  imagePosition,
   children,
 }: PageHeroProps) {
   const background = DOMAIN_BACKGROUNDS[domain];
@@ -35,7 +37,7 @@ export function PageHero({
     <section
       data-surface="dark"
       aria-labelledby="page-hero-heading"
-      className="surface-dark-authority relative w-full overflow-hidden pt-32 pb-16 text-white sm:pt-36 sm:pb-20 lg:pt-40 lg:pb-24"
+      className="surface-dark-authority relative w-full overflow-hidden pt-[146px] pb-[72px] text-white md:pt-36 md:pb-20 lg:pt-40 lg:pb-24"
     >
       {image && (
         <>
@@ -44,6 +46,8 @@ export function PageHero({
             fallbackGradient={background}
             sizes="100vw"
             priority
+            quality={90}
+            objectPosition={imagePosition}
             className="absolute inset-0 z-0"
             imgClassName="opacity-35"
           />
@@ -54,7 +58,7 @@ export function PageHero({
         </>
       )}
 
-      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 lg:px-10">
         <Breadcrumb items={breadcrumbs} />
 
         <div className="max-w-[48rem]">
@@ -64,12 +68,12 @@ export function PageHero({
 
           <h1
             id="page-hero-heading"
-            className="mt-5 font-heading font-extrabold text-[clamp(2.25rem,4.6vw,3.75rem)] leading-[1.04] tracking-[-0.04em] text-white"
+            className="mt-5 font-heading font-bold md:font-extrabold text-[clamp(2.75rem,11vw,3rem)] md:text-[clamp(2.5rem,4.6vw,3.75rem)] leading-[0.98] md:leading-[1.04] tracking-[-0.03em] md:tracking-[-0.04em] text-white"
           >
             {title}
           </h1>
 
-          <p className="mt-6 max-w-[40rem] text-[16px] leading-[1.7] text-light-steel/95 sm:text-[18px]">
+          <p className="mt-6 max-w-[40rem] text-[20px] sm:text-[22px] md:text-[18px] leading-[1.23] md:leading-[1.7] tracking-[-0.01em] md:tracking-normal text-light-steel/95">
             {description}
           </p>
 

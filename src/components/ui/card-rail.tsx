@@ -13,7 +13,7 @@ interface CardRailProps {
 export function CardRail({
   label,
   tone = "light",
-  itemClassName = "w-[86%] sm:w-[62%] lg:w-[42%]",
+  itemClassName = "w-[calc(100vw-48px)] sm:w-[62%] lg:w-[42%]",
   children,
 }: CardRailProps) {
   const trackRef = useRef<HTMLDivElement | null>(null);
@@ -139,7 +139,7 @@ export function CardRail({
         onScroll={syncScrollState}
         onKeyDown={handleKeyDown}
         aria-label={`${label} items`}
-        className="flex items-stretch gap-5 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-2 scroll-smooth focus-visible:outline-2 focus-visible:outline-offset-4 rounded-xs"
+        className="flex items-stretch gap-4 md:gap-5 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-2 scroll-smooth focus-visible:outline-2 focus-visible:outline-offset-4 rounded-[30px] md:rounded-xs"
       >
         {items.map((child, idx) => (
           <div

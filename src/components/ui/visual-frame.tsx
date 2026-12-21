@@ -8,6 +8,8 @@ interface VisualFrameProps {
   fallbackGradient: string;
   sizes: string;
   priority?: boolean;
+  quality?: 85 | 90;
+  objectPosition?: string;
   className?: string;
   imgClassName?: string;
 }
@@ -22,6 +24,8 @@ export function VisualFrame({
   fallbackGradient,
   sizes,
   priority = false,
+  quality = 85,
+  objectPosition = "center",
   className = "",
   imgClassName = "",
 }: VisualFrameProps) {
@@ -37,8 +41,9 @@ export function VisualFrame({
           fill
           priority={priority}
           sizes={sizes}
-          quality={84}
-          className={`object-cover object-center ${imgClassName}`}
+          quality={quality}
+          style={{ objectPosition }}
+          className={`object-cover ${imgClassName}`}
         />
       )}
     </div>

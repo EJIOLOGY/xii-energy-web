@@ -29,7 +29,7 @@ export function SectionHeader({
 
       <h2
         id={headingId}
-        className={`mt-4 font-heading font-extrabold text-[clamp(2rem,3.6vw,3.15rem)] leading-[1.07] tracking-[-0.035em] ${
+        className={`mt-4 font-heading font-bold md:font-extrabold text-[2.3125rem] md:text-[clamp(2rem,3.6vw,3.15rem)] leading-[0.98] md:leading-[1.07] tracking-[-0.03em] md:tracking-[-0.035em] ${
           tone === "dark" ? "text-white" : "text-abyssal"
         }`}
       >

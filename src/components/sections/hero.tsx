@@ -95,7 +95,7 @@ export function Hero() {
                 fill
                 priority={idx === 0}
                 loading="eager"
-                quality={82}
+                quality={90}
                 sizes="100vw"
                 className={`object-cover object-top lg:object-center transition-transform duration-[7000ms] ease-out ${
                   isCurrent && !isPaused && !prefersReducedMotion
@@ -124,17 +124,17 @@ export function Hero() {
 
       {/* Frosted Storyboard Card + Accessible Glider Controls */}
       <div className="relative z-20 lg:my-auto w-full lg:max-w-[1048px] mx-auto lg:px-6 flex flex-col">
-        <div className="hero-glider-card hero-card-enter min-h-[290px] sm:min-h-[340px] lg:min-h-[340px] flex flex-col justify-between lg:justify-center rounded-t-[12px] lg:rounded-[12px] border-t lg:border border-white/15 px-5 pt-7 pb-6 sm:px-14 sm:pt-11 sm:pb-8 lg:px-16 lg:py-11 text-center">
+        <div className="hero-glider-card hero-card-enter min-h-[290px] sm:min-h-[340px] lg:min-h-[340px] flex flex-col justify-between lg:justify-center rounded-t-[12px] lg:rounded-[12px] border-t lg:border border-white/15 px-4 pt-7 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:px-14 sm:pt-11 sm:pb-8 lg:px-16 lg:py-11 text-center">
           <div className="my-auto lg:my-0">
             {/* Stable primary page headline */}
-            <h1 className="hero-stagger-0 font-heading font-extrabold text-[clamp(2.1rem,5.4vw,3.85rem)] leading-[1.07] tracking-[-0.025em] text-white max-w-[365px] sm:max-w-[640px] lg:max-w-[830px] mx-auto drop-shadow-[0_2px_10px_rgba(0,0,0,0.3)]">
+            <h1 className="hero-stagger-0 font-heading font-extrabold text-[clamp(2.25rem,5.4vw,3.85rem)] leading-[1.04] md:leading-[1.07] tracking-[-0.03em] md:tracking-[-0.025em] text-white max-w-[365px] sm:max-w-[640px] lg:max-w-[830px] mx-auto drop-shadow-[0_2px_10px_rgba(0,0,0,0.3)]">
               {HERO_CONSTANT_HEADLINE.lead}{" "}
               <span className="text-growth-lime">
                 {HERO_CONSTANT_HEADLINE.highlight}
               </span>
             </h1>
 
-            <p className="hero-stagger-1 mt-4 sm:mt-5 text-[clamp(0.95rem,2vw,1.125rem)] leading-[1.58] lg:leading-[1.62] text-white/95 max-w-[360px] sm:max-w-[620px] lg:max-w-[740px] mx-auto">
+            <p className="hero-stagger-1 mt-4 sm:mt-5 text-[clamp(1rem,2vw,1.125rem)] leading-[1.45] md:leading-[1.58] lg:leading-[1.62] text-white/95 max-w-[360px] sm:max-w-[620px] lg:max-w-[740px] mx-auto">
               {currentSlide.description}
             </p>
 

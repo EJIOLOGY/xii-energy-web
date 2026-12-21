@@ -14,7 +14,7 @@ export function PillarCard({
   featured?: boolean;
 }) {
   return (
-    <article className="group flex h-full w-full flex-col surface-card-authority surface-transition surface-interactive rounded-xs overflow-hidden">
+    <article className="group m-press-card flex h-full w-full flex-col surface-card-authority surface-transition surface-interactive rounded-[30px] md:rounded-xs overflow-hidden isolate">
       <div className="relative h-48 sm:h-52 w-full shrink-0 overflow-hidden border-b border-metallic/15">
         {pillar.image ? (
           <VisualFrame
@@ -46,14 +46,14 @@ export function PillarCard({
         </div>
       </div>
 
-      <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
+      <div className="flex flex-1 flex-col justify-between p-8 md:p-6 lg:p-7">
         <div>
-          <h3 className="font-heading text-[clamp(1.15rem,1.45vw,1.3rem)] font-bold leading-[1.25] tracking-[-0.02em] text-white transition-colors group-hover:text-light-steel">
+          <h3 className="font-heading text-[34px] leading-[1.05] tracking-[-0.02em] md:text-[clamp(1.15rem,1.45vw,1.3rem)] font-bold md:leading-[1.25] md:tracking-[-0.02em] text-white transition-colors group-hover:text-light-steel">
             <Link href={pillar.href} className="focus:outline-none">
               {pillar.title}
             </Link>
           </h3>
-          <p className="mt-3 line-clamp-3 text-[14.5px] leading-[1.6] text-metallic">
+          <p className="mt-3 line-clamp-3 text-[18px] leading-[1.35] md:text-[14.5px] md:leading-[1.6] text-metallic">
             {pillar.summary}
           </p>
         </div>
@@ -61,11 +61,11 @@ export function PillarCard({
         <div className="mt-7 border-t border-metallic/15 pt-4">
           <Link
             href={pillar.href}
-            className="inline-flex items-center gap-2 text-[14px] font-semibold text-white/90 hover:text-white transition-colors py-1"
+            className="m-press-pill inline-flex min-h-11 items-center gap-2 text-[15px] md:text-[14px] font-semibold text-white/90 hover:text-white transition-colors py-1"
           >
             <span className="truncate">View {pillar.shortTitle}</span>
             <ArrowRight
-              className="w-4 h-4 shrink-0 stroke-[2.25] text-xii-green transition-transform duration-150 group-hover:translate-x-1"
+              className="m-pill-arrow w-4 h-4 shrink-0 stroke-[2.25] text-growth-lime md:text-xii-green transition-transform duration-150 group-hover:translate-x-1"
               aria-hidden="true"
             />
           </Link>

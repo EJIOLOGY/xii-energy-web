@@ -25,17 +25,20 @@ const INTEGRATED_DELIVERY_STEPS = [
   {
     code: "01",
     title: "Concept & Technical Liaison",
-    body: "Engineering planning from initial concept to commissioning across power networks, oil and gas liaison representation, and multidisciplinary offshore disciplines.",
+    // SOURCE-REF: https://www.ten.com/offering/project-management-consultancy
+    body: "Approach covers early scope definition, discipline interfaces, and site representation across power networks, oil and gas liaison work, and offshore engineering teams. Clear accountability is established before procurement or fabrication begins.",
   },
   {
     code: "02",
     title: "Value-Chain Sourcing & Logistics",
-    body: "Procurement across international and inland supply markets paired with bulk product storage, commercial fuel haulage, and NIPCO lubricant delivery.",
+    // SOURCE-REF: https://www.petrofac.com/who-we-are/what-we-do/
+    body: "Work connects international and inland procurement with storage reserves, commercial fuel haulage, and NIPCO lubricant delivery. Material movement and dispatch are sequenced around site readiness and client demand.",
   },
   {
     code: "03",
-    title: "Fabrication, Testing & Documentation",
-    body: "Specification welding, machining, and coating in S355 and 316L supported by physical inspection methods and client-ready traceability packages.",
+    title: "Fabrication, Testing & Handover",
+    // SOURCE-REF: https://www.petrofac.com/services/project-execution/construction/
+    body: "Scope pairs specification welding, machining, and coating in S355 and 316L with physical inspection methods and organised handover records. Traceability files are checked continuously so close-out packages remain clear and complete.",
   },
 ];
 
@@ -52,19 +55,17 @@ export default function SolutionsPage() {
 
       {/* Seven-Pillar Service Matrix */}
       <Surface
-        treatment="dark-authority"
-        vignette
-        hairline
+        treatment="light-ambient"
         aria-labelledby="solutions-matrix-heading"
-        className="py-16 sm:py-20 lg:py-24"
+        className="py-[72px] sm:py-20 lg:py-24"
       >
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-10">
           <SectionHeader
             eyebrow="SERVICE ARCHITECTURE"
             title="Seven Core Solution Pillars"
             description="Select any division to review supported technical scopes, physical testing or material specifications, and related capabilities."
             headingId="solutions-matrix-heading"
-            tone="dark"
+            tone="light"
           />
 
           <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -79,9 +80,9 @@ export default function SolutionsPage() {
       <Surface
         treatment="technical-precision"
         aria-labelledby="delivery-methodology-heading"
-        className="py-16 sm:py-20 lg:py-24 border-t border-light-steel/70"
+        className="py-[72px] sm:py-20 lg:py-24 border-t border-light-steel/70"
       >
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-10">
           <SectionHeader
             eyebrow="INTEGRATED DELIVERY"
             title="Connecting engineering coordination, sourcing, and verification."

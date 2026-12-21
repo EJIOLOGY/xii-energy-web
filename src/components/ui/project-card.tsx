@@ -17,7 +17,7 @@ export function ProjectCard({
 
   return (
     <article
-      className={`group flex flex-col rounded-xs overflow-hidden surface-transition surface-interactive ${
+      className={`group m-press-card flex flex-col rounded-[30px] md:rounded-xs overflow-hidden isolate surface-transition surface-interactive ${
         highlighted
           ? "surface-card-authority text-white"
           : "surface-card-precision text-carbon"
@@ -57,7 +57,7 @@ export function ProjectCard({
         </div>
       </div>
 
-      <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
+      <div className="flex flex-1 flex-col justify-between p-8 md:p-6 lg:p-7">
         <div>
           <p
             className={`font-mono text-[10px] font-semibold uppercase tracking-[0.13em] ${
@@ -72,7 +72,7 @@ export function ProjectCard({
           </p>
 
           <h3
-            className={`mt-2.5 font-heading text-[clamp(1.15rem,1.7vw,1.4rem)] font-bold leading-[1.2] tracking-[-0.02em] transition-colors ${
+            className={`mt-2.5 font-heading text-[34px] leading-[1.05] tracking-[-0.02em] md:text-[clamp(1.15rem,1.7vw,1.4rem)] font-bold md:leading-[1.2] md:tracking-[-0.02em] transition-colors ${
               highlighted
                 ? "text-white group-hover:text-growth-lime"
                 : "text-carbon group-hover:text-xii-green"
@@ -82,7 +82,7 @@ export function ProjectCard({
           </h3>
 
           <p
-            className={`mt-3 max-w-[35ch] text-[14.5px] leading-[1.65] ${
+            className={`mt-3 max-w-[35ch] text-[18px] leading-[1.35] md:text-[14.5px] md:leading-[1.65] ${
               highlighted ? "text-light-steel/90" : "text-industrial-grey"
             }`}
           >
@@ -105,14 +105,14 @@ export function ProjectCard({
 
           <Link
             href={href}
-            className={`shrink-0 inline-flex items-center gap-1.5 text-[14px] font-semibold py-1 transition-colors ${
+            className={`m-press-pill shrink-0 inline-flex min-h-11 items-center gap-1.5 text-[15px] md:text-[14px] font-semibold py-1 transition-colors ${
               highlighted
                 ? "text-growth-lime hover:text-white"
                 : "text-xii-green hover:text-carbon"
             }`}
           >
             <span>View Scope</span>
-            <ArrowRight className="w-4 h-4 stroke-[2.25] transition-transform duration-150 group-hover:translate-x-1" />
+            <ArrowRight className="m-pill-arrow w-4 h-4 stroke-[2.25] transition-transform duration-150 group-hover:translate-x-1" />
           </Link>
         </div>
       </div>

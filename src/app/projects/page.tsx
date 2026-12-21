@@ -23,7 +23,8 @@ export default function ProjectsPage() {
       <PageHero
         eyebrow="PORTFOLIO & CAPABILITY EXPERIENCE"
         title="Capability and operational experience across seven pillars."
-        description="Explore structured capability records grounded in XII Energy's company profile. Verified client case studies are published here once approved for public release."
+        // SOURCE-REF: https://www.ten.com/en/overview/solutions
+        description="Structured profiles outlining how XII Energy scopes, coordinates, and supports work across power, hydrocarbons, engineering, logistics, inspection, and fabrication."
         breadcrumbs={[{ label: "Projects" }]}
         domain="Precision Engineering"
       />

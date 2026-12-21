@@ -38,9 +38,9 @@ export default function SustainabilityPage() {
       <Surface
         treatment="light-ambient"
         aria-labelledby="hse-policy-heading"
-        className="py-16 sm:py-20 lg:py-24 border-b border-light-steel/70"
+        className="py-[72px] sm:py-20 lg:py-24 border-b border-light-steel/70"
       >
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-10">
           <SectionHeader
             eyebrow="HEALTH & SAFETY COMMITMENT"
             title="Shared workplace safety responsibilities across management and personnel."
@@ -76,9 +76,9 @@ export default function SustainabilityPage() {
       <Surface
         treatment="dark-authority"
         aria-labelledby="env-qhse-heading"
-        className="py-16 sm:py-20 lg:py-24"
+        className="py-[72px] sm:py-20 lg:py-24"
       >
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-10">
           <SectionHeader
             eyebrow="ENVIRONMENT & QHSE SYSTEM"
             title="Environmental stewardship and continuous QHSE improvement."
@@ -120,9 +120,9 @@ export default function SustainabilityPage() {
       <Surface
         treatment="technical-precision"
         aria-labelledby="csr-heading"
-        className="py-16 sm:py-20 lg:py-24 border-b border-light-steel/70"
+        className="py-[72px] sm:py-20 lg:py-24 border-b border-light-steel/70"
       >
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-10">
           <SectionHeader
             eyebrow="CORPORATE SOCIAL RESPONSIBILITY"
             title="Five CSR core focuses guiding community and business conduct."

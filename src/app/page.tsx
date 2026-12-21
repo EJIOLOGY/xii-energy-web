@@ -17,8 +17,21 @@ export default function Home() {
       <Hero />
       <Intro />
       <Solutions />
-      <OperationalExcellence />
-      <FeaturedProjects />
+      <div className="relative bg-light">
+        <div
+          data-surface="dark"
+          className="relative surface-dark-authority text-white rounded-t-[28px] lg:rounded-t-[56px] overflow-hidden"
+        >
+          {/* Subtle top hairline shimmer inside the rounded curve */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none surface-hairline-top opacity-60"
+          />
+
+          <OperationalExcellence />
+          <FeaturedProjects />
+        </div>
+      </div>
       <Sustainability />
       <ContactCta />
     </>

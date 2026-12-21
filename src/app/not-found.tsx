@@ -9,9 +9,9 @@ export default function NotFound() {
     <Surface
       treatment="light-ambient"
       aria-labelledby="not-found-heading"
-      className="pt-36 pb-20 sm:pt-44 sm:pb-28"
+      className="pt-[146px] pb-[72px] sm:pt-44 sm:pb-28"
     >
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-10">
         <div className="max-w-2xl">
           <Eyebrow withRule>ERROR 404 • RESOURCE NOT FOUND</Eyebrow>
           <h1
