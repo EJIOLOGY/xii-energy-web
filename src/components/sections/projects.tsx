@@ -90,10 +90,10 @@ export function FeaturedProjects() {
             Selected scopes
           </h2>
 
-          <p className="mt-4 lg:mt-5 font-mono text-[11px] sm:text-[12px] uppercase tracking-[0.08em] text-light-steel/65 max-w-[60ch]">
-            Key energy, power, and industrial engagements delivered by XII
-            Energy and Resources Limited. Verified engagements are published
-            only with approved project records.
+          <p className="mt-4 lg:mt-5 font-mono text-[11px] sm:text-[12px] uppercase tracking-[0.08em] text-light-steel/65 max-w-[62ch]">
+            A selection of energy, power, and industrial engagements delivered
+            by XII Energy and Resources Limited across upstream, midstream, and
+            downstream operations..
           </p>
         </div>
 

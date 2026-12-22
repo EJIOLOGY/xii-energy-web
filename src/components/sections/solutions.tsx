@@ -112,7 +112,7 @@ export function Solutions() {
       treatment="light-ambient-deep"
       id="solutions"
       aria-labelledby="solutions-heading"
-      className="relative w-full overflow-hidden border-b border-light-steel/80"
+      className="relative w-full overflow-hidden"
     >
       {/* Clean subtle architectural arcs matching Who We Are */}
       <svg

@@ -6,16 +6,16 @@ import {
   useRef,
   useState,
   useSyncExternalStore,
-  type CSSProperties,
+  type KeyboardEvent,
 } from "react";
-import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
+import { ArrowRight, Pause, Play } from "lucide-react";
 import { Reveal } from "@/components/ui/reveal";
 
 /* -------------------------------------------------------------------------- */
 /*  Autoplay config                                                            */
 /* -------------------------------------------------------------------------- */
 
-const OE_AUTOPLAY_MS = 3000; // OWNER: tune if 3s is too short to read
+const OE_AUTOPLAY_MS = 5000;
 
 function subscribeReducedMotion(callback: () => void) {
   const mql = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -109,16 +109,7 @@ const STAGES: Stage[] = [
 ];
 
 const LAST = STAGES.length - 1;
-
-/** Node position along the route, as a percentage: 10, 30, 50, 70, 90. */
-const nodePercent = (index: number) => 10 + index * 20;
-
 const EASE = "ease-[var(--ease-hydraulic)]";
-
-const WORD_GRADIENT: CSSProperties = {
-  backgroundImage:
-    "linear-gradient(180deg, #ffffff 0%, #ffffff 52%, rgba(223,228,232,0.5) 100%)",
-};
 
 /* -------------------------------------------------------------------------- */
 /*  Section                                                                    */
@@ -131,14 +122,6 @@ export function OperationalExcellence() {
     getReducedMotionServerSnapshot,
   );
 
-  const sectionRef = useRef<HTMLElement | null>(null);
-  const [active, setActive] = useState(0);
-  const [userPaused, setUserPaused] = useState(false);
-  const [inView, setInView] = useState(false);
-  const [tabVisible, setTabVisible] = useState(true);
-  const [hovered, setHovered] = useState(false);
-  const [focused, setFocused] = useState(false);
-  const [touchHeld, setTouchHeld] = useState(false);
   // Leave every stage available in the server-rendered markup for no-JavaScript use.
   const hasMounted = useSyncExternalStore(
     subscribeClientRender,
@@ -146,77 +129,99 @@ export function OperationalExcellence() {
     getServerRenderSnapshot,
   );
 
-  // Observe whether at least 50% of the section is in view
+  const stageAreaRef = useRef<HTMLDivElement | null>(null);
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const [active, setActive] = useState(0);
+  const [userPaused, setUserPaused] = useState(false);
+  const [clickPaused, setClickPaused] = useState(false);
+  const [inView, setInView] = useState(false);
+  const [tabVisible, setTabVisible] = useState(true);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+
+  // Observe the stage area (tabs + card) instead of the whole section
   useEffect(() => {
-    const node = sectionRef.current;
+    const node = stageAreaRef.current;
     if (!node || typeof IntersectionObserver === "undefined") return;
 
     const io = new IntersectionObserver(
       ([entry]) =>
-        setInView(entry.isIntersecting && entry.intersectionRatio >= 0.5),
-      { threshold: [0, 0.5, 1] },
+        setInView(entry.isIntersecting && entry.intersectionRatio >= 0.35),
+      { threshold: [0, 0.35, 0.6, 1] },
     );
     io.observe(node);
     return () => io.disconnect();
   }, []);
 
-  // Pause autoplay when tab is hidden
+  // Pause autoplay when browser tab is hidden
   useEffect(() => {
     const onVisibility = () => setTabVisible(!document.hidden);
     document.addEventListener("visibilitychange", onVisibility);
     return () => document.removeEventListener("visibilitychange", onVisibility);
   }, []);
 
+  // Keep active tab gently scrolled into view on mobile horizontal strip
+  useEffect(() => {
+    const btn = tabRefs.current[active];
+    if (!btn || typeof window === "undefined" || window.innerWidth >= 640) {
+      return;
+    }
+    btn.scrollIntoView({
+      behavior: prefersReducedMotion ? "auto" : "smooth",
+      inline: "center",
+      block: "nearest",
+    });
+  }, [active, prefersReducedMotion]);
+
   const isRunning =
     !prefersReducedMotion &&
     !userPaused &&
+    !clickPaused &&
     inView &&
     tabVisible &&
     !hovered &&
-    !focused &&
-    !touchHeld;
+    !focused;
 
   const isPausedByUser = userPaused || prefersReducedMotion;
 
-  const selectManually = (index: number) => {
+  const selectStage = (index: number, fromClick = false) => {
     setActive((index + STAGES.length) % STAGES.length);
-    setUserPaused(true);
+    if (fromClick) {
+      setClickPaused(true);
+    }
   };
 
   const advanceAuto = () => {
     setActive((prev) => (prev + 1) % STAGES.length);
   };
 
-  const handleRouteKeyDown = (
-    e: React.KeyboardEvent<HTMLButtonElement>,
+  const handleKeyDown = (
+    e: KeyboardEvent<HTMLButtonElement>,
     index: number,
   ) => {
     if (e.key === "ArrowRight" || e.key === "ArrowDown") {
       e.preventDefault();
-      selectManually(index + 1);
+      selectStage(index + 1, false);
     } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
       e.preventDefault();
-      selectManually(index - 1);
+      selectStage(index - 1, false);
     } else if (e.key === "Home") {
       e.preventDefault();
-      selectManually(0);
+      selectStage(0, false);
     } else if (e.key === "End") {
       e.preventDefault();
-      selectManually(LAST);
+      selectStage(LAST, false);
     }
   };
-
-  const next = STAGES[(active + 1) % STAGES.length];
 
   const containerPad =
     "mx-auto max-w-[1920px] px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-24";
 
   return (
     <section
-      ref={sectionRef}
       id="operational-excellence"
       aria-labelledby="opex-heading"
-      className="relative w-full"
+      className="relative w-full overflow-hidden pt-[72px] pb-0 sm:pt-16 lg:pt-20"
     >
       {/* Vertical column lines, 96px rhythm */}
       <div
@@ -229,331 +234,258 @@ export function OperationalExcellence() {
         }}
       />
 
-      {/* Glow that travels along the route */}
+      {/* Contained ambient glow so it never clips the top rounded corners */}
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-x-0 top-[96px] z-0 h-[420px] lg:top-[110px] lg:h-[600px] ${containerPad}`}
-      >
-        <div className="relative h-full">
-          <div
-            className={`absolute top-0 h-full w-[640px] -translate-x-1/2 blur-[30px] transition-[left] duration-[900ms] ${EASE} motion-reduce:transition-none lg:w-[1100px]`}
-            style={{
-              left: `${nodePercent(active)}%`,
-              background:
-                "radial-gradient(closest-side, rgba(150,214,69,0.2) 0%, rgba(13,122,56,0.14) 45%, transparent 100%)",
-            }}
-          />
-        </div>
-      </div>
+        className="pointer-events-none absolute inset-x-0 top-10 z-0 mx-auto h-[360px] max-w-[980px] rounded-full blur-[110px]"
+        style={{
+          background:
+            "radial-gradient(closest-side, rgba(13,122,56,0.16) 0%, rgba(6,78,35,0.06) 55%, transparent 100%)",
+        }}
+      />
 
-      <div
-        className={`relative z-10 pb-10 pt-12 sm:pt-14 lg:pb-10 lg:pt-16 ${containerPad}`}
-      >
-        {/* Header + WCAG 2.2.2 Play/Pause control */}
+      <div className={`relative z-10 ${containerPad}`}>
+        {/* Header Row: Title (Left) + Short Intro (Right) */}
         <Reveal>
-          <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,960fr)_minmax(0,696fr)] lg:items-end lg:gap-12">
-            <div>
-              <div className="flex items-center justify-between gap-4">
-                <div className="flex items-center gap-3 lg:gap-3.5">
-                  <span
-                    aria-hidden="true"
-                    className="block h-[1.5px] w-7 bg-growth-lime lg:w-9"
-                  />
-                  <p className="font-mono text-[11px] font-semibold uppercase leading-none tracking-[0.18em] text-growth-lime lg:text-xs lg:tracking-[0.2em]">
-                    Operational Excellence
-                  </p>
-                </div>
-
-                {!prefersReducedMotion && (
-                  <button
-                    type="button"
-                    aria-pressed={isPausedByUser}
-                    aria-label={
-                      isPausedByUser
-                        ? "Play stage rotation"
-                        : "Pause stage rotation"
-                    }
-                    onClick={() => setUserPaused((p) => !p)}
-                    className="m-press-pill inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-abyssal/60 text-white transition-colors hover:border-growth-lime hover:text-growth-lime focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-growth-lime"
-                  >
-                    {isPausedByUser ? (
-                      <Play
-                        className="h-4 w-4 fill-current ml-0.5"
-                        aria-hidden="true"
-                      />
-                    ) : (
-                      <Pause
-                        className="h-4 w-4 fill-current"
-                        aria-hidden="true"
-                      />
-                    )}
-                  </button>
-                )}
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-end lg:gap-10">
+            <div className="lg:col-span-6">
+              <div className="flex items-center gap-3 lg:gap-3.5">
+                <span
+                  aria-hidden="true"
+                  className="block h-[1.5px] w-7 bg-growth-lime lg:w-8"
+                />
+                <p className="font-mono text-[11px] font-semibold uppercase leading-none tracking-[0.18em] text-growth-lime lg:text-xs lg:tracking-[0.2em]">
+                  Operational Excellence
+                </p>
               </div>
 
               <h2
                 id="opex-heading"
-                className="mt-3.5 font-heading text-[2rem] font-extrabold leading-[1.06] tracking-[-0.035em] text-white sm:text-4xl lg:mt-4 lg:text-[clamp(2.1rem,2.75vw,3rem)]"
+                className="mt-4 max-w-[20ch] font-heading text-[2.25rem] font-extrabold leading-[1.02] tracking-[-0.035em] text-white sm:text-4xl lg:mt-3.5 lg:text-[clamp(2.25rem,2.9vw,3rem)] lg:leading-[1.06]"
               >
                 Excellence is built into every stage of delivery.
               </h2>
             </div>
-            <p className="max-w-[696px] text-[15px] leading-[1.55] text-light-steel/90 lg:text-[16px] lg:leading-[1.6]">
-              XII Energy approaches project execution through coordinated
-              planning, responsible operations, quality-focused processes and
-              strategic technical relationships. Every stage is considered in
-              relation to the requirements of the project and the expectations
-              of the client.
-            </p>
+
+            <div className="lg:col-span-6 lg:flex lg:justify-end">
+              <p className="max-w-[46ch] text-[15.5px] leading-[1.55] text-light-steel/85 sm:text-[16px] sm:leading-[1.6]">
+                XII Energy plans, sources, builds, inspects and delivers against
+                the requirements of each project and the expectations of the
+                client.
+              </p>
+            </div>
           </div>
         </Reveal>
 
-        {/* Interactive Stage Area (pauses autoplay on hover, focus, or touch) */}
+        {/* Interactive Stage Area — Observed for autoplay, pauses on hover/focus/click */}
         <div
-          onMouseEnter={() => setHovered(true)}
-          onMouseLeave={() => setHovered(false)}
+          ref={stageAreaRef}
+          className="mt-10 lg:mt-11"
+          onPointerEnter={() => setHovered(true)}
+          onPointerLeave={() => {
+            setHovered(false);
+            setClickPaused(false);
+          }}
           onFocus={() => setFocused(true)}
           onBlur={(e) => {
             if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
               setFocused(false);
             }
           }}
-          onPointerDown={() => setTouchHeld(true)}
-          onPointerUp={() => setTouchHeld(false)}
-          onPointerCancel={() => setTouchHeld(false)}
         >
-          {/* Rolling stage word */}
+          {/* 5-Column Horizontal Tab Rail (scroll-snap on mobile) */}
           <Reveal delayMs={60}>
-            <div className="mt-7 [--w:18vw] lg:mt-10 lg:[--w:min(13.5vw,14rem)]">
-              <div className="relative h-[calc(var(--w)*1.06+24px)] overflow-hidden lg:h-[calc(var(--w)*1.04+4px)]">
-                <p
-                  aria-hidden="true"
-                  className="absolute left-0 top-0 font-mono text-xs tracking-[0.16em] text-growth-lime lg:top-[calc(var(--w)*0.04)] lg:text-sm"
-                >
-                  {String(active + 1).padStart(2, "0")} / 0{STAGES.length}
-                </p>
-                {STAGES.map((stage, index) => {
-                  const offset =
-                    index === active ? "0%" : index < active ? "-105%" : "105%";
-                  return (
-                    <div
-                      key={stage.id}
-                      aria-hidden="true"
-                      className={`absolute left-0 top-0 w-full transition-[transform,opacity] duration-[800ms] ${EASE} motion-reduce:transition-none ${
-                        index === active ? "opacity-100" : "opacity-0"
-                      }`}
-                      style={{ transform: `translateY(${offset})` }}
-                    >
-                      <div
-                        className="-ml-[0.042em] whitespace-nowrap bg-clip-text pt-[calc(var(--w)*0.06+22px)] font-heading text-[length:var(--w)] font-extrabold leading-none tracking-[-0.065em] text-transparent lg:pt-[calc(var(--w)*0.06)]"
-                        style={WORD_GRADIENT}
-                      >
-                        {stage.word}
-                      </div>
-                    </div>
-                  );
-                })}
-                <h3 className="sr-only">
-                  Stage {active + 1} of {STAGES.length}: {STAGES[active].word}
-                </h3>
-              </div>
+            <div
+              role="tablist"
+              aria-label="Project delivery stages"
+              className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-px sm:mx-0 sm:grid sm:grid-cols-5 sm:gap-6 sm:overflow-visible sm:px-0 lg:gap-8"
+            >
+              {STAGES.map((stage, index) => {
+                const isActive = index === active;
+                const numeral = String(index + 1).padStart(2, "0");
 
-              {/* 2px Growth Lime Autoplay Progress Bar */}
-              <div
-                aria-hidden="true"
-                className="mt-3 h-[2px] w-full max-w-[320px] overflow-hidden bg-white/15"
-              >
-                {!prefersReducedMotion && (
-                  <div
-                    key={`${active}-${userPaused ? "paused" : "auto"}`}
-                    onAnimationEnd={() => {
-                      if (isRunning) advanceAuto();
+                return (
+                  <button
+                    key={stage.id}
+                    ref={(el) => {
+                      tabRefs.current[index] = el;
                     }}
-                    className="h-full w-full origin-left bg-growth-lime"
-                    style={
-                      userPaused
-                        ? { transform: "scaleX(1)" }
-                        : {
-                            animation: `xii-hero-progress ${OE_AUTOPLAY_MS}ms linear forwards`,
-                            animationPlayState: isRunning
-                              ? "running"
-                              : "paused",
+                    id={`opex-tab-${stage.id}`}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    aria-controls={`opex-panel-${stage.id}`}
+                    tabIndex={isActive ? 0 : -1}
+                    onClick={() => selectStage(index, true)}
+                    onKeyDown={(e) => handleKeyDown(e, index)}
+                    className="group m-press-pill relative flex min-w-[84px] shrink-0 snap-start cursor-pointer flex-col items-start border-b border-white/15 pb-3.5 text-left transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-growth-lime sm:min-w-0"
+                  >
+                    <span
+                      className={`font-mono text-[11px] font-semibold tracking-[0.12em] transition-colors duration-300 ${EASE} ${
+                        isActive
+                          ? "text-white"
+                          : "text-metallic/60 group-hover:text-light-steel"
+                      }`}
+                    >
+                      {numeral}
+                    </span>
+                    <span
+                      className={`mt-1.5 font-heading text-[1.1rem] font-bold tracking-[-0.02em] transition-colors duration-300 ${EASE} sm:text-[1.15rem] ${
+                        isActive
+                          ? "text-white"
+                          : "text-light-steel/60 group-hover:text-white"
+                      }`}
+                    >
+                      {stage.word}
+                    </span>
+
+                    {/* Crisp 2px xii-green bottom indicator + 5s progress fill */}
+                    {isActive && (
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-x-0 -bottom-px h-[2px] overflow-hidden bg-xii-green/30"
+                      >
+                        <span
+                          key={`${stage.id}-${userPaused ? "paused" : "auto"}`}
+                          onAnimationEnd={() => {
+                            if (isRunning) advanceAuto();
+                          }}
+                          className="block h-full w-full origin-left bg-xii-green"
+                          style={
+                            userPaused || prefersReducedMotion
+                              ? { transform: "scaleX(1)" }
+                              : {
+                                  animation: `xii-hero-progress ${OE_AUTOPLAY_MS}ms linear forwards`,
+                                  animationPlayState: isRunning
+                                    ? "running"
+                                    : "paused",
+                                }
                           }
-                    }
-                  />
-                )}
-              </div>
+                        />
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
             </div>
           </Reveal>
 
-          {/* Description + controls (shared grid cell reserves tallest stage height) */}
+          {/* Wide Detail Card — tint preserved, shared 2-row baseline */}
           <Reveal delayMs={120}>
-            <div className="mt-5 grid grid-cols-1 gap-4 lg:mt-6 lg:grid-cols-[minmax(0,660px)_auto] lg:justify-between lg:gap-10">
+            <div className="m-press-card mt-6 rounded-[30px] border border-white/10 bg-carbon-elevated p-7 sm:p-8 md:rounded-[28px] lg:mt-6 lg:px-12 lg:py-11">
               <div className="grid">
                 {STAGES.map((stage, index) => {
                   const isActive = !hasMounted || index === active;
+
                   return (
                     <div
                       key={stage.id}
+                      id={`opex-panel-${stage.id}`}
+                      role="tabpanel"
+                      aria-labelledby={`opex-tab-${stage.id}`}
                       aria-hidden={!isActive}
                       className={
                         hasMounted
-                          ? `col-start-1 row-start-1 flex flex-col transition-[opacity,transform,visibility] delay-100 duration-500 ${EASE} motion-reduce:transition-none ${
+                          ? `col-start-1 row-start-1 grid grid-cols-1 gap-6 transition-[opacity,transform,visibility] duration-500 ${EASE} motion-reduce:transition-none lg:grid-cols-12 lg:gap-x-12 lg:gap-y-7 ${
                               isActive
                                 ? "visible translate-y-0 opacity-100"
-                                : "invisible translate-y-4 opacity-0"
+                                : "invisible pointer-events-none translate-y-3 opacity-0"
                             }`
-                          : "flex flex-col"
+                          : "grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-x-12 lg:gap-y-7"
                       }
                     >
-                      <p className="max-w-[620px] text-[15.5px] leading-[1.55] text-white lg:text-[17.5px]">
+                      {/* Row 1, Left: Stage Title */}
+                      <h3 className="font-heading text-[2.35rem] font-extrabold leading-none tracking-[-0.04em] text-white sm:text-[clamp(2.5rem,3.6vw,3.35rem)] lg:col-span-4 lg:col-start-1 lg:row-start-1 lg:self-start">
+                        {stage.word}
+                      </h3>
+
+                      {/* Row 1, Right: Description */}
+                      <p
+                        className={`max-w-[58ch] text-[16px] leading-[1.6] text-light-steel/95 transition-[opacity,transform] delay-100 duration-500 ${EASE} motion-reduce:transition-none sm:text-[17.5px] lg:col-span-8 lg:col-start-5 lg:row-start-1 lg:self-start lg:text-[18.5px] ${
+                          isActive
+                            ? "translate-y-0 opacity-100"
+                            : "translate-y-2 opacity-0"
+                        }`}
+                      >
                         {stage.body}
                       </p>
+
+                      {/* Row 2, Left: Tags (shared baseline with CTA & Pause) */}
                       <ul
-                        className="mt-3.5 flex flex-wrap gap-2"
+                        className={`flex min-h-10 flex-wrap items-center gap-2 transition-[opacity,transform] delay-75 duration-500 ${EASE} motion-reduce:transition-none lg:col-span-4 lg:col-start-1 lg:row-start-2 lg:self-end ${
+                          isActive
+                            ? "translate-y-0 opacity-100"
+                            : "translate-y-2 opacity-0"
+                        }`}
                         aria-label={`${stage.word} focus areas`}
                       >
                         {stage.tags.map((tag) => (
                           <li
                             key={tag}
-                            className="rounded-full border border-white/[0.22] px-3 py-1 font-mono text-xs tracking-[0.06em] text-light-steel"
+                            className="rounded-full border border-white/18 bg-white/[0.03] px-3 py-1 font-mono text-[11px] tracking-[0.04em] text-light-steel"
                           >
                             {tag}
                           </li>
                         ))}
                       </ul>
-                      <Link
-                        href={stage.href}
-                        tabIndex={isActive ? 0 : -1}
-                        className="group/link m-press-pill mt-1.5 inline-flex min-h-11 items-center gap-2 self-start text-[15px] font-semibold text-growth-lime transition-colors hover:text-white"
+
+                      {/* Row 2, Right: Explore Link & Inline Pause Pill */}
+                      <div
+                        className={`flex w-full flex-wrap items-center justify-between gap-4 transition-[opacity,transform] delay-100 duration-500 ${EASE} motion-reduce:transition-none lg:col-span-8 lg:col-start-5 lg:row-start-2 lg:self-end ${
+                          isActive
+                            ? "translate-y-0 opacity-100"
+                            : "translate-y-2 opacity-0"
+                        }`}
                       >
-                        <span>{stage.cta}</span>
-                        <ArrowRight
-                          className="m-pill-arrow h-4 w-4 stroke-[2.25] transition-transform duration-150 group-hover/link:translate-x-1 motion-reduce:transition-none"
-                          aria-hidden="true"
-                        />
-                      </Link>
+                        <Link
+                          href={stage.href}
+                          tabIndex={isActive ? 0 : -1}
+                          className="group/link m-press-pill inline-flex min-h-11 items-center gap-2 text-[15px] font-semibold text-growth-lime transition-colors duration-200 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-growth-lime sm:min-h-10 sm:text-[15px]"
+                        >
+                          <span>{stage.cta}</span>
+                          <ArrowRight
+                            className="m-pill-arrow h-4 w-4 stroke-[2.25] transition-transform duration-200 ease-[var(--ease-hydraulic)] group-hover/link:translate-x-1 motion-reduce:transition-none"
+                            aria-hidden="true"
+                          />
+                        </Link>
+
+                        {!prefersReducedMotion && (
+                          <button
+                            type="button"
+                            tabIndex={isActive ? 0 : -1}
+                            aria-pressed={isPausedByUser}
+                            aria-label={
+                              isPausedByUser
+                                ? "Play stage rotation"
+                                : "Pause stage rotation"
+                            }
+                            onClick={() => setUserPaused((p) => !p)}
+                            className="m-press-pill inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-2 rounded-full border border-white/20 bg-white/[0.04] px-4 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-light-steel transition-colors duration-200 hover:border-xii-green hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-growth-lime"
+                          >
+                            {isPausedByUser ? (
+                              <>
+                                <Play
+                                  className="h-3 w-3 fill-current"
+                                  aria-hidden="true"
+                                />
+                                <span>Play</span>
+                              </>
+                            ) : (
+                              <>
+                                <Pause
+                                  className="h-3 w-3 fill-current"
+                                  aria-hidden="true"
+                                />
+                                <span>Pause</span>
+                              </>
+                            )}
+                          </button>
+                        )}
+                      </div>
                     </div>
                   );
                 })}
               </div>
-
-              <div className="flex items-center gap-3 lg:mt-1 lg:self-start">
-                <button
-                  type="button"
-                  aria-label="Previous stage"
-                  onClick={() => selectManually(active - 1)}
-                  className="m-press-pill flex h-12 w-12 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/30 bg-transparent text-white transition-colors hover:border-growth-lime"
-                >
-                  <ArrowLeft
-                    className="h-4.5 w-4.5 stroke-[2.25]"
-                    aria-hidden="true"
-                  />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => selectManually(active + 1)}
-                  className="m-press-pill inline-flex h-12 cursor-pointer items-center gap-2.5 rounded-full bg-growth-lime px-6 text-[15px] font-semibold text-abyssal transition-colors duration-200 hover:bg-white"
-                >
-                  <span>
-                    {active === LAST ? "Back to Plan" : `Next: ${next.word}`}
-                  </span>
-                  <ArrowRight
-                    className="m-pill-arrow h-4 w-4 stroke-[2.5]"
-                    aria-hidden="true"
-                  />
-                </button>
-              </div>
-            </div>
-          </Reveal>
-
-          {/* Route */}
-          <Reveal delayMs={120}>
-            <div className="mt-6 lg:mt-7">
-              <div className="flex flex-col lg:flex-row lg:items-start lg:gap-7">
-                <span
-                  aria-hidden="true"
-                  className="hidden w-[76px] shrink-0 font-mono text-xs font-semibold tracking-[0.2em] text-metallic lg:block"
-                >
-                  INTENT
-                </span>
-
-                <div className="relative h-[68px] w-full lg:h-[72px] lg:w-auto lg:flex-1">
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-x-0 top-2.5 h-px bg-white/[0.22]"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className={`absolute left-0 top-[9px] h-[3px] shadow-[0_0_18px_rgba(150,214,69,0.45)] transition-[width] duration-[900ms] ${EASE} motion-reduce:transition-none`}
-                    style={{
-                      width: `${nodePercent(active)}%`,
-                      backgroundImage:
-                        "linear-gradient(90deg, #064e23, #0d7a38 45%, #96d645)",
-                    }}
-                  />
-                  {STAGES.map((stage, index) => {
-                    const on = index === active;
-                    const done = index < active;
-                    const numeral = String(index + 1).padStart(2, "0");
-                    return (
-                      <button
-                        key={stage.id}
-                        type="button"
-                        aria-pressed={on}
-                        aria-label={`Stage ${index + 1}: ${stage.word}`}
-                        onClick={() => selectManually(index)}
-                        onKeyDown={(e) => handleRouteKeyDown(e, index)}
-                        className="group absolute -top-px flex h-[68px] w-16 -translate-x-1/2 cursor-pointer flex-col items-center lg:h-[72px] lg:w-[150px]"
-                        style={{ left: `${nodePercent(index)}%` }}
-                      >
-                        <span
-                          aria-hidden="true"
-                          className={`block rounded-full border-2 transition-all duration-[400ms] ${EASE} motion-reduce:transition-none ${
-                            on
-                              ? "h-[22px] w-[22px] border-growth-lime bg-growth-lime shadow-[0_0_0_7px_rgba(150,214,69,0.18),0_0_24px_rgba(150,214,69,0.5)]"
-                              : done
-                                ? "mt-[5px] h-3 w-3 border-xii-green bg-xii-green"
-                                : "mt-[5px] h-3 w-3 border-white/45 bg-abyssal"
-                          }`}
-                        />
-                        <span
-                          aria-hidden="true"
-                          className={`font-mono text-[11px] tracking-[0.14em] transition-[color,margin] duration-300 motion-reduce:transition-none lg:text-[13px] ${
-                            on
-                              ? "mt-3 text-white"
-                              : "mt-[17px] text-metallic group-hover:text-white"
-                          }`}
-                        >
-                          <span className="lg:hidden">{numeral}</span>
-                          <span className="hidden lg:inline">
-                            {numeral}&nbsp;&nbsp;{stage.word.toUpperCase()}
-                          </span>
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-
-                <span
-                  aria-hidden="true"
-                  className="hidden w-24 shrink-0 text-right font-mono text-xs font-semibold tracking-[0.2em] text-metallic lg:block"
-                >
-                  DELIVERY
-                </span>
-
-                <div
-                  aria-hidden="true"
-                  className="mt-1 flex justify-between font-mono text-[11px] font-semibold tracking-[0.2em] text-metallic lg:hidden"
-                >
-                  <span>INTENT</span>
-                  <span>DELIVERY</span>
-                </div>
-              </div>
-
-              <p className="mt-4 font-mono text-[11px] tracking-[0.18em] text-metallic/80 lg:mt-4">
-                FROM PROJECT INTENT TO DELIVERY
-              </p>
             </div>
           </Reveal>
         </div>

@@ -17,7 +17,7 @@ export default function Home() {
       <Hero />
       <Intro />
       <Solutions />
-      <div className="relative bg-light">
+      <div className="relative bg-[#e3ebe7]">
         <div
           data-surface="dark"
           className="relative surface-dark-authority text-white rounded-t-[28px] lg:rounded-t-[56px] overflow-hidden"
