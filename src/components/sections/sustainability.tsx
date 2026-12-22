@@ -44,11 +44,22 @@ export function Sustainability() {
     <section
       id="sustainability"
       aria-labelledby="sustainability-heading"
-      className="relative overflow-hidden border-t border-white/10 p-3 sm:p-4"
+      className="relative overflow-hidden p-3 sm:p-4"
     >
-      {/* Solid surround keeps the photographic treatment sharp inside the card. */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-deep-ocean">
-        <div className="absolute inset-0 bg-abyssal/40" />
+      {/* Blurred Photographic Surround */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 overflow-hidden bg-deep-ocean"
+      >
+        <Image
+          src="/images/sustainability-hero.jpeg"
+          alt=""
+          fill
+          sizes="100vw"
+          quality={60}
+          className="scale-110 object-cover object-center opacity-95 blur-2xl"
+        />
+        <div className="absolute inset-0 bg-abyssal/15" />
       </div>
 
       <div className="relative z-10 mx-auto w-full">
@@ -63,14 +74,14 @@ export function Sustainability() {
             className="object-cover object-center"
           />
 
-          {/* Directional Abyssal Scrim */}
+          {/* Directional Abyssal Scrim (Eased) */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[linear-gradient(95deg,rgba(9,19,14,0.92)_0%,rgba(9,19,14,0.78)_35%,rgba(9,19,14,0.22)_68%,rgba(9,19,14,0.16)_100%)]"
+            className="pointer-events-none absolute inset-0 bg-[linear-gradient(95deg,rgba(9,19,14,0.72)_0%,rgba(9,19,14,0.48)_34%,rgba(9,19,14,0.10)_65%,rgba(9,19,14,0.04)_100%)]"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(9,19,14,0.35)_0%,rgba(9,19,14,0.18)_45%,rgba(9,19,14,0.82)_100%)]"
+            className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(9,19,14,0.15)_0%,rgba(9,19,14,0.05)_45%,rgba(9,19,14,0.52)_100%)]"
           />
 
           {/* Foreground Content */}
@@ -100,14 +111,24 @@ export function Sustainability() {
                 </span>
               </h2>
 
-              <p className="mt-5 max-w-[42ch] text-[15.5px] leading-[1.65] text-white/85 lg:mt-4 lg:max-w-[38ch] lg:text-[14.5px] lg:leading-[1.6]">
-                XII Energy&apos;s Quality, Health, Safety, and Environmental
-                approach centres on practical hazard prevention, workforce
-                consultation, environmental stewardship, and ethical corporate
-                social responsibility.
-              </p>
+              {/* Slanted Paragraph Only */}
+              <div className="mt-5 max-w-[42ch] lg:mt-4 lg:max-w-none">
+                <span
+                  aria-hidden="true"
+                  className="hidden h-[120px] w-[140px] float-right lg:block"
+                  style={{
+                    shapeOutside: "polygon(100% 0%, 100% 100%, 0% 100%)",
+                  }}
+                />
+                <p className="text-[15.5px] leading-[1.65] text-white/85 lg:text-[14.5px] lg:leading-[1.6]">
+                  XII Energy&apos;s Quality, Health, Safety, and Environmental
+                  approach centres on practical hazard prevention, workforce
+                  consultation, environmental stewardship, and ethical corporate
+                  social responsibility.
+                </p>
+              </div>
 
-              <div className="mt-7 lg:mt-6">
+              <div className="clear-both mt-7 lg:mt-6">
                 <Link
                   href="/sustainability"
                   className="group m-press-pill inline-flex min-h-12 w-full items-center justify-between gap-2.5 rounded-full bg-white px-7 py-3.5 text-[14.5px] font-semibold text-abyssal shadow-[0_12px_28px_-12px_rgba(0,0,0,0.45)] transition-all duration-200 hover:bg-light-steel focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-growth-lime sm:w-auto sm:justify-start lg:min-h-11 lg:px-6 lg:py-2.5 lg:text-[13.5px] lg:font-medium motion-reduce:transition-none"

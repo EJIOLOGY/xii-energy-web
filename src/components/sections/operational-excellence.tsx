@@ -152,7 +152,8 @@ export function OperationalExcellence() {
     if (!node || typeof IntersectionObserver === "undefined") return;
 
     const io = new IntersectionObserver(
-      ([entry]) => setInView(entry.isIntersecting && entry.intersectionRatio >= 0.5),
+      ([entry]) =>
+        setInView(entry.isIntersecting && entry.intersectionRatio >= 0.5),
       { threshold: [0, 0.5, 1] },
     );
     io.observe(node);
@@ -374,7 +375,9 @@ export function OperationalExcellence() {
                         ? { transform: "scaleX(1)" }
                         : {
                             animation: `xii-hero-progress ${OE_AUTOPLAY_MS}ms linear forwards`,
-                            animationPlayState: isRunning ? "running" : "paused",
+                            animationPlayState: isRunning
+                              ? "running"
+                              : "paused",
                           }
                     }
                   />
