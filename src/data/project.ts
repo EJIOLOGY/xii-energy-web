@@ -95,7 +95,7 @@ export const PROJECTS: ProjectRecord[] = [
       "Strategic partnership with NIPCO PLC supplying mono-grade and multi-grade diesel generator lubricants on short notice",
     ],
     image: {
-      src: "/projects/haulage-service.jpeg",
+      src: "/projects/petroleum_haulage.avif",
       alt: "Fuel distribution tanker and downstream haulage logistics",
     },
     fallbackGradient:
@@ -127,7 +127,7 @@ export const PROJECTS: ProjectRecord[] = [
       "Supply and installation of transmission equipment for Base Transceiver Station (BTS) sites",
     ],
     image: {
-      src: "/images/hero/slide-01-epc.webp",
+      src: "/projects/epc-3.avif",
       alt: "Energy and infrastructure engineering installation environment",
     },
     fallbackGradient:
@@ -161,7 +161,7 @@ export const PROJECTS: ProjectRecord[] = [
       "Electrical & Electronics Engineering",
     ],
     image: {
-      src: "/images/hero/slide-02-offshore.avif",
+      src: "/images/solutions/offshore/offshore-structures.avif",
       alt: "Offshore energy facility and coastal horizon",
     },
     fallbackGradient:
@@ -174,13 +174,13 @@ export const PROJECTS: ProjectRecord[] = [
     },
   },
   {
-    slug: "haulage-logistics-and-marine-supply-support",
-    title: "Haulage, Logistics Handling & Marine-Sector Manufacturing Support",
-    pillarSlug: "marine-logistics",
-    pillarLabel: "Marine & Logistics",
+    slug: "Concrete, rebar, and civil foundation engineering — Onshore Site",
+    title: "Reinforced concrete substructure, formwork, and foundation works",
+    pillarSlug: "epc-services",
+    pillarLabel: "Construction & Civil Engineering",
     recordType: "capability",
-    sector: "Haulage, Logistics & Marine Support",
-    caption: "Commercial fuel haulage, dispatch logistics, and marine support",
+    sector: "Construction & Civil Engineering",
+    caption: "Concrete, rebar, and civil foundation engineering — Onshore Site",
     summary:
       "Commercial fuel haulage, coordinated logistics handling, and component manufacturing support contracts serving the marine and engineering industries.",
     scope: [
@@ -188,7 +188,10 @@ export const PROJECTS: ProjectRecord[] = [
       "Responsive logistics handling and dispatch management to client locations",
       "Manufacturing contracts for custom items and component batches serving the marine and engineering sector",
     ],
-    image: null,
+    image: {
+      src: "/projects/Substructural_work.jpeg",
+      alt: "Energy and infrastructure engineering installation environment",
+    },
     fallbackGradient:
       "linear-gradient(125deg, #102E3D 0%, #172128 52%, #1C9448 100%)",
     relatedSolutionSlug: "marine-logistics",
@@ -217,7 +220,7 @@ export const PROJECTS: ProjectRecord[] = [
       "Statutory inspection and certification support, safety supervision, and procurement advisory for Oil & Gas, Marine, Ship Owners, Port Authorities, and Asset owners",
     ],
     image: {
-      src: "/images/hero/slide-04-integrity.jpg",
+      src: "/projects/NDT.jpeg",
       alt: "Structural steel and engineering integrity inspection",
     },
     fallbackGradient:
@@ -231,7 +234,7 @@ export const PROJECTS: ProjectRecord[] = [
     },
   },
   {
-    slug: "s355-and-316l-fabrication-machining-and-traceability",
+    slug: "fabrication-machining-and-traceability",
     title:
       "S355 & 316L Fabrication, Machining, Welding & Documentation Delivery",
     pillarSlug: "fabrication-industrial-manufacturing",

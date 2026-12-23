@@ -39,6 +39,9 @@ export function Solutions() {
     isProgrammaticScroll.current = true;
     if (scrollTimer.current) clearTimeout(scrollTimer.current);
 
+    // Temporarily disable scroll-snap so Chromium doesn't fight smooth scrollTo
+    track.style.scrollSnapType = "none";
+
     track.scrollTo({
       left: Math.max(0, targetLeft),
       behavior: smooth && !reduced ? "smooth" : "auto",
@@ -46,9 +49,10 @@ export function Solutions() {
 
     scrollTimer.current = setTimeout(
       () => {
+        track.style.scrollSnapType = "";
         isProgrammaticScroll.current = false;
       },
-      smooth ? 450 : 50,
+      smooth ? 520 : 50,
     );
   }, []);
 
@@ -117,7 +121,7 @@ export function Solutions() {
       {/* Clean subtle architectural arcs matching Who We Are */}
       <svg
         aria-hidden="true"
-        className="pointer-events-none hidden lg:block absolute inset-0 h-full w-full"
+        className="pointer-events-none absolute inset-0 hidden h-full w-full lg:block"
         preserveAspectRatio="none"
         viewBox="0 0 1672 941"
         fill="none"
@@ -135,7 +139,7 @@ export function Solutions() {
       </svg>
 
       {/* Tighter top spacing */}
-      <div className="relative z-10 pt-[72px] pb-[72px] sm:pt-10 sm:pb-16 lg:pt-12 lg:pb-16">
+      <div className="relative z-10 pb-[72px] pt-[72px] sm:pb-16 sm:pt-10 lg:pb-16 lg:pt-12">
         <div
           role="region"
           aria-roledescription="carousel"
@@ -144,14 +148,14 @@ export function Solutions() {
           tabIndex={0}
           className="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-xii-green"
         >
-          {/* Single Horizontal Scroll Track: Editorial Intro + All 7 Cards */}
+          {/* Single Horizontal Scroll Track with snap motion */}
           <div
             ref={trackRef}
             onScroll={handleScroll}
-            className="no-scrollbar flex items-center gap-4 overflow-x-auto px-4 pt-2 pb-6 sm:gap-7 sm:px-8 lg:pl-[max(4rem,calc((100vw-1440px)/2+4rem))] lg:pr-[20vw]"
+            className="no-scrollbar flex snap-x snap-mandatory items-center gap-4 overflow-x-auto px-4 pb-6 pt-2 sm:gap-7 sm:px-8 lg:pl-[max(4rem,calc((100vw-1440px)/2+4rem))] lg:pr-[20vw]"
           >
             {/* Scrollable Left Editorial Intro Column */}
-            <div className="w-[80vw] max-w-[300px] shrink-0 pr-2 lg:w-[290px] lg:max-w-none lg:pr-8 xl:w-[320px]">
+            <div className="w-[80vw] max-w-[300px] shrink-0 snap-start pr-2 lg:w-[290px] lg:max-w-none lg:pr-8 xl:w-[320px]">
               <Eyebrow withRule>Solutions</Eyebrow>
               <h2
                 id="solutions-heading"
@@ -190,18 +194,14 @@ export function Solutions() {
                   onClick={() => {
                     if (!isActive) goTo(idx);
                   }}
-                  className={`group m-press-card relative flex shrink-0 flex-col overflow-hidden isolate rounded-[30px] md:rounded-lg transition-all duration-500 ease-out motion-reduce:transition-none ${
+                  className={`group relative isolate flex shrink-0 snap-center flex-col overflow-hidden rounded-2xl border-0 bg-transparent text-white outline-none ring-1 ring-black/[0.06] transition-all duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] motion-reduce:transition-none ${
                     isActive
-                      ? "w-[calc(100vw-48px)] max-w-[385px] min-h-[420px] sm:min-h-[445px] bg-forest text-white shadow-[0_24px_48px_-22px_rgba(9,19,14,0.42)]"
-                      : "w-[68vw] max-w-[270px] min-h-[330px] sm:min-h-[345px] cursor-pointer bg-abyssal text-white shadow-[0_14px_28px_-18px_rgba(9,19,14,0.28)] hover:bg-forest/95"
+                      ? "h-[430px] w-[calc(100vw-48px)] max-w-[385px] shadow-[0_12px_32px_rgba(9,19,14,0.10)] sm:h-[460px]"
+                      : "h-[340px] w-[68vw] max-w-[270px] cursor-pointer opacity-95 shadow-[0_8px_24px_rgba(9,19,14,0.07)] hover:opacity-100 sm:h-[360px]"
                   }`}
                 >
-                  {/* Top Media Area */}
-                  <div
-                    className={`relative w-full shrink-0 overflow-hidden bg-deep-ocean transition-all duration-500 ${
-                      isActive ? "h-48 sm:h-52" : "h-36 sm:h-40"
-                    }`}
-                  >
+                  {/* Top Media Area — 60% of card height */}
+                  <div className="relative h-[60%] w-full shrink-0 overflow-hidden bg-transparent">
                     {pillar.image ? (
                       <VisualFrame
                         image={pillar.image}
@@ -222,12 +222,17 @@ export function Solutions() {
                         className="h-full w-full"
                       />
                     )}
+                    {/* Subtle top scrim to soften bright sky edges against the light section */}
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-black/[0.04] to-transparent"
+                    />
                   </div>
 
-                  {/* Card Content */}
+                  {/* Card Content — 40% of card height, uniform forest fill lives only here */}
                   <div
-                    className={`flex flex-1 flex-col justify-between ${
-                      isActive ? "p-8 md:p-6" : "p-6 md:p-5"
+                    className={`flex h-[40%] flex-1 flex-col justify-between bg-forest ${
+                      isActive ? "p-5 sm:p-6" : "p-4 sm:p-5"
                     }`}
                   >
                     <div>
@@ -235,17 +240,17 @@ export function Solutions() {
                         className={`font-telemetry font-semibold uppercase tracking-[0.12em] ${
                           isActive
                             ? "text-[11px] text-white/80"
-                            : "text-[10px] text-white/70"
+                            : "text-[10px] text-white/75"
                         }`}
                       >
                         {pillar.index} · {pillar.gradientDomain}
                       </p>
 
                       <h3
-                        className={`mt-2 font-heading font-bold leading-[1.22] tracking-[-0.015em] text-white ${
+                        className={`mt-1.5 font-heading font-bold leading-[1.2] tracking-[-0.015em] text-white ${
                           isActive
-                            ? "text-[20px] sm:text-[21px]"
-                            : "text-[15.5px] sm:text-[16.5px]"
+                            ? "text-[19px] sm:text-[20px]"
+                            : "text-[15px] sm:text-[16px]"
                         }`}
                       >
                         {isActive ? (
@@ -261,11 +266,11 @@ export function Solutions() {
                       </h3>
                     </div>
 
-                    <div className="mt-5 pt-1">
+                    <div className="pt-2">
                       {isActive ? (
                         <Link
                           href={pillar.href}
-                          className="inline-flex items-center gap-2 text-[14px] font-semibold text-white transition-colors hover:text-light-steel"
+                          className="inline-flex items-center gap-2 text-[13.5px] font-semibold text-white transition-colors hover:text-light-steel"
                         >
                           <ArrowRight
                             className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-1"
@@ -274,7 +279,7 @@ export function Solutions() {
                           <span>Explore solution</span>
                         </Link>
                       ) : (
-                        <span className="inline-flex items-center gap-2 text-[13px] font-semibold text-white/90 transition-colors group-hover:text-white">
+                        <span className="inline-flex items-center gap-2 text-[12.5px] font-semibold text-white/90 transition-colors group-hover:text-white">
                           <ArrowRight
                             className="h-3.5 w-3.5"
                             aria-hidden="true"
@@ -290,14 +295,14 @@ export function Solutions() {
           </div>
         </div>
 
-        {/* Centered Bottom Controls (hides prev/next arrow at edges) */}
+        {/* Centered Bottom Controls — Chevron-style fixed slots & solid/outlined contrast */}
         <div className="mt-6 flex items-center justify-center gap-6 px-4 sm:gap-8">
           <button
             type="button"
             aria-label="Previous solution"
             disabled={activeIndex === 0}
             onClick={() => goTo(activeIndex - 1)}
-            className={`inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-carbon/70 bg-transparent text-carbon transition-all duration-200 hover:border-forest hover:bg-forest hover:text-white disabled:cursor-not-allowed ${
+            className={`inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-carbon text-white transition-all duration-200 hover:bg-forest disabled:cursor-not-allowed ${
               activeIndex === 0
                 ? "pointer-events-none opacity-0"
                 : "opacity-100"
@@ -306,11 +311,17 @@ export function Solutions() {
             <ChevronLeft className="h-4 w-4" aria-hidden="true" />
           </button>
 
-          <div className="flex items-center gap-2">
+          <div
+            role="tablist"
+            aria-label="Select a solution to show"
+            className="flex items-center gap-2"
+          >
             {SOLUTION_PILLARS.map((pillar, idx) => (
               <button
                 key={pillar.slug}
                 type="button"
+                role="tab"
+                aria-selected={idx === activeIndex}
                 aria-label={`Go to ${pillar.title}`}
                 onClick={() => goTo(idx)}
                 className={`h-1.5 cursor-pointer rounded-full transition-all duration-300 ${
@@ -327,7 +338,7 @@ export function Solutions() {
             aria-label="Next solution"
             disabled={activeIndex === total - 1}
             onClick={() => goTo(activeIndex + 1)}
-            className={`inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-carbon/70 bg-transparent text-carbon transition-all duration-200 hover:border-forest hover:bg-forest hover:text-white disabled:cursor-not-allowed ${
+            className={`inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-carbon/80 bg-transparent text-carbon transition-all duration-200 hover:border-forest hover:bg-forest hover:text-white disabled:cursor-not-allowed ${
               activeIndex === total - 1
                 ? "pointer-events-none opacity-0"
                 : "opacity-100"

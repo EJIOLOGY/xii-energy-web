@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { SOLUTION_PILLARS } from "@/data/solutions";
@@ -43,12 +44,26 @@ const INTEGRATED_DELIVERY_STEPS = [
 export default function SolutionsPage() {
   return (
     <>
-      {/* Hero — Flush-left Renaissance structure, 85svh */}
-      <Surface
-        treatment="dark-authority"
-        className="flex min-h-[90svh] flex-col justify-center pb-14 pt-28 lg:pb-16 lg:pt-32"
+      {/* Hero — Full-bleed image, flush-left Renaissance structure, 90svh */}
+      <section
+        data-surface="dark"
+        className="relative min-h-[90svh] overflow-hidden bg-abyssal text-white"
       >
-        <div className="mx-auto w-full max-w-7xl px-4 sm:px-8 lg:px-10">
+        <Image
+          src="/images/refinery.avif"
+          alt="Power generation and industrial energy infrastructure"
+          fill
+          priority
+          quality={90}
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-linear-to-r from-abyssal/95 via-abyssal/72 to-abyssal/24"
+        />
+
+        <div className="relative mx-auto flex min-h-[90svh] max-w-7xl flex-col justify-center px-4 pb-14 pt-28 sm:px-8 lg:px-10 lg:pb-16 lg:pt-32">
           <div className="max-w-3xl text-left">
             <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-growth-lime">
               SOLUTIONS GATEWAY &bull; 07 PILLARS
@@ -84,7 +99,12 @@ export default function SolutionsPage() {
             </div>
           </div>
         </div>
-      </Surface>
+
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-0 z-10 h-[3px] bg-linear-to-r from-xii-green via-eng-green to-growth-lime"
+        />
+      </section>
 
       {/* Seven-Pillar Service Matrix */}
       <Surface

@@ -253,28 +253,28 @@ export function Intro() {
           <div className="lg:col-span-7 overflow-hidden sm:overflow-visible">
             <div className="relative mx-auto flex h-[300px] w-full max-w-[680px] -skew-x-[11deg] gap-2.5 px-3 sm:h-[380px] sm:gap-3 lg:h-[430px] lg:max-w-none lg:px-6 xl:h-[465px]">
               {/* Strip 1: Refinery / EPC Infrastructure */}
-              <div className="relative my-5 w-[24%] shrink-0 overflow-hidden rounded-[6px] bg-carbon shadow-[0_18px_40px_-20px_rgba(9,19,14,0.35)]">
-                <div className="absolute -inset-x-[38%] inset-y-0 skew-x-[11deg]">
+              <div className="relative my-5 w-[27%] shrink-0 overflow-hidden rounded-[6px] bg-carbon shadow-[0_18px_40px_-20px_rgba(9,19,14,0.35)]">
+                <div className="absolute -inset-x-[30%] inset-y-0 skew-x-[11deg]">
                   <Image
-                    src="/images/hero/slide-01-epc.webp"
+                    src="/images/refinery.avif"
                     alt="Refinery process units and industrial infrastructure"
                     fill
-                    sizes="(max-width: 1023px) 28vw, 18vw"
-                    quality={85}
-                    className="object-cover object-center"
+                    sizes="(max-width: 1023px) 45vw, 35vw"
+                    quality={95}
+                    className="object-cover object-[50%_40%]"
                   />
                 </div>
               </div>
 
               {/* Strip 2: Primary Engineer / Inspection Portrait */}
-              <div className="relative w-[41%] shrink-0 overflow-hidden rounded-[6px] bg-carbon shadow-[0_24px_56px_-20px_rgba(9,19,14,0.45)]">
+              <div className="relative w-[38%] shrink-0 overflow-hidden rounded-[6px] bg-carbon shadow-[0_24px_56px_-20px_rgba(9,19,14,0.45)]">
                 <div className="absolute -inset-x-[30%] inset-y-0 skew-x-[11deg]">
                   <Image
-                    src="/images/hero/jjc.jpg"
+                    src="/images/XI_Energy_personnel.jpeg"
                     alt="Industrial personnel in protective workwear inspecting pipeline equipment"
                     fill
-                    sizes="(max-width: 1023px) 44vw, 26vw"
-                    quality={85}
+                    sizes="(max-width: 1023px) 60vw, 40vw"
+                    quality={95}
                     className="object-cover object-[66%_center]"
                   />
                 </div>
@@ -295,11 +295,11 @@ export function Intro() {
                 <div className="relative h-[62%] w-full overflow-hidden rounded-[6px] bg-deep-ocean shadow-[0_18px_40px_-20px_rgba(9,19,14,0.4)]">
                   <div className="absolute -inset-x-[30%] inset-y-0 skew-x-[11deg]">
                     <Image
-                      src="/images/hero/slide-02-offshore.avif"
+                      src="/images/energy1.jpg"
                       alt="Offshore energy infrastructure at sea"
                       fill
-                      sizes="(max-width: 1023px) 38vw, 22vw"
-                      quality={85}
+                      sizes="(max-width: 1023px) 50vw, 35vw"
+                      quality={95}
                       className="object-cover object-center"
                     />
                   </div>

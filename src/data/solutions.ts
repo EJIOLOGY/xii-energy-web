@@ -180,7 +180,7 @@ export const SOLUTION_PILLARS: SolutionPillar[] = [
       "XII Energy operates as an independent contractor for Engineering, Procurement and Construction Services and serves as construction liaison representative for clients developing facilities in the oil, gas, and power sectors. Work covers multidisciplinary interface coordination, schedule tracking, and site supervision to keep sourcing, fabrication, and field activities aligned with client specifications.",
     gradientDomain: "Precision Engineering",
     image: {
-      src: "/images/solutions/epc/construction.jpg",
+      src: "/images/solutions/epc/epc2.avif",
       alt: "Energy infrastructure and engineering construction environment",
     },
     heroObjectPosition: "60% center",
@@ -245,7 +245,7 @@ export const SOLUTION_PILLARS: SolutionPillar[] = [
       "XII Energy's Offshore Engineering division brings six specialist disciplines into one coordinated technical function supporting field infrastructure and plant requirements. Keeping pipeline, instrumentation, process, construction, mechanical, structural, and electrical teams aligned helps resolve constructability questions early and maintain consistent technical handoffs across design stages.",
     gradientDomain: "Offshore Horizon",
     image: {
-      src: "/images/solutions/offshore/offshore2.avif",
+      src: "/images/solutions/offshore/offshore1.jpg",
       alt: "Offshore energy facility and marine engineering horizon",
     },
     heroObjectPosition: "55% center",
@@ -299,7 +299,10 @@ export const SOLUTION_PILLARS: SolutionPillar[] = [
       // OWNER-CONFIRM: generic dispatch/coordination phrasing added while keeping scope strictly to haulage, logistics handling, and marine-sector manufacturing contracts
       "XII Energy delivers haulage and logistics services supporting commercial petroleum distribution to stations in Nigeria's south-west geo-political zone, alongside logistics handling and custom-to-batch component manufacturing contracts serving the marine and engineering industries. Work focuses on consignment scheduling, loading and dispatch coordination, and timely communication across storage points and client destinations.",
     gradientDomain: "Offshore Horizon",
-    image: null,
+    image: {
+      src: "/images/solutions/marine_logistics/marine_logistics2.png",
+      alt: "Fabrication - Industrial manufacturing and welding environment",
+    },
     fallbackGradient:
       "linear-gradient(125deg, #102E3D 0%, #172128 52%, #1C9448 100%)",
     capabilities: [
@@ -420,7 +423,10 @@ export const SOLUTION_PILLARS: SolutionPillar[] = [
       // SOURCE-REF: https://www.petrofac.com/services/project-execution/construction/
       "XII Energy operates as a coordinated source from quotation through delivery for fabrication, machining, welding, and coating to specification. Working across grades ranging from structural S355 steel to stainless alloys such as 316L, scope covers custom components and batch manufacturing contracts with progressive inspection checks and client-specified traceability documentation compiled through completion.",
     gradientDomain: "Precision Engineering",
-    image: null,
+    image: {
+      src: "/projects/fabrication-yard.jpg",
+      alt: "Fabrication - Industrial manufacturing and welding environment",
+    },
     fallbackGradient:
       "radial-gradient(85% 85% at 90% 15%, rgba(28,148,72,0.2) 0%, transparent 60%), linear-gradient(135deg, #0E151A 0%, #172128 55%, #102E3D 100%)",
     capabilities: [
